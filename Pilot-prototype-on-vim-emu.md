@@ -16,7 +16,7 @@ Collection of pointers to related issues among different repositories:
 - VNFs
   - ...
 - Descriptor projects (network services and VNFDs)
-  - ...
+  - [NS1: Factory edge service (emulator version)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns1-emulator)
 
 ## Walkthrough
 Documents how to deploy and run the pilot on the emulator.
