@@ -100,6 +100,7 @@ e88728917ce9        ubuntu:trusty             "/bin/bash"              2 minutes
 d7b46136ef48        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_eae.cdu01
 ```
 
+
 ### Deploy NS2 on emulator
 
 ## Notes
