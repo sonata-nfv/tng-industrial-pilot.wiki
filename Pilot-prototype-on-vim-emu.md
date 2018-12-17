@@ -21,5 +21,29 @@ Collection of pointers to related issues among different repositories:
 ## Walkthrough
 Documents how to deploy and run the pilot on the emulator.
 
+**Requirements:**
+
+* Python2 (vim-emu), Python3 (5GTANGO SDK)
+* bare-metal installation of [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator)
+* installation of [5GTANGO SDK tools](https://sonata-nfv.github.io/sdk-installation)
+* cloned this repository
+
+### Deploy NS1 on emulator
+
+#### Step 1: Start emulator
+
+
+#### Step 2: Create service package
+
+#### Step 3: On-board service to emulator
+
+#### Step 4: Instantiate service on emulator
+
+
+#### Step 5: Check service
+
+
+### Deploy N22 on emulator
+
 ## Notes
 ...
