@@ -54,14 +54,18 @@ The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` is create
 
 #### Step 3: On-board service to emulator
 
-```sh
+Upload the service package to the running vim-emu instance:
 
+```sh
+(venv) curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo http://127.0.0.1:5000/packages
 ```
 
 #### Step 4: Instantiate service on emulator
 
-```sh
+Trigger the instantiation of the uploaded service:
 
+```sh
+(venv) curl -X POST http://fgcn-peuster.cs.upb.de:5000/instantiations -d "{}"
 ```
 
 #### Step 5: Check service
