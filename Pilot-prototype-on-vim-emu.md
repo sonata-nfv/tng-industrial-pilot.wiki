@@ -65,7 +65,7 @@ Upload the service package to the running vim-emu instance:
 Trigger the instantiation of the uploaded service:
 
 ```sh
-(venv) curl -X POST http://fgcn-peuster.cs.upb.de:5000/instantiations -d "{}"
+(venv) curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
 ```
 
 #### Step 5: Check service
