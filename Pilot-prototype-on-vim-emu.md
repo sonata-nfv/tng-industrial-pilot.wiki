@@ -26,21 +26,49 @@ Documents how to deploy and run the pilot on the emulator.
 * Python2 (vim-emu), Python3 (5GTANGO SDK)
 * bare-metal installation of [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator)
 * installation of [5GTANGO SDK tools](https://sonata-nfv.github.io/sdk-installation)
-* cloned this repository
+* local clone of this repository
 
 ### Deploy NS1 on emulator
 
 #### Step 1: Start emulator
 
+In a dedicated terminal, start the emulator and keep it open:
 
+```sh
+# Switch to vim-emu folder
+cd ~/vim-emu
+# Start emulator (Attention: Emulator needs Python2 and root access)
+sudo python2 examples/tango_default_cli_topology_2_pop.py
+```
 #### Step 2: Create service package
+
+In another terminal (in which the Python virtualenv in which you installed the 5GTANGO SDK is active), do:
+
+```sh
+# switch to the sdk-projects folder of this repository
+cd ~/tng-industrial-pilot/sdk-projects/
+# package the network service
+tng-pkg -p tng-smpilot-ns1-emulator/
+```
+The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` is created.
 
 #### Step 3: On-board service to emulator
 
+```sh
+
+```
+
 #### Step 4: Instantiate service on emulator
 
+```sh
+
+```
 
 #### Step 5: Check service
+
+```sh
+
+```
 
 
 ### Deploy N22 on emulator
