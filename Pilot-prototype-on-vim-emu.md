@@ -36,9 +36,9 @@ In a _first terminal_ window, start the emulator and keep it open:
 
 ```sh
 # Switch to vim-emu folder
-cd ~/vim-emu
+$ cd ~/vim-emu
 # Start emulator (Attention: Emulator needs Python2 and root access)
-sudo python2 examples/tango_default_cli_topology_2_pop.py
+$ sudo python2 examples/tango_default_cli_topology_2_pop.py
 ```
 #### Step 2: Create service package
 
@@ -46,9 +46,9 @@ In a _second terminal_ window (in which the Python `virtualenv` in which you ins
 
 ```sh
 # switch to the sdk-projects folder of this repository
-(venv) cd ~/tng-industrial-pilot/sdk-projects/
+(venv)$ cd ~/tng-industrial-pilot/sdk-projects/
 # package the network service
-(venv) tng-pkg -p tng-smpilot-ns1-emulator/
+(venv)$ tng-pkg -p tng-smpilot-ns1-emulator/
 ```
 The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` is created.
 
@@ -57,7 +57,7 @@ The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` is create
 Upload the service package to the running vim-emu instance:
 
 ```sh
-(venv) curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo http://127.0.0.1:5000/packages
+(venv)$ curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo http://127.0.0.1:5000/packages
 ```
 
 #### Step 4: Instantiate service on emulator
@@ -65,17 +65,42 @@ Upload the service package to the running vim-emu instance:
 Trigger the instantiation of the uploaded service:
 
 ```sh
-(venv) curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
 ```
+Wait some seconds until the service is up and running.
 
 #### Step 5: Check service
 
+Check the service status using the vim-emu client (in a _third terminal window_):
 ```sh
-
+$ vim-emu compute list
+# output:
++--------------+---------------+---------------+------------------+-------------------------+
+| Datacenter   | Container     | Image         | Interface list   | Datacenter interfaces   |
++==============+===============+===============+==================+=========================+
+| dc2          | vnf_eae.cdu01 | ubuntu:trusty | mgmt,data        | dc2.s1-eth2,dc2.s1-eth3 |
++--------------+---------------+---------------+------------------+-------------------------+
+| dc1          | vnf_cc.cdu03  | ubuntu:trusty | mgmt,data        | dc1.s1-eth6,dc1.s1-eth7 |
++--------------+---------------+---------------+------------------+-------------------------+
+| dc1          | vnf_cc.cdu02  | ubuntu:trusty | mgmt,data        | dc1.s1-eth4,dc1.s1-eth5 |
++--------------+---------------+---------------+------------------+-------------------------+
+| dc1          | vnf_cc.cdu01  | ubuntu:trusty | mgmt,data        | dc1.s1-eth2,dc1.s1-eth3 |
++--------------+---------------+---------------+------------------+-------------------------+
 ```
 
+Or use the default docker commands to see the running CDUs:
 
-### Deploy N22 on emulator
+```sh
+$ sudo docker ps
+# output
+CONTAINER ID        IMAGE                     COMMAND                  CREATED             STATUS              PORTS                    NAMES
+c2a66fa9f367        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_cc.cdu03
+e88728917ce9        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_cc.cdu02
+795778d9f6d8        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_cc.cdu01
+d7b46136ef48        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_eae.cdu01
+```
+
+### Deploy NS2 on emulator
 
 ## Notes
 ...
