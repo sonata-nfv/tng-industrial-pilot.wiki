@@ -32,7 +32,7 @@ Documents how to deploy and run the pilot on the emulator.
 
 #### Step 1: Start emulator
 
-In a dedicated terminal, start the emulator and keep it open:
+In a _first terminal_ window, start the emulator and keep it open:
 
 ```sh
 # Switch to vim-emu folder
@@ -42,13 +42,13 @@ sudo python2 examples/tango_default_cli_topology_2_pop.py
 ```
 #### Step 2: Create service package
 
-In another terminal (in which the Python virtualenv in which you installed the 5GTANGO SDK is active), do:
+In a _second terminal_ window (in which the Python `virtualenv` in which you installed the 5GTANGO SDK is active), do:
 
 ```sh
 # switch to the sdk-projects folder of this repository
-cd ~/tng-industrial-pilot/sdk-projects/
+(venv) cd ~/tng-industrial-pilot/sdk-projects/
 # package the network service
-tng-pkg -p tng-smpilot-ns1-emulator/
+(venv) tng-pkg -p tng-smpilot-ns1-emulator/
 ```
 The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` is created.
 
