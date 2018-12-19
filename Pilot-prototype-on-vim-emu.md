@@ -5,8 +5,8 @@ This page is crated by @mpeuster and is used to document the developments of the
 Collection of pointers to related issues among different repositories:
 
 - vim-emu
-  - [5GTANGO LLCM: Support for CNFs](https://github.com/sonata-nfv/son-emu/issues/291)
-  - [5GTANGO LLCM: Support multi-VDU/CDU VNFs](https://github.com/sonata-nfv/son-emu/issues/290)
+  - **DONE** [5GTANGO LLCM: Support for CNFs](https://github.com/sonata-nfv/son-emu/issues/291)
+  - **DONE** [5GTANGO LLCM: Support multi-VDU/CDU VNFs](https://github.com/sonata-nfv/son-emu/issues/290)
 - tng-industrial-pilot
   - Project: [Emulator-based Pilot Deployment](https://github.com/sonata-nfv/tng-industrial-pilot/projects/3)
   - Project: [VNF CC Development](https://github.com/sonata-nfv/tng-industrial-pilot/projects/1)
