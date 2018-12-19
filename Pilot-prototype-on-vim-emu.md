@@ -29,7 +29,7 @@ Documents how to deploy and run the pilot on the emulator.
 * installation of [5GTANGO SDK tools](https://sonata-nfv.github.io/sdk-installation)
 * local clone of this repository
 
-### Deploy NS1 on emulator
+### Deploy NS1 and NS2 on emulator
 
 #### Step 1: Start emulator
 
@@ -48,12 +48,13 @@ In a _second terminal_ window (in which the Python `virtualenv` in which you ins
 ```sh
 # switch to the sdk-projects folder of this repository
 (venv)$ cd ~/tng-industrial-pilot/sdk-projects/
-# package the network service
+# package the network services
 (venv)$ tng-pkg -p tng-smpilot-ns1-emulator/
+(venv)$ tng-pkg -p tng-smpilot-ns2-emulator/
 ```
-The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` is created.
+The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` and `eu.5gtango.tng-smpilot-ns2-emulator.0.1.tgo` are created.
 
-#### Step 3: On-board service to emulator
+#### Step 3: On-board service NS1 to emulator
 
 Upload the service package to the running vim-emu instance:
 
@@ -61,7 +62,7 @@ Upload the service package to the running vim-emu instance:
 (venv)$ curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo http://127.0.0.1:5000/packages
 ```
 
-#### Step 4: Instantiate service on emulator
+#### Step 4: Instantiate service NS1 on emulator
 
 Trigger the instantiation of the uploaded service:
 
@@ -70,7 +71,24 @@ Trigger the instantiation of the uploaded service:
 ```
 Wait some seconds until the service is up and running.
 
-#### Step 5: Check service
+#### Step 5: On-board service NS2 to emulator
+
+Upload the service package to the running vim-emu instance:
+
+```sh
+(venv)$ curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns2-emulator.0.1.tgo http://127.0.0.1:5000/packages
+```
+
+#### Step 6: Instantiate service NS2 on emulator
+
+Trigger the instantiation of the uploaded service:
+
+```sh
+(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+```
+Wait some seconds until the service is up and running.
+
+#### Step 7: Check service deployment
 
 Check the service status using the vim-emu client (in a _third terminal window_):
 ```sh
@@ -81,11 +99,15 @@ $ vim-emu compute list
 +==============+===============+===============+==================+=========================+
 | dc2          | vnf_eae.cdu01 | ubuntu:trusty | mgmt,data        | dc2.s1-eth2,dc2.s1-eth3 |
 +--------------+---------------+---------------+------------------+-------------------------+
+| dc2          | vnf_mdc.cdu01 | ubuntu:trusty | mgmt,data        | dc2.s1-eth4,dc2.s1-eth5 |
++--------------+---------------+---------------+------------------+-------------------------+
 | dc1          | vnf_cc.cdu03  | ubuntu:trusty | mgmt,data        | dc1.s1-eth6,dc1.s1-eth7 |
 +--------------+---------------+---------------+------------------+-------------------------+
 | dc1          | vnf_cc.cdu02  | ubuntu:trusty | mgmt,data        | dc1.s1-eth4,dc1.s1-eth5 |
 +--------------+---------------+---------------+------------------+-------------------------+
 | dc1          | vnf_cc.cdu01  | ubuntu:trusty | mgmt,data        | dc1.s1-eth2,dc1.s1-eth3 |
++--------------+---------------+---------------+------------------+-------------------------+
+| dc1          | vnf_dt.cdu01  | ubuntu:trusty | mgmt,data        | dc1.s1-eth8,dc1.s1-eth9 |
 +--------------+---------------+---------------+------------------+-------------------------+
 ```
 
@@ -95,14 +117,21 @@ Or use the default docker commands to see the running CDUs:
 $ sudo docker ps
 # output
 CONTAINER ID        IMAGE                     COMMAND                  CREATED             STATUS              PORTS                    NAMES
-c2a66fa9f367        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_cc.cdu03
-e88728917ce9        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_cc.cdu02
-795778d9f6d8        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_cc.cdu01
-d7b46136ef48        ubuntu:trusty             "/bin/bash"              2 minutes ago       Up 2 minutes                                 mn.vnf_eae.cdu01
+3c167681d93f        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
+                  mn.vnf_dt.cdu01
+3f1cd4600734        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
+                  mn.vnf_mdc.cdu01
+e3a19eecee4b        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
+                  mn.vnf_cc.cdu03
+0bf8e909e371        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
+                  mn.vnf_cc.cdu02
+0254aff65a9a        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
+                  mn.vnf_cc.cdu01
+5266205fae0f        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
+                  mn.vnf_eae.cdu01
 ```
 
 
-### Deploy NS2 on emulator
 
 ## Notes
 ...
