@@ -54,41 +54,26 @@ In a _second terminal_ window (in which the Python `virtualenv` in which you ins
 ```
 The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` and `eu.5gtango.tng-smpilot-ns2-emulator.0.1.tgo` are created.
 
-#### Step 3: On-board service NS1 to emulator
+#### Step 3: On-board services to emulator
 
-Upload the service package to the running vim-emu instance:
+Upload the service packages to the running vim-emu instance:
 
 ```sh
 (venv)$ curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo http://127.0.0.1:5000/packages
-```
-
-#### Step 4: Instantiate service NS1 on emulator
-
-Trigger the instantiation of the uploaded service:
-
-```sh
-(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
-```
-Wait some seconds until the service is up and running.
-
-#### Step 5: On-board service NS2 to emulator
-
-Upload the service package to the running vim-emu instance:
-
-```sh
 (venv)$ curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns2-emulator.0.1.tgo http://127.0.0.1:5000/packages
 ```
 
-#### Step 6: Instantiate service NS2 on emulator
+#### Step 4: Instantiate services on emulator
 
-Trigger the instantiation of the uploaded service:
+Trigger the instantiation of the uploaded services:
 
 ```sh
-(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d '{"service_name": "tng-smpilot-ns1-emulator"}'
+(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d '{"service_name": "tng-smpilot-ns2-emulator"}'
 ```
-Wait some seconds until the service is up and running.
+Wait some seconds until the services are up and running.
 
-#### Step 7: Check service deployment
+#### Step 5: Check service deployment
 
 Check the service status using the vim-emu client (in a _third terminal window_):
 ```sh
