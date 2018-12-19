@@ -116,7 +116,21 @@ e3a19eecee4b        ubuntu:trusty             "/bin/bash"              3 minutes
                   mn.vnf_eae.cdu01
 ```
 
+#### Step 6: Connect NS2 to NS1
 
+In the _first terminal window_ (running vim-emu) press 2x `ENTER` to get the `containernet>` prompt.
+
+Then do the following to interconnect the two network services:
+
+```sh
+# do a containernet> dump or containernet> links to the to wich switch port the router's 'uplink' interface connects
+containernet> dc1.s1 ovs-vsctl set port dc1.s1-eth11 tag=2
+```
+Explanation: The networks of the services are separated with VLANs in vim-emu. With this command we connect the 'uplink' interface of the router to the VLAN of NS1 (2).
+
+Check if the router can ping NS1: `docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1`
+
+#### Step 7: ...
 
 ## Notes
 ...
