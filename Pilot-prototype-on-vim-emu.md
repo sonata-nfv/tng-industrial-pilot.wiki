@@ -92,43 +92,24 @@ Check the service status using the vim-emu client (in a _third terminal window_)
 ```sh
 $ vim-emu compute list
 # output:
-+--------------+---------------+---------------+------------------+-------------------------+
-| Datacenter   | Container     | Image         | Interface list   | Datacenter interfaces   |
-+==============+===============+===============+==================+=========================+
-| dc2          | vnf_eae.cdu01 | ubuntu:trusty | mgmt,data        | dc2.s1-eth2,dc2.s1-eth3 |
-+--------------+---------------+---------------+------------------+-------------------------+
-| dc2          | vnf_mdc.cdu01 | ubuntu:trusty | mgmt,data        | dc2.s1-eth4,dc2.s1-eth5 |
-+--------------+---------------+---------------+------------------+-------------------------+
-| dc1          | vnf_cc.cdu03  | ubuntu:trusty | mgmt,data        | dc1.s1-eth6,dc1.s1-eth7 |
-+--------------+---------------+---------------+------------------+-------------------------+
-| dc1          | vnf_cc.cdu02  | ubuntu:trusty | mgmt,data        | dc1.s1-eth4,dc1.s1-eth5 |
-+--------------+---------------+---------------+------------------+-------------------------+
-| dc1          | vnf_cc.cdu01  | ubuntu:trusty | mgmt,data        | dc1.s1-eth2,dc1.s1-eth3 |
-+--------------+---------------+---------------+------------------+-------------------------+
-| dc1          | vnf_dt.cdu01  | ubuntu:trusty | mgmt,data        | dc1.s1-eth8,dc1.s1-eth9 |
-+--------------+---------------+---------------+------------------+-------------------------+
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
+| Datacenter   | Container     | Image                                              | Interface list   | Datacenter interfaces               |
++==============+===============+====================================================+==================+=====================================+
+| dc2          | vnf_eae.cdu01 | ubuntu:trusty                                      | mgmt,data        | dc2.s1-eth2,dc2.s1-eth3             |
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
+| dc2          | vnf_dt.cdu01  | ubuntu:trusty                                      | mgmt,data        | dc2.s1-eth7,dc2.s1-eth8             |
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
+| dc2          | vnf_rtr.cdu01 | sonatanfv/rtr-nat-ubuntu-emulator:latest           | mgmt,data,uplink | dc2.s1-eth4,dc2.s1-eth5,dc2.s1-eth6 |
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_cc.cdu03  | ubuntu:trusty                                      | mgmt,data        | dc1.s1-eth6,dc1.s1-eth7             |
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_cc.cdu02  | ubuntu:trusty                                      | mgmt,data        | dc1.s1-eth4,dc1.s1-eth5             |
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_cc.cdu01  | ubuntu:trusty                                      | mgmt,data        | dc1.s1-eth2,dc1.s1-eth3             |
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_mdc.cdu01 | sonatanfv/mdc-machinedatacollector-emulator:latest | mgmt,data        | dc1.s1-eth8,dc1.s1-eth9             |
++--------------+---------------+----------------------------------------------------+------------------+-------------------------------------+
 ```
-
-Or use the default docker commands to see the running CDUs:
-
-```sh
-$ sudo docker ps
-# output
-CONTAINER ID        IMAGE                     COMMAND                  CREATED             STATUS              PORTS                    NAMES
-3c167681d93f        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
-                  mn.vnf_dt.cdu01
-3f1cd4600734        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
-                  mn.vnf_mdc.cdu01
-e3a19eecee4b        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
-                  mn.vnf_cc.cdu03
-0bf8e909e371        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
-                  mn.vnf_cc.cdu02
-0254aff65a9a        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
-                  mn.vnf_cc.cdu01
-5266205fae0f        ubuntu:trusty             "/bin/bash"              3 minutes ago       Up 3 minutes
-                  mn.vnf_eae.cdu01
-```
-
 #### Step 6: Connect NS2 to NS1
 
 In the _first terminal window_ (running vim-emu) press 2x `ENTER` to get the `containernet>` prompt.
