@@ -4,6 +4,8 @@ This page is crated by @mpeuster and is used to document the developments of the
 
 Collection of pointers to related issues among different repositories:
 
+Main issue: [**1st working demo (for F2F in Dublin)**](https://github.com/sonata-nfv/tng-industrial-pilot/issues/55)
+
 - vim-emu
   - **DONE** [5GTANGO LLCM: Support for CNFs](https://github.com/sonata-nfv/son-emu/issues/291)
   - **DONE** [5GTANGO LLCM: Support multi-VDU/CDU VNFs](https://github.com/sonata-nfv/son-emu/issues/290)
@@ -15,8 +17,8 @@ Collection of pointers to related issues among different repositories:
 
 ## Pointers to Artifacts
 - VNFs
-  - [NS1: cc-cloudconnector-emulator](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/cc-cloudconnector-emulator)
-  - [NS2: rtr-nat-ubuntu-emulator](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/rtr-nat-ubuntu-emulator)
+  - [VNF: cc-cloudconnector-emulator (part of NS1)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/cc-cloudconnector-emulator)
+  - [VNF: rtr-nat-ubuntu-emulator (part of NS2)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/rtr-nat-ubuntu-emulator)
   - ...
 - Descriptor projects (network services and VNFDs)
   - [NS1: Factory edge service (emulator version)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns1-emulator)
