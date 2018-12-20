@@ -32,6 +32,18 @@ Documents how to deploy and run the pilot on the emulator.
 
 ### Deploy NS1 and NS2 on emulator
 
+#### Step 0: Prepare VNF containers
+
+In a _first terminal_ window, on the machine on which the emulator is installed, do:
+
+```sh
+git clone git@github.com:mpeuster/tng-industrial-pilot.git
+cd tng-industrial-pilot/vnfs
+./build_emulator_vnfs.sh
+````
+
+This will build all necessary VNFs (Docker containers) that will be used during this demo.
+
 #### Step 1: Start emulator
 
 In a _first terminal_ window, start the emulator and keep it open:
