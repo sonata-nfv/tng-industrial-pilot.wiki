@@ -1,4 +1,4 @@
-This page is crated by @mpeuster and is used to document the developments of the first pilot prototype, deployed on vim-emu. This is a living document until the prototype is ready.
+This page is crated by @mpeuster and is used to document the developments of the first pilot prototype, deployed on [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator). This is a living document until the prototype is ready.
 
 ## Pointers to Issues / Todos
 
