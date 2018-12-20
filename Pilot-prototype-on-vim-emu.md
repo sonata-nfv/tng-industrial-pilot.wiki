@@ -19,7 +19,8 @@ Main issue: [**1st working demo (for F2F in Dublin)**](https://github.com/sonata
 - VNFs
   - [VNF: cc-cloudconnector-emulator (part of NS1)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/cc-cloudconnector-emulator)
   - [VNF: rtr-nat-ubuntu-emulator (part of NS2)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/rtr-nat-ubuntu-emulator)
-  - ...
+  - [VNF: mdc-machinedatacollector-emulator (part of NS2)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/mdc-machinedatacollector-emulator)
+
 - Descriptor projects (network services and VNFDs)
   - [NS1: Factory edge service (emulator version)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns1-emulator)
   - [NS2: Machine interconnection service (emulator version)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns2-emulator)
