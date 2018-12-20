@@ -134,6 +134,8 @@ Explanation: The networks of the services are separated with VLANs in vim-emu. W
 docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1
 # check if the MDC (NS2) can ping CC (NS1)
 docker exec -it mn.vnf_mdc.cdu01 ping 30.0.1.1
+# check if the MDC (NS2) publishes random data to the CC (NS1) broker
+docker exec -it mn.vnf_cc.cdu01 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines/+/sensors/+
 ```
 
 ## Notes
