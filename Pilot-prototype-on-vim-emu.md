@@ -15,6 +15,8 @@ Collection of pointers to related issues among different repositories:
 
 ## Pointers to Artifacts
 - VNFs
+  - [NS1: cc-cloudconnector-emulator](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/cc-cloudconnector-emulator)
+  - [NS2: rtr-nat-ubuntu-emulator](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/rtr-nat-ubuntu-emulator)
   - ...
 - Descriptor projects (network services and VNFDs)
   - [NS1: Factory edge service (emulator version)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns1-emulator)
@@ -122,9 +124,14 @@ containernet> dc2.s1 ovs-vsctl set port dc2.s1-eth6 tag=2
 ```
 Explanation: The networks of the services are separated with VLANs in vim-emu. With this command we connect the 'uplink' interface of the router to the VLAN of NS1 (2).
 
-Check if the router can ping NS1: `docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1`
+#### Step 7: Test the deployment:
 
-#### Step 7: ...
+```sh
+# check if the RTR (NS2) can ping CC (NS1)
+docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1
+# check if the MDC (NS2) can ping CC (NS1)
+docker exec -it mn.vnf_mdc.cdu01 ping 30.0.1.1
+```
 
 ## Notes
 ...
