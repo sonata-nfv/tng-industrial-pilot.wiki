@@ -25,6 +25,11 @@ Main issue: [**1st working demo (for F2F in Dublin)**](https://github.com/sonata
   - [NS1: Factory edge service (emulator version)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns1-emulator)
   - [NS2: Machine interconnection service (emulator version)](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns2-emulator)
 
+## Overview
+The following figure captures technical details (mostly networking) of the current prototype:
+
+![Tech.Overview](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-details.png)
+
 ## Walkthrough
 Documents how to deploy and run the pilot on the emulator.
 
