@@ -47,7 +47,7 @@ Documents how to deploy and run the pilot on the emulator.
 In a _first terminal_ window, on the machine on which the emulator is installed, do:
 
 ```sh
-git clone git@github.com:mpeuster/tng-industrial-pilot.git
+git clone https://github.com/sonata-nfv/tng-industrial-pilot.git
 cd tng-industrial-pilot/vnfs
 ./build_emulator_vnfs.sh
 ````
