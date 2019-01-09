@@ -96,6 +96,8 @@ Trigger the instantiation of the uploaded services:
 ```
 Wait some seconds until the services are up and running.
 
+**Note: ** Step 3 and 4 can be simplified with the helper script `./deploy_pilot_on_local_emulator.sh`
+
 #### Step 5: Check service deployment
 
 Check the service status using the vim-emu client (in a _third terminal window_):
