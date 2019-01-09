@@ -144,4 +144,18 @@ docker exec -it mn.vnf_cc.cdu01 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines
 ```
 
 ## Notes
+
+### LOGs of server processes running in the Dockers:
+
+```sh
+# DT: IMMS APP
+/var/imms.log
+# MDC: Samba
+/var/smb.log
+# MDC: MDC APP
+/var/mdc.log
+
+
+```
+
 ...
