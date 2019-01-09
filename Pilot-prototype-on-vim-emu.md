@@ -96,7 +96,7 @@ Trigger the instantiation of the uploaded services:
 ```
 Wait some seconds until the services are up and running.
 
-**Note: ** Step 3 and 4 can be simplified with the helper script `./deploy_pilot_on_local_emulator.sh`
+**Note:** Step 3 and 4 can be simplified with the helper script `./deploy_pilot_on_local_emulator.sh`
 
 #### Step 5: Check service deployment
 
@@ -156,7 +156,8 @@ docker exec -it mn.vnf_cc.cdu01 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines
 /var/smb.log
 # MDC: MDC APP
 /var/mdc.log
-
+# CC: Broker
+/var/mosquitto.log
 
 ```
 
