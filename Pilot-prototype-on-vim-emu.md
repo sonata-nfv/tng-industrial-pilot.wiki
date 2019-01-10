@@ -104,23 +104,23 @@ Check the service status using the vim-emu client (in a _third terminal window_)
 ```sh
 $ vim-emu compute list
 # output:
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
-| Datacenter   | Container     | Image                          | Interface list   | Datacenter interfaces               |
-+==============+===============+================================+==================+=====================================+
-| dc2          | vnf_eae.cdu01 | ubuntu:trusty                  | mgmt,data        | dc2.s1-eth2,dc2.s1-eth3             |
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
-| dc2          | vnf_dt.cdu01  | ubuntu:trusty                  | mgmt,data        | dc2.s1-eth7,dc2.s1-eth8             |
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
-| dc2          | vnf_rtr.cdu01 | sonatanfv/vnf-rtr-nat:vimemu   | mgmt,data,uplink | dc2.s1-eth4,dc2.s1-eth5,dc2.s1-eth6 |
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
-| dc1          | vnf_cc.cdu03  | ubuntu:trusty                  | mgmt,data        | dc1.s1-eth6,dc1.s1-eth7             |
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
-| dc1          | vnf_cc.cdu02  | ubuntu:trusty                  | mgmt,data        | dc1.s1-eth4,dc1.s1-eth5             |
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
-| dc1          | vnf_cc.cdu01  | sonatanfv/vnf-cc-broker:vimemu | mgmt,data        | dc1.s1-eth2,dc1.s1-eth3             |
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
-| dc1          | vnf_mdc.cdu01 | sonatanfv/vnf-mdc:vimemu       | mgmt,data        | dc1.s1-eth8,dc1.s1-eth9             |
-+--------------+---------------+--------------------------------+------------------+-------------------------------------+
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
+| Datacenter   | Container     | Image                             | Interface list   | Datacenter interfaces               |
++==============+===============+===================================+==================+=====================================+
+| dc2          | vnf_eae.cdu01 | sonatanfv/vnf-eae:vimemu          | mgmt,data        | dc2.s1-eth2,dc2.s1-eth3             |
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
+| dc2          | vnf_dt.cdu01  | sonatanfv/vnf-dt:vimemu           | mgmt,data        | dc2.s1-eth7,dc2.s1-eth8             |
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
+| dc2          | vnf_rtr.cdu01 | sonatanfv/vnf-rtr-nat:vimemu      | mgmt,data,uplink | dc2.s1-eth4,dc2.s1-eth5,dc2.s1-eth6 |
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_cc.cdu03  | ubuntu:trusty                     | mgmt,data        | dc1.s1-eth6,dc1.s1-eth7             |
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_cc.cdu02  | sonatanfv/vnf-cc-processor:vimemu | mgmt,data        | dc1.s1-eth4,dc1.s1-eth5             |
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_cc.cdu01  | sonatanfv/vnf-cc-broker:vimemu    | mgmt,data        | dc1.s1-eth2,dc1.s1-eth3             |
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
+| dc1          | vnf_mdc.cdu01 | sonatanfv/vnf-mdc:vimemu          | mgmt,data        | dc1.s1-eth8,dc1.s1-eth9             |
++--------------+---------------+-----------------------------------+------------------+-------------------------------------+
 ```
 #### Step 6: Connect NS2 to NS1
 
@@ -142,9 +142,9 @@ docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1
 # check if the MDC (NS2) can ping CC (NS1)
 docker exec -it mn.vnf_mdc.cdu01 ping 30.0.1.1
 # check if the MDC (NS2) publishes random data to the CC (NS1) broker
-docker exec -it mn.vnf_cc.cdu01 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines/+/sensors/+
+docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines/+/sensors/+
 # or (with real MDC)
-docker exec -it mn.vnf_cc.cdu01 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/+
+docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/+
 ```
 #### Step 8: Terminate the services:
 **ATTANTION:** It is important to terminate the services before the emulator is stopped, to ensure that the DT correctly unmounts the shared folder. Otherwise vim-emu and the DT container will hang!
