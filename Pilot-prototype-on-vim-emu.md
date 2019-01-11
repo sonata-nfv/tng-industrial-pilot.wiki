@@ -33,9 +33,13 @@ The following figure captures technical details (mostly networking) of the curre
 
 ![Tech.Overview](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-details.png)
 
+[Full Figure](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-details.png)
+
 ## Data Flow
 The following figure shows the data flow of the current prototype:
-[![Tech.Overview](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-data-flow.png)](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-data-flow.png)
+![Data Flow](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-data-flow.png)
+
+[Full Figure](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-data-flow.png)
 
 ## Walkthrough
 Documents how to deploy and run the pilot on the emulator.
