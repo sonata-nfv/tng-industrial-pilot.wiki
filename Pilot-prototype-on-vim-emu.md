@@ -82,8 +82,8 @@ The service package file `eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo` and `eu.5
 Upload the service packages to the running vim-emu instance:
 
 ```sh
-(venv)$ curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo http://127.0.0.1:5000/packages
-(venv)$ curl -i -X POST -F package=@eu.5gtango.tng-smpilot-ns2-emulator.0.1.tgo http://127.0.0.1:5000/packages
+(venv)$ ./on-board-ns1.sh
+(venv)$ ./on-board-ns2.sh
 ```
 
 #### Step 4: Instantiate services on emulator
@@ -91,8 +91,8 @@ Upload the service packages to the running vim-emu instance:
 Trigger the instantiation of the uploaded services:
 
 ```sh
-(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d '{"service_name": "tng-smpilot-ns1-emulator"}'
-(venv)$ curl -X POST http://127.0.0.1:5000/instantiations -d '{"service_name": "tng-smpilot-ns2-emulator"}'
+(venv)$ ./instantiate-ns1.sh
+(venv)$ ./instantiate-ns2.sh
 ```
 Wait some seconds until the services are up and running.
 
@@ -122,28 +122,14 @@ $ vim-emu compute list
 | dc1          | vnf_mdc.cdu01 | sonatanfv/vnf-mdc:vimemu          | mgmt,data        | dc1.s1-eth8,dc1.s1-eth9             |
 +--------------+---------------+-----------------------------------+------------------+-------------------------------------+
 ```
-#### Step 6: Connect NS2 to NS1
 
-In the _first terminal window_ (running vim-emu) press 2x `ENTER` to get the `containernet>` prompt.
-
-Then do the following to interconnect the two network services:
+#### Step 6: Test the deployment:
 
 ```sh
-# do a containernet> dump or containernet> links to the to wich switch port the router's 'uplink' interface connects
-containernet> dc2.s1 ovs-vsctl set port dc2.s1-eth6 tag=2
-```
-Explanation: The networks of the services are separated with VLANs in vim-emu. With this command we connect the 'uplink' interface of the router to the VLAN of NS1 (tag=2).
+# follow logs of cc
+docker exec -it mn.vnf_cc.cdu02 tail -f /var/cc.log
 
-#### Step 7: Test the deployment:
-
-```sh
-# check if the RTR (NS2) can ping CC (NS1)
-docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1
-# check if the MDC (NS2) can ping CC (NS1)
-docker exec -it mn.vnf_mdc.cdu01 ping 30.0.1.1
-# check if the MDC (NS2) publishes random data to the CC (NS1) broker
-docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines/+/sensors/+
-# or (with real MDC)
+# alternative
 docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/+
 ```
 #### Step 8: Terminate the services:
@@ -156,6 +142,17 @@ docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/
 
 ## Notes
 
+### Manually interconnect the two services
+Do the following to interconnect the two network services:
+
+```sh
+# do a containernet> dump or containernet> links to the to wich switch port the router's 'uplink' interface connects
+containernet> dc2.s1 ovs-vsctl set port dc2.s1-eth6 tag=2
+```
+Explanation: The networks of the services are separated with VLANs in vim-emu. With this command we connect the 'uplink' interface of the router to the VLAN of NS1 (tag=2).
+
+This is automatically done by `./instantiate-ns2.sh`.
+
 ### LOGs of server processes running in the Dockers:
 
 ```sh
@@ -167,7 +164,23 @@ docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/
 /var/mdc.log
 # CC: Broker
 /var/mosquitto.log
+# CC: Processor
+/var/cc.log
 
+```
+
+### Checks
+```sh
+# check if the RTR (NS2) can ping CC (NS1)
+docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1
+# check if the MDC (NS2) can ping CC (NS1)
+docker exec -it mn.vnf_mdc.cdu01 ping 30.0.1.1
+# check if the MDC (NS2) publishes random data to the CC (NS1) broker
+docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines/+/sensors/+
+# or (with real MDC)
+docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/+
+# or (with real CC)
+docker exec -it mn.vnf_cc.cdu02 tail -f /var/cc.log
 ```
 
 ...
