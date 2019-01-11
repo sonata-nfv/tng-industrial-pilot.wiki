@@ -7,7 +7,7 @@ Collection of pointers to related issues among different repositories:
 Main issue: [**1st working demo (for F2F in Dublin)**](https://github.com/sonata-nfv/tng-industrial-pilot/issues/55)
 
 - vim-emu
-  - **DONE** [5GTANGO LLCM: Support for CNFs](https://github.com/sonata-nfv/son-emu/issues/291)
+  - [ ] [5GTANGO LLCM: Support for CNFs](https://github.com/sonata-nfv/son-emu/issues/291)
   - **DONE** [5GTANGO LLCM: Support multi-VDU/CDU VNFs](https://github.com/sonata-nfv/son-emu/issues/290)
   - **TODO** [5GTANGO LLCM: Support deployment of multiple service instances #294](https://github.com/sonata-nfv/son-emu/issues/294)
   - **TODO** [5GTANGO LLCM: Allow port mappings for VNFs #295](https://github.com/sonata-nfv/son-emu/issues/295)
