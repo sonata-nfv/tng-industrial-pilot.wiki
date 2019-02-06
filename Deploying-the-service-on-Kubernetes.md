@@ -34,6 +34,8 @@ kubectl delete deployment eae-vnf
 
 ### Example: Deploy entire service (NS1)
 
+*Note: This is still under development*
+
 #### Starting NS1
 
 ```bash
