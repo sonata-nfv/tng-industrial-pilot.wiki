@@ -1,14 +1,8 @@
 # Kubernetes deployment
 
-## Useful references
-
-* [Minikube quickstart](https://kubernetes.io/docs/setup/minikube/)
-* [Most important Kubernetes terminology](https://kubernetes.io/docs/reference/glossary/?fundamental=true)
-* [Kubernetes equivalents to typical Docker commands](https://kubernetes.io/docs/reference/kubectl/docker-cli-to-kubectl/)
-
 ## Local deployment on minikube
 
-### Example: Deploy the EAE VNF
+### Example: Deploy individual VNF (EAE)
 
 #### Starting the VNF
 
@@ -37,3 +31,22 @@ You can now access the Grafana dashboard, which is deployed via k8s.
 kubectl delete services eae-vnf
 kubectl delete deployment eae-vnf
 ```
+
+### Example: Deploy entire service (NS2)
+
+
+
+## Background
+
+### Kubernetes concepts/terminology summary
+
+* Deployment: Desired state of an app. Specifies containers, number of replications, etc.
+* Service: External access and load balancing to deployed app
+* Pod: Created/destroyed automatically as part of a deployment
+* Kubernetes objects: Described using yaml, which specify the desired state of an object (here: network service)
+
+### Useful references
+
+* [Minikube quickstart](https://kubernetes.io/docs/setup/minikube/)
+* [Most important Kubernetes terminology](https://kubernetes.io/docs/reference/glossary/?fundamental=true)
+* [Kubernetes equivalents to typical Docker commands](https://kubernetes.io/docs/reference/kubectl/docker-cli-to-kubectl/)
