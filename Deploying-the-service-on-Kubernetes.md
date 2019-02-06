@@ -32,13 +32,13 @@ kubectl delete services eae-vnf
 kubectl delete deployment eae-vnf
 ```
 
-### Example: Deploy entire service (NS2)
+### Example: Deploy entire service (NS1)
 
-#### Starting NS2
+#### Starting NS1
 
 ```bash
 # cd to the k8s directory
-kubectl apply -f ns2.yml
+kubectl apply -f ns1.yml
 ```
 This automatically starts all involved containers.
 
@@ -55,20 +55,20 @@ Example: Access the EAE
    Here, the IP is 192.168.99.100
 1. Get the service's port:
    ```bash
-   $ kubectl get service -l app=ns2
+   $ kubectl get service -l app=ns1
    NAME   TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
-   ns2    LoadBalancer   10.106.43.175   <pending>     3000:31355/TCP   15m
+   ns1    LoadBalancer   10.106.43.175   <pending>     3000:31355/TCP   15m
    ```
    Here, the port is 31355.
 1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `https://192.168.99.100:31355`.
 
 #### Terminate and clean up
 
-It's easiest to use the label `app=ns2` to filter and select the correct service and deployment to delete.
+It's easiest to use the label `app=ns1` to filter and select the correct service and deployment to delete.
 
 ```bash
-kubectl delete deployment -l app=ns2
-kubectl delete service -l app=ns2
+kubectl delete deployment -l app=ns1
+kubectl delete service -l app=ns1
 ```
 
 ## Background
