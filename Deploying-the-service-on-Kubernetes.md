@@ -125,6 +125,12 @@ kubectl delete deployment -l pilot=sm
 kubectl delete service -l pilot=sm
 ```
 
+## Networking
+
+Pods and containers in pods should be able to talk to each other through their corresponding services. Inside the cluster, the k8s DNS allows using the service name as described [here](https://kubernetes.io/docs/concepts/services-networking/service/#dns):
+
+> For example, if you have a Service called "my-service" in a Kubernetes Namespace called "my-ns", a DNS record for "my-service.my-ns" is created. Pods which exist in the "my-ns" Namespace should be able to find it by simply doing a name lookup for "my-service".
+
 ## Background
 
 ### Kubernetes concepts/terminology summary
