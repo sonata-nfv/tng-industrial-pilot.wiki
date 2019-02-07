@@ -39,7 +39,7 @@ kubectl get pods
 
 #### Accessing the VNF
 
-In minikube, you can get the URL of the service using this command `minikube service eae-vnf --url`.
+In minikube, you can access the service using `minikube service eae-vnf`, which will open a browser and navigate to the URL of the service.
 You can also check the minikube dashboard, by calling `minikube dashboard`.
 
 Otherwise, `kubectl cluster-info` will give you the IP address of the cluster, where you'll be able to access the VNF via the port set at `kubectl run` (in this case 3000).
