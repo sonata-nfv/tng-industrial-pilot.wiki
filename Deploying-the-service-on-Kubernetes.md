@@ -63,7 +63,14 @@ kubectl delete deployment eae-vnf
 # cd to the k8s directory
 kubectl apply -f ns1.yml
 ```
-This automatically starts all involved containers.
+
+This automatically pulls all images and starts the VNFs. You can check the success like this:
+
+```bash
+$ kubectl get pods
+NAME                                 READY   STATUS    RESTARTS   AGE
+sm-ns1-deployment-66797786d7-hqpmk   3/3     Running   0          35s
+```
 
 #### Accessing the service
 
