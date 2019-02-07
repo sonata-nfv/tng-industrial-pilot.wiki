@@ -1,6 +1,27 @@
 # Kubernetes deployment
 
-## Local deployment on minikube
+## Local setup of microk8s/minikube
+
+## Local deployment on microk8s/minikube
+
+### Setup of microk8s on Ubuntu (recommended)
+
+```bash
+# install snapd
+sudo apt install snapd
+# install microk8s
+sudo snap install microk8s --classic
+# you might need to add '/snap/bin' to your path (restart terminal afterwards)
+echo 'PATH="$PATH:/snap/bin"' >> .profile
+# create alias/shortcut
+sudo snap alias microk8s.kubectl kubectl
+# start/stop with sudo mikrok8s.start/.stop
+```
+
+### Setup of k8s on Windows
+
+* Option 1: If you have Docker for Desktop, you can simply enable Kubernetes in the settings
+* Option 2: You can download the binaries for `kubectl` and `minikube` and add them to your path as described [here](https://www.assistanz.com/installing-minikube-on-windows-10-home-edition-using-virtualbox/)
 
 ### Example: Deploy individual VNF (EAE)
 
