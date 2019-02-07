@@ -2,8 +2,6 @@
 
 ## Local setup of microk8s/minikube
 
-## Local deployment on microk8s/minikube
-
 ### Setup of microk8s on Ubuntu (recommended)
 
 ```bash
@@ -22,6 +20,9 @@ sudo snap alias microk8s.kubectl kubectl
 
 * Option 1: If you have Docker for Desktop, you can simply enable Kubernetes in the settings
 * Option 2: You can download the binaries for `kubectl` and `minikube` and add them to your path as described [here](https://www.assistanz.com/installing-minikube-on-windows-10-home-edition-using-virtualbox/)
+
+
+## Local deployment on microk8s/minikube
 
 ### Example: Deploy individual VNF (EAE)
 
