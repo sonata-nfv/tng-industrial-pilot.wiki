@@ -130,7 +130,7 @@ kubectl delete service -l pilot=sm
 ### Kubernetes concepts/terminology summary
 
 * Deployment: Desired state of an app. Specifies containers, number of replications, etc.
-* Service: External access and load balancing to deployed app
+* Service: (External) access, abstraction and load balancing to deployed app
 * Ingress: Can simplify external access to a service
 * Pod: Created/destroyed automatically as part of a deployment
 * Kubernetes objects: Described using yaml, which specify the desired state of an object (here: network service)
