@@ -131,6 +131,7 @@ kubectl delete service -l pilot=sm
 
 * Deployment: Desired state of an app. Specifies containers, number of replications, etc.
 * Service: (External) access, abstraction and load balancing to deployed app
+  * When no service object is explicitly defined in a descriptor or started manually, a `ClusterIP` service is automatically started for each deployment, which allows cluster-internal access only
 * Ingress: Can simplify external access to a service
 * Pod: Created/destroyed automatically as part of a deployment
 * Kubernetes objects: Described using yaml, which specify the desired state of an object (here: network service)
