@@ -58,7 +58,7 @@ kubectl delete deployment eae-vnf
 
 *Note: This is still under development*
 
-#### Starting NS1
+#### Starting both services
 
 To simplify, starting all containers of both network services, we use the Kubernetes descriptors. By applying the `apply` command to the whole `k8s` directory, it will first try to reach the desired state described in `ns1.yml` and then the one of `ns2.yml`.
 
@@ -79,7 +79,7 @@ sm-ns1-deployment-5564965dcc-n5d57   3/3     Running   0          42s
 sm-ns2-deployment-67c8f6574f-9zb82   2/2     Running   0          42s
 ```
 
-#### Accessing the service
+#### Accessing the services
 
 Example: Access the EAE
 
