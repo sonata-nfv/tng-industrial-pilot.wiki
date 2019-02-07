@@ -24,9 +24,9 @@ sudo snap alias microk8s.kubectl kubectl
 
 ## Local deployment on microk8s/minikube
 
-### Example: Deploy individual VNF (EAE)
+### Intro example: Deploy individual VNF (EAE)
 
-#### Starting the VNF
+#### Starting the EAE VNF
 
 ```bash
 # start container, which is available on DockerHub
@@ -54,28 +54,51 @@ kubectl delete services eae-vnf
 kubectl delete deployment eae-vnf
 ```
 
-### Example: Deploy entire service (NS1)
+### Deploy NS1 and NS2 together using the descriptors
 
 *Note: This is still under development*
 
 #### Starting NS1
 
+To simplify, starting all containers of both network services, we use the Kubernetes descriptors. By applying the `apply` command to the whole `k8s` directory, it will first try to reach the desired state described in `ns1.yml` and then the one of `ns2.yml`.
+
 ```bash
-# cd to the k8s directory
-kubectl apply -f ns1.yml
+# from project root
+$ kubectl apply -f k8s
+service/ns1 created
+deployment.apps/sm-ns1-deployment created
+deployment.apps/sm-ns2-deployment created
 ```
 
-This automatically pulls all images and starts the VNFs. You can check the success like this:
+You can check that all pods with the containers inside are started:
 
 ```bash
 $ kubectl get pods
 NAME                                 READY   STATUS    RESTARTS   AGE
-sm-ns1-deployment-66797786d7-hqpmk   3/3     Running   0          35s
+sm-ns1-deployment-5564965dcc-n5d57   3/3     Running   0          42s
+sm-ns2-deployment-67c8f6574f-9zb82   2/2     Running   0          42s
 ```
 
 #### Accessing the service
 
 Example: Access the EAE
+
+##### Using kubectl proxy
+
+In a separate terminal, start `kubectl proxy`.
+
+Get the name of the NS1 pod by copying it from `kubectl get pods`.
+For automation, you can use a go-template for filtering the pod name:
+
+```bash
+$ kubectl get pods -o go-template --template '{{range .items}}{{.metadata.name}}{{"\n"}}{{end}}'
+sm-ns1-deployment-5564965dcc-n5d57
+sm-ns2-deployment-67c8f6574f-9zb82
+```
+
+*TODO*
+
+##### Using cluster IP + service port
 
 1. Get the cluster IP:
    ```bash
@@ -95,11 +118,11 @@ Example: Access the EAE
 
 #### Terminate and clean up
 
-It's easiest to use the label `app=ns1` to filter and select the correct service and deployment to delete.
+It's easiest to use the label `pilot=sm` to filter and select the correct services and deployments of both NS1 and NS2 belonging to the SM pilot, which we want to delete.
 
 ```bash
-kubectl delete deployment -l app=ns1
-kubectl delete service -l app=ns1
+kubectl delete deployment -l pilot=sm
+kubectl delete service -l pilot=sm
 ```
 
 ## Background
