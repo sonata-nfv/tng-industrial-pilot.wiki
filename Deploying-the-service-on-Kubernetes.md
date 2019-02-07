@@ -86,11 +86,11 @@ Example: Access the EAE
 1. Get the service's port:
    ```bash
    $ kubectl get service -l app=ns1
-   NAME   TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
-   ns1    LoadBalancer   10.106.43.175   <pending>     3000:31355/TCP   15m
+   NAME   TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                         AGE
+   ns1    LoadBalancer   10.104.11.223   <pending>     1883:30564/TCP,3000:30002/TCP   15m
    ```
-   Here, the port is 31355.
-1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `https://192.168.99.100:31355`.
+   Here, the EAE's port 3000 (inside the cluster) is mapped to 30002 for external access.
+1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30002`. Attention: Using `https://` will not work.
 
 #### Terminate and clean up
 
@@ -107,6 +107,7 @@ kubectl delete service -l app=ns1
 
 * Deployment: Desired state of an app. Specifies containers, number of replications, etc.
 * Service: External access and load balancing to deployed app
+* Ingress: Can simplify external access to a service
 * Pod: Created/destroyed automatically as part of a deployment
 * Kubernetes objects: Described using yaml, which specify the desired state of an object (here: network service)
 
