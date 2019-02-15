@@ -1,4 +1,6 @@
-# Kubernetes deployment
+# Deployment of the smart manufacturing services on microk8s (or minikube)
+
+As a first step before deployment on regular Kubernetes.
 
 Related issues:
 
@@ -9,7 +11,7 @@ Related artifacts:
 
 * [Kubernetes resource descriptors](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s)
 
-## Local setup of microk8s/minikube
+## Setup
 
 ### Setup of microk8s on Ubuntu (recommended)
 
@@ -31,7 +33,24 @@ sudo snap alias microk8s.kubectl kubectl
 * Option 2: You can download the binaries for `kubectl` and `minikube` and add them to your path as described [here](https://www.assistanz.com/installing-minikube-on-windows-10-home-edition-using-virtualbox/)
 
 
-## Local deployment on microk8s/minikube
+## Starting microk8s/minikube
+
+microk8s:
+
+```bash
+sudo mikrok8s.start
+```
+
+minikube:
+
+```bash
+minikube start
+# check status
+minikube status
+```
+
+
+## Deployment on microk8s/minikube
 
 ### Intro example: Deploy individual VNF (EAE)
 
@@ -123,7 +142,9 @@ sm-ns2-deployment-67c8f6574f-9zb82
    ns1    LoadBalancer   10.104.11.223   <pending>     1883:30564/TCP,3000:30002/TCP   15m
    ```
    Here, the EAE's port 3000 (inside the cluster) is mapped to 30002 for external access.
-1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30002`. Attention: Using `https://` will not work.
+1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30002`. Grafana's default login is: admin, admin
+
+*Attention:* Using `https://` will not work. The port number is assigned randomly.
 
 #### Terminate and clean up
 
