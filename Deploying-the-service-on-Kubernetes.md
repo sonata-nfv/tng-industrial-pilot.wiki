@@ -161,6 +161,35 @@ Pods and containers in pods should be able to talk to each other through their c
 
 > For example, if you have a Service called "my-service" in a Kubernetes Namespace called "my-ns", a DNS record for "my-service.my-ns" is created. Pods which exist in the "my-ns" Namespace should be able to find it by simply doing a name lookup for "my-service".
 
+* Use services to connect
+* `NodePort` is fine for single-node deployments like minikube or microk8s (default, ie, `LoadBalancer` not supported there, I think)
+* Different port specifications:
+  * `port`: Port of the service to use in order to access a certain container
+  * `targetPort`: Port of the container that the service should connect to (default: same as `port`). Can be the `name` of the container's port, such that the port number can change without breaking the service.
+  * `nodePort`: Externally exposed port to access the service (default: random in range 30000–32767)
+
+## Debugging
+
+When accessing a specific container, you always need the pod name (`kubectl get pods`) and the container name (specified in the Kubernetes yaml descriptors). The examples here use a pod `sm-ns1-deployment-975657c95-5sg98` and the container `vnf-cc-processor`.
+
+Attach to running container:
+
+```bash
+kubectl attach -it sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor
+```
+
+Connect to running container and [get shell access](https://kubernetes.io/docs/tasks/debug-application-cluster/get-shell-running-container/):
+
+```bash
+kubectl exec -it sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor -- /bin/bash
+```
+
+Get logs from a container:
+
+```bash
+kubectl logs -f sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor
+```
+
 ## Background
 
 ### Kubernetes concepts/terminology summary
@@ -177,3 +206,4 @@ Pods and containers in pods should be able to talk to each other through their c
 * [Minikube quickstart](https://kubernetes.io/docs/setup/minikube/)
 * [Most important Kubernetes terminology](https://kubernetes.io/docs/reference/glossary/?fundamental=true)
 * [Kubernetes equivalents to typical Docker commands](https://kubernetes.io/docs/reference/kubectl/docker-cli-to-kubectl/)
+* [Differences between NodePort, LoadBalancer, Ingress](https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0)
