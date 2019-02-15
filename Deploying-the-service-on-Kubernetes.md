@@ -185,7 +185,6 @@ Pods and containers in pods should be able to talk to each other through their c
 
 * [Service debugging](https://kubernetes.io/docs/tasks/debug-application-cluster/debug-service/)
 * [Connect frontend to backend example](https://kubernetes.io/docs/tasks/access-application-cluster/connecting-frontend-backend/)
-
 * Use services to connect
 * `NodePort` is fine for single-node deployments like minikube or microk8s (default, ie, `LoadBalancer` not supported there, I think)
 * Different port specifications:
