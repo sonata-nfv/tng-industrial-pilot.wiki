@@ -155,11 +155,36 @@ kubectl delete deployment -l pilot=sm
 kubectl delete service -l pilot=sm
 ```
 
+
 ## Networking
+
+### Testing MQTT: Broker - Client (CC Processor) connection
+
+After starting the deployment and service (see above), connect to the CC processor (get pod name from `kubectl get pods`):
+
+```bash
+# get bash access
+kubectl exec -it sm-ns1-deployment-975657c95-g5sx5 -c vnf-cc-processor -- /bin/bash
+# inside the container, use the mosquitto client to connect to the broker at port 1883 (and test topic "abc")
+root@sm-ns1-deployment-975657c95-g5sx5:/# mosquitto_sub -d -p 1883 -t abc
+Client mosqsub|29-sm-ns1-deplo sending CONNECT
+Client mosqsub|29-sm-ns1-deplo received CONNACK (0)
+Client mosqsub|29-sm-ns1-deplo sending SUBSCRIBE (Mid: 1, Topic: abc, QoS: 0)
+Client mosqsub|29-sm-ns1-deplo received SUBACK
+Subscribed (mid: 1): 0
+# connection successful!
+```
+
+### Kubernetes DNS
 
 Pods and containers in pods should be able to talk to each other through their corresponding services. Inside the cluster, the k8s DNS allows using the service name as described [here](https://kubernetes.io/docs/concepts/services-networking/service/#dns):
 
 > For example, if you have a Service called "my-service" in a Kubernetes Namespace called "my-ns", a DNS record for "my-service.my-ns" is created. Pods which exist in the "my-ns" Namespace should be able to find it by simply doing a name lookup for "my-service".
+
+### General notes
+
+* [Service debugging](https://kubernetes.io/docs/tasks/debug-application-cluster/debug-service/)
+* [Connect frontend to backend example](https://kubernetes.io/docs/tasks/access-application-cluster/connecting-frontend-backend/)
 
 * Use services to connect
 * `NodePort` is fine for single-node deployments like minikube or microk8s (default, ie, `LoadBalancer` not supported there, I think)
@@ -171,6 +196,8 @@ Pods and containers in pods should be able to talk to each other through their c
 ## Debugging
 
 When accessing a specific container, you always need the pod name (`kubectl get pods`) and the container name (specified in the Kubernetes yaml descriptors). The examples here use a pod `sm-ns1-deployment-975657c95-5sg98` and the container `vnf-cc-processor`.
+
+### Accessing a container
 
 Attach to running container:
 
@@ -184,10 +211,26 @@ Connect to running container and [get shell access](https://kubernetes.io/docs/t
 kubectl exec -it sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor -- /bin/bash
 ```
 
-Get logs from a container:
+### Logs
+
+Useful flag: `-f` streams the log output continously
+
+Get logs from a container (from stdout):
 
 ```bash
-kubectl logs -f sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor
+kubectl logs sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor
+```
+
+Look at specific log file (depends on the file to which the containers write their log):
+
+```bash
+kubectl exec -it sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor -- cat /var/cc.log
+```
+
+From all containers of a service:
+
+```bash
+kubectl logs -l app=ns1 --all-containers=true
 ```
 
 ## Background
