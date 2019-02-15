@@ -38,7 +38,7 @@ sudo snap alias microk8s.kubectl kubectl
 microk8s:
 
 ```bash
-sudo mikrok8s.start
+sudo microk8s.start
 ```
 
 minikube:
