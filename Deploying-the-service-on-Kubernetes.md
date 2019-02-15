@@ -1,5 +1,14 @@
 # Kubernetes deployment
 
+Related issues:
+
+* [Migrate Emulator Pilot to native K8s](https://github.com/sonata-nfv/tng-industrial-pilot/issues/72)
+* [SP-using-K8s deployment of pilot](https://github.com/sonata-nfv/tng-industrial-pilot/issues/76)
+
+Related artifacts:
+
+* [Kubernetes resource descriptors](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s)
+
 ## Local setup of microk8s/minikube
 
 ### Setup of microk8s on Ubuntu (recommended)
