@@ -144,7 +144,7 @@ sm-ns2-deployment-67c8f6574f-9zb82
    Here, the EAE's port 3000 (inside the cluster) is mapped to 30002 for external access.
 1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30002`. Grafana's default login is: admin, admin
 
-*Attention:* Using `https://` will not work. The port number is assigned randomly.
+*Attention:* Using `https://` will not work.
 
 #### Terminate and clean up
 
@@ -219,12 +219,6 @@ Get logs from a container (from stdout):
 
 ```bash
 kubectl logs sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor
-```
-
-Look at specific log file (depends on the file to which the containers write their log):
-
-```bash
-kubectl exec -it sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor -- cat /var/cc.log
 ```
 
 From all containers of a service:
