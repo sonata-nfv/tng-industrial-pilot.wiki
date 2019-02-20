@@ -51,39 +51,7 @@ minikube status
 ```
 
 
-## Deployment on microk8s/minikube
-
-### Intro example: Deploy individual VNF (EAE)
-
-#### Starting the EAE VNF
-
-```bash
-# start container, which is available on DockerHub
-kubectl run --image=sonatanfv/vnf-eae:k8s eae-vnf --port=3000
-# expose the deployed container by creating a service
-kubectl expose deployment eae-vnf --type=NodePort
-# check the container is running
-kubectl get pods
-```
-
-#### Accessing the VNF
-
-In minikube, you can access the service using `minikube service eae-vnf`, which will open a browser and navigate to the URL of the service.
-You can also check the minikube dashboard, by calling `minikube dashboard`.
-
-Otherwise, `kubectl cluster-info` will give you the IP address of the cluster, where you'll be able to access the VNF via the port set at `kubectl run` (in this case 3000).
-
-You can now access the Grafana dashboard, which is deployed via k8s.
-
-#### Clean up
-
-```bash
-# remove service and deployment again
-kubectl delete services eae-vnf
-kubectl delete deployment eae-vnf
-```
-
-### Deploy NS1 and NS2 together using the descriptors
+## Deployment of NS1 and NS2 using the descriptors
 
 *Note: This is still under development*
 
@@ -237,6 +205,7 @@ kubectl logs -l app=ns1 --all-containers=true
 * Ingress: Can simplify external access to a service
 * Pod: Created/destroyed automatically as part of a deployment
 * Kubernetes objects: Described using yaml, which specify the desired state of an object (here: network service)
+* Labels: Arbitrary key-value-pairs to easily identify and select any object (e.g., deployment or service)
 
 ### Useful references
 
@@ -244,3 +213,33 @@ kubectl logs -l app=ns1 --all-containers=true
 * [Most important Kubernetes terminology](https://kubernetes.io/docs/reference/glossary/?fundamental=true)
 * [Kubernetes equivalents to typical Docker commands](https://kubernetes.io/docs/reference/kubectl/docker-cli-to-kubectl/)
 * [Differences between NodePort, LoadBalancer, Ingress](https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0)
+
+### Intro example: Deploy individual VNF (EAE)
+
+#### Starting the EAE VNF
+
+```bash
+# start container, which is available on DockerHub
+kubectl run --image=sonatanfv/vnf-eae:k8s eae-vnf --port=3000
+# expose the deployed container by creating a service
+kubectl expose deployment eae-vnf --type=NodePort
+# check the container is running
+kubectl get pods
+```
+
+#### Accessing the VNF
+
+In minikube, you can access the service using `minikube service eae-vnf`, which will open a browser and navigate to the URL of the service.
+You can also check the minikube dashboard, by calling `minikube dashboard`.
+
+Otherwise, `kubectl cluster-info` will give you the IP address of the cluster, where you'll be able to access the VNF via the port set at `kubectl run` (in this case 3000).
+
+You can now access the Grafana dashboard, which is deployed via k8s.
+
+#### Clean up
+
+```bash
+# remove service and deployment again
+kubectl delete services eae-vnf
+kubectl delete deployment eae-vnf
+```
