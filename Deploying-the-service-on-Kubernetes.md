@@ -55,7 +55,7 @@ minikube status
 
 *Note: This is still under development*
 
-#### Starting both services
+### Starting both services
 
 To simplify starting all containers of both network services, we use the Kubernetes descriptors. By applying the `apply` command to the whole `ns1` and `ns2` directory, respectively. This will trigger Kubernetes to create the deployments and services described in the `.yml` files (one per CDU).
 
@@ -85,11 +85,9 @@ ns2-dt-deployment-6f8486884-pvbfm              1/1     Running   0          18s
 ns2-mdc-deployment-655dfddc7b-4hvr7            1/1     Running   0          18s
 ```
 
-#### Accessing the services
+### Accessing the services
 
 Example: Access the EAE
-
-##### Using cluster IP + service port
 
 1. Get the cluster IP:
    ```bash
@@ -109,7 +107,7 @@ Example: Access the EAE
 
 *Attention:* Using `https://` will not work.
 
-#### Terminate and clean up
+### Terminate and clean up
 
 It's easiest to use the label `pilot=sm` to filter and select the correct services and deployments of both NS1 and NS2 belonging to the SM pilot, which we want to delete.
 
@@ -123,11 +121,13 @@ kubectl delete service -l pilot=sm
 
 ### Testing MQTT: Broker - Client (CC Processor) connection
 
+*FIXME: This used to work via localhost for containers within one pod. But not yet across pods.*
+
 After starting the deployment and service (see above), connect to the CC processor (get pod name from `kubectl get pods`):
 
 ```bash
 # get bash access
-kubectl exec -it sm-ns1-deployment-975657c95-g5sx5 -c vnf-cc-processor -- /bin/bash
+kubectl exec -it sm-ns1-deployment-975657c95-g5sx5 -- /bin/bash
 # inside the container, use the mosquitto client to connect to the broker at port 1883 (and test topic "abc")
 root@sm-ns1-deployment-975657c95-g5sx5:/# mosquitto_sub -d -p 1883 -t abc
 Client mosqsub|29-sm-ns1-deplo sending CONNECT
@@ -136,6 +136,17 @@ Client mosqsub|29-sm-ns1-deplo sending SUBSCRIBE (Mid: 1, Topic: abc, QoS: 0)
 Client mosqsub|29-sm-ns1-deplo received SUBACK
 Subscribed (mid: 1): 0
 # connection successful!
+```
+
+At the same time watch the logs of the CC broker:
+
+```bash
+$ kubectl logs -f ns1-cc-broker-deployment-867484cd6b-s8f7k
+CC-CDU01 (broker): Starting Mosquitto ...
+1550678435: mosquitto version 1.5.5 starting
+1550678435: Using default config.
+1550678435: Opening ipv4 listen socket on port 1883.
+1550678435: Opening ipv6 listen socket on port 1883.
 ```
 
 ### Kubernetes DNS
@@ -157,20 +168,20 @@ Pods and containers in pods should be able to talk to each other through their c
 
 ## Debugging
 
-When accessing a specific container, you always need the pod name (`kubectl get pods`) and the container name (specified in the Kubernetes yaml descriptors). The examples here use a pod `sm-ns1-deployment-975657c95-5sg98` and the container `vnf-cc-processor`.
+When accessing a specific container, you always need the pod name (`kubectl get pods`). As we assume 1 CDU = 1 pod, we always only have one container per pod and don't need further selection of containers within a pod.
 
 ### Accessing a container
 
 Attach to running container:
 
 ```bash
-kubectl attach -it sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor
+kubectl attach -it ns1-cc-broker-deployment-867484cd6b-s8f7k
 ```
 
 Connect to running container and [get shell access](https://kubernetes.io/docs/tasks/debug-application-cluster/get-shell-running-container/):
 
 ```bash
-kubectl exec -it sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor -- /bin/bash
+kubectl exec -it ns1-cc-broker-deployment-867484cd6b-s8f7k -- /bin/bash
 ```
 
 ### Logs
@@ -180,14 +191,16 @@ Useful flag: `-f` streams the log output continously
 Get logs from a container (from stdout):
 
 ```bash
-kubectl logs sm-ns1-deployment-975657c95-5sg98 -c vnf-cc-processor
+kubectl logs ns1-cc-broker-deployment-867484cd6b-s8f7k
 ```
 
 From all containers of a service:
 
 ```bash
-kubectl logs -l app=ns1 --all-containers=true
+kubectl logs -l ns=ns1 --all-containers=true
 ```
+
+You can also use different selectors, e.g., `cnf=cc`, `cdu=cc-broker`, `pilot=sm`.
 
 ## Background
 
