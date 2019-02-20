@@ -57,43 +57,37 @@ minikube status
 
 #### Starting both services
 
-To simplify, starting all containers of both network services, we use the Kubernetes descriptors. By applying the `apply` command to the whole `k8s` directory, it will first try to reach the desired state described in `ns1.yml` and then the one of `ns2.yml`.
+To simplify starting all containers of both network services, we use the Kubernetes descriptors. By applying the `apply` command to the whole `ns1` and `ns2` directory, respectively. This will trigger Kubernetes to create the deployments and services described in the `.yml` files (one per CDU).
 
 ```bash
 # from project root
-$ kubectl apply -f k8s
-service/ns1 created
-deployment.apps/sm-ns1-deployment created
-deployment.apps/sm-ns2-deployment created
+$ cd k8s
+$ kubectl apply -f ns1
+service/ns1-cc-broker-service created
+deployment.apps/ns1-cc-broker-deployment created
+deployment.apps/ns1-cc-processor-deployment created
+service/ns1-eae-service created
+deployment.apps/ns1-eae-deployment created
+$ kubectl apply -f ns2
+deployment.apps/ns2-dt-deployment created
+deployment.apps/ns2-mdc-deployment created
 ```
 
 You can check that all pods with the containers inside are started:
 
 ```bash
 $ kubectl get pods
-NAME                                 READY   STATUS    RESTARTS   AGE
-sm-ns1-deployment-5564965dcc-n5d57   3/3     Running   0          42s
-sm-ns2-deployment-67c8f6574f-9zb82   2/2     Running   0          42s
+NAME                                           READY   STATUS    RESTARTS   AGE
+ns1-cc-broker-deployment-867484cd6b-d59kb      1/1     Running   0          37s
+ns1-cc-processor-deployment-5d64659ff8-4l445   1/1     Running   0          37s
+ns1-eae-deployment-787c944c87-7jjcz            1/1     Running   0          37s
+ns2-dt-deployment-6f8486884-pvbfm              1/1     Running   0          18s
+ns2-mdc-deployment-655dfddc7b-4hvr7            1/1     Running   0          18s
 ```
 
 #### Accessing the services
 
 Example: Access the EAE
-
-##### Using kubectl proxy
-
-In a separate terminal, start `kubectl proxy`.
-
-Get the name of the NS1 pod by copying it from `kubectl get pods`.
-For automation, you can use a go-template for filtering the pod name:
-
-```bash
-$ kubectl get pods -o go-template --template '{{range .items}}{{.metadata.name}}{{"\n"}}{{end}}'
-sm-ns1-deployment-5564965dcc-n5d57
-sm-ns2-deployment-67c8f6574f-9zb82
-```
-
-*TODO*
 
 ##### Using cluster IP + service port
 
@@ -106,12 +100,12 @@ sm-ns2-deployment-67c8f6574f-9zb82
    Here, the IP is 192.168.99.100
 1. Get the service's port:
    ```bash
-   $ kubectl get service -l app=ns1
-   NAME   TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                         AGE
-   ns1    LoadBalancer   10.104.11.223   <pending>     1883:30564/TCP,3000:30002/TCP   15m
+   $ kubectl get service -l cdu=eae
+   NAME              TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+   ns1-eae-service   NodePort   10.106.244.214   <none>        3000:30000/TCP   81s
    ```
-   Here, the EAE's port 3000 (inside the cluster) is mapped to 30002 for external access.
-1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30002`. Grafana's default login is: admin, admin
+   Here, the EAE's port 3000 (inside the cluster) is mapped to 30000 for external access.
+1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30000. Grafana's default login is: admin, admin
 
 *Attention:* Using `https://` will not work.
 
