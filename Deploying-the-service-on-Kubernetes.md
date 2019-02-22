@@ -28,10 +28,25 @@ sudo snap alias microk8s.kubectl kubectl
 # start/stop with sudo mikrok8s.start/.stop
 ```
 
-### Setup of k8s on Windows
+Enable DNS and check that it's running:
+
+```bash
+$microk8s.enable dns dashboard
+
+$kubectl cluster-info
+Kubernetes master is running at http://127.0.0.1:8080
+Heapster is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/heapster/proxy
+KubeDNS is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+Grafana is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/monitoring-grafana/proxy
+InfluxDB is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/monitoring-influxdb:http/proxy
+```
+
+### Setup of minikube on Windows
 
 * Option 1: If you have Docker for Desktop, you can simply enable Kubernetes in the settings
 * Option 2: You can download the binaries for `kubectl` and `minikube` and add them to your path as described [here](https://www.assistanz.com/installing-minikube-on-windows-10-home-edition-using-virtualbox/)
+
+Here, DNS seems to be enabled by default. Check with `kubectl cluster-info`.
 
 
 ## Starting microk8s/minikube
@@ -40,10 +55,7 @@ microk8s:
 
 ```bash
 microk8s.start
-
-# enable DNS
-microk8s.enable dns dashboard
-# check that it's enabled
+# check status
 microk8s.status
 ```
 
@@ -53,8 +65,6 @@ minikube:
 minikube start
 # check status
 minikube status
-
-# TODO: DNS?
 ```
 
 
@@ -235,6 +245,8 @@ Connect to running container and [get shell access](https://kubernetes.io/docs/t
 ```bash
 kubectl exec -it ns1-cc-broker-deployment-867484cd6b-s8f7k -- /bin/bash
 ```
+
+*Note:* On Windows, MINGW64 (git bash) does not seem to work (`Unable to use a TTY...`), but PowerShell does.
 
 ### Logs
 
