@@ -39,7 +39,12 @@ sudo snap alias microk8s.kubectl kubectl
 microk8s:
 
 ```bash
-sudo microk8s.start
+microk8s.start
+
+# enable DNS
+microk8s.enable dns dashboard
+# check that it's enabled
+microk8s.status
 ```
 
 minikube:
@@ -48,6 +53,8 @@ minikube:
 minikube start
 # check status
 minikube status
+
+# TODO: DNS?
 ```
 
 
@@ -119,17 +126,46 @@ kubectl delete service -l pilot=sm
 
 ## Networking
 
-### Testing MQTT: Broker - Client (CC Processor) connection
+**Important:** In `microk8s`, Kubernetes DNS is disabled by default! You have to enable it first:
 
-*FIXME: This used to work via localhost for containers within one pod. But not yet across pods.*
+```bash
+$ microk8s.enable dns dashboard
+Enabling DNS
+Applying manifest
+service/kube-dns created
+serviceaccount/kube-dns created
+configmap/kube-dns created
+deployment.extensions/kube-dns created
+Restarting kubelet
+DNS is enabled
+Enabling dashboard
+secret/kubernetes-dashboard-certs created
+serviceaccount/kubernetes-dashboard created
+deployment.apps/kubernetes-dashboard created
+service/kubernetes-dashboard created
+service/monitoring-grafana created
+service/monitoring-influxdb created
+service/heapster created
+deployment.extensions/monitoring-influxdb-grafana-v4 created
+serviceaccount/heapster created
+configmap/heapster-config created
+configmap/eventer-config created
+deployment.extensions/heapster-v1.5.2 created
+dashboard enabled
+```
+
+### Testing connection between containers/pods
+
+#### MQTT: Broker - Client (CC Processor) connection
 
 After starting the deployment and service (see above), connect to the CC processor (get pod name from `kubectl get pods`):
 
 ```bash
 # get bash access
 kubectl exec -it sm-ns1-deployment-975657c95-g5sx5 -- /bin/bash
+
 # inside the container, use the mosquitto client to connect to the broker at port 1883 (and test topic "abc")
-root@sm-ns1-deployment-975657c95-g5sx5:/# mosquitto_sub -d -p 1883 -t abc
+root@sm-ns1-deployment-975657c95-g5sx5:/# mosquitto_sub -d -h ns1-cc-broker-service -p 1883 -t abc
 Client mosqsub|29-sm-ns1-deplo sending CONNECT
 Client mosqsub|29-sm-ns1-deplo received CONNACK (0)
 Client mosqsub|29-sm-ns1-deplo sending SUBSCRIBE (Mid: 1, Topic: abc, QoS: 0)
@@ -149,11 +185,27 @@ CC-CDU01 (broker): Starting Mosquitto ...
 1550678435: Opening ipv6 listen socket on port 1883.
 ```
 
-### Kubernetes DNS
+#### wget: Access EAE's Grafana dashboard from CC broker
 
-Pods and containers in pods should be able to talk to each other through their corresponding services. Inside the cluster, the k8s DNS allows using the service name as described [here](https://kubernetes.io/docs/concepts/services-networking/service/#dns):
+*Note: This may be subject to change as details of the services (e.g., ports) are updated.*
 
-> For example, if you have a Service called "my-service" in a Kubernetes Namespace called "my-ns", a DNS record for "my-service.my-ns" is created. Pods which exist in the "my-ns" Namespace should be able to find it by simply doing a name lookup for "my-service".
+Check that the service is running:
+
+```bash
+$ kubectl get services ns1-eae-service
+NAME              TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
+ns1-eae-service   ClusterIP   10.152.183.204   <none>        80/TCP    5m18s
+```
+
+Connect to one of the other pods (e.g., CC broker) and try to access the EAE's dashboard:
+
+```bash
+$ kubectl exec -it ns1-cc-broker-deployment-867484cd6b-4krr2 -- /bin/bash
+root@ns1-cc-broker-deployment-867484cd6b-4krr2:/# curl ns1-eae-service
+<a href="/login">Found</a>.
+```
+
+Works!
 
 ### General notes
 
