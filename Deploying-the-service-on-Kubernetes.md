@@ -195,7 +195,7 @@ CC-CDU01 (broker): Starting Mosquitto ...
 1550678435: Opening ipv6 listen socket on port 1883.
 ```
 
-#### wget: Access EAE's Grafana dashboard from CC broker
+#### curl: Access EAE's Grafana dashboard from CC broker
 
 *Note: This may be subject to change as details of the services (e.g., ports) are updated.*
 
