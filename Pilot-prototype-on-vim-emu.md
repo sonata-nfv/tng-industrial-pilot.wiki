@@ -141,7 +141,7 @@ $ vim-emu compute list
 docker exec -it mn.vnf_cc.cdu02 tail -f /var/cc.log
 
 # alternative
-docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/+
+docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
 ```
 #### Step 8: Terminate the services:
 **ATTANTION:** It is important to terminate the services before the emulator is stopped, to ensure that the DT correctly unmounts the shared folder. Otherwise vim-emu and the DT container will hang!
@@ -183,13 +183,13 @@ This is automatically done by `./instantiate-ns2.sh`.
 ### Checks
 ```sh
 # check if the RTR (NS2) can ping CC (NS1)
-docker exec -it mn.vnf_rtr.cdu01 ping 30.0.1.1
+docker exec -it mn.vnf_rtr.cdu01 ping 30.0.0.1
 # check if the MDC (NS2) can ping CC (NS1)
-docker exec -it mn.vnf_mdc.cdu01 ping 30.0.1.1
+docker exec -it mn.vnf_mdc.cdu01 ping 30.0.0.1
 # check if the MDC (NS2) publishes random data to the CC (NS1) broker
-docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t machines/+/sensors/+
+docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t machines/+/sensors/+
 # or (with real MDC)
-docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.1.1 -p 1883 -v -t WIMMS/+/+
+docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
 # or (with real CC)
 docker exec -it mn.vnf_cc.cdu02 tail -f /var/cc.log
 ```
