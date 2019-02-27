@@ -70,8 +70,6 @@ minikube status
 
 ## Deployment of NS1 and NS2 using the descriptors
 
-*Note: This is still under development*
-
 ### Starting both services
 
 To simplify starting all containers of both network services, we use the Kubernetes descriptors. By applying the `apply` command to the whole `ns1` and `ns2` directory, respectively. This will trigger Kubernetes to create the deployments and services described in the `.yml` files (one per CDU).
@@ -254,7 +252,7 @@ Connect to running container and [get shell access](https://kubernetes.io/docs/t
 kubectl exec -it ns1-cc-broker-deployment-867484cd6b-s8f7k -- /bin/bash
 ```
 
-*Note:* On Windows, MINGW64 (git bash) does not seem to work (`Unable to use a TTY...`), but PowerShell does.
+**Note**: On Windows, MINGW64 (git bash) does not seem to work (`Unable to use a TTY...`), but PowerShell does.
 
 ### Logs
 
