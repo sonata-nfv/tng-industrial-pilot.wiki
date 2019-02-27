@@ -139,9 +139,10 @@ kubectl delete service -l pilot=sm
 
 * Each CDU is deployed as a separate container in a separate pod
 * Each pod has its own k8s service, which allows accessing the pod from another pod using the service name (and Kubernetes DNS)
-* The k8s service name will be `vendor-name-version-NS_UUID` based on the vendor, name, and version of the CDU, which are fixed an known
-* The SP will provide the `NS_UUID` as environmental variable to all CDUs/containers when starting a network service
-* In doing so, each CDU knows how to connect to other CDUs
+* When starting a NS, the SP will provide the service names of all CDUs as environmental variables (key, value pairs)
+* The key is `vendor.name.version.cdu_id`, which are specified in the descriptors and known by the CDUs
+* The values are the k8s service names of each CDU, e.g., `vendor.name.version.cdu_id.uuid`, which are created by the SP when starting a NS
+* In doing so, each CDU can simply connect to another CDU by checking the value with the k8s service name using the CDU's vendor, name, version, cdu ID as key.
 
 ### Testing connection between containers/pods
 
