@@ -133,8 +133,17 @@ kubectl delete deployment -l pilot=sm
 kubectl delete service -l pilot=sm
 ```
 
-
 ## Networking
+
+### General networking concept using SP and k8s
+
+* Each CDU is deployed as a separate container in a separate pod
+* Each pod has its own k8s service, which allows accessing the pod from another pod using the service name (and Kubernetes DNS)
+* The k8s service name will be `vendor-name-version-NS_UUID` based on the vendor, name, and version of the CDU, which are fixed an known
+* The SP will provide the `NS_UUID` as environmental variable to all CDUs/containers when starting a network service
+* In doing so, each CDU knows how to connect to other CDUs
+
+### Testing connection between containers/pods
 
 **Important:** In `microk8s`, Kubernetes DNS is disabled by default! You have to enable it first:
 
@@ -163,8 +172,6 @@ configmap/eventer-config created
 deployment.extensions/heapster-v1.5.2 created
 dashboard enabled
 ```
-
-### Testing connection between containers/pods
 
 #### MQTT: Broker - Client (CC Processor) connection
 
