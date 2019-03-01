@@ -12,6 +12,11 @@ Related artifacts:
 * [Kubernetes resource descriptors](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s)
 * CNF containers with `:k8s` tag (see [VNFs directory](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs))
 
+Related wiki pages:
+
+* [Connecting the digital twin](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Connecting-the-digital-twin)
+* [Pilot prototype on vim emu](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Pilot-prototype-on-vim-emu)
+
 ## Setup
 
 ### Setup of microk8s on Ubuntu (recommended)
