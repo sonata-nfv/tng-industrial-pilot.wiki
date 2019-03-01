@@ -147,58 +147,79 @@ kubectl delete service -l pilot=sm
 **Important:** In `microk8s`, Kubernetes DNS is disabled by default! You have to enable it first:
 
 ```bash
-$ microk8s.enable dns dashboard
-Enabling DNS
-Applying manifest
-service/kube-dns created
-serviceaccount/kube-dns created
-configmap/kube-dns created
-deployment.extensions/kube-dns created
-Restarting kubelet
-DNS is enabled
-Enabling dashboard
-secret/kubernetes-dashboard-certs created
-serviceaccount/kubernetes-dashboard created
-deployment.apps/kubernetes-dashboard created
-service/kubernetes-dashboard created
-service/monitoring-grafana created
-service/monitoring-influxdb created
-service/heapster created
-deployment.extensions/monitoring-influxdb-grafana-v4 created
-serviceaccount/heapster created
-configmap/heapster-config created
-configmap/eventer-config created
-deployment.extensions/heapster-v1.5.2 created
-dashboard enabled
+microk8s.enable dns dashboard
 ```
 
-#### MQTT: Broker - Client (CC Processor) connection
+#### MQTT connection between MDC, CC broker, and CC processor
 
-After starting the deployment and service (see above), connect to the CC processor (get pod name from `kubectl get pods`):
+After starting the deployment and services (see above), check the logs of the three VNFs to verify that the MQTT connection works. First get the pod names:
 
 ```bash
-# get bash access
-kubectl exec -it sm-ns1-deployment-975657c95-g5sx5 -- /bin/bash
-
-# inside the container, use the mosquitto client to connect to the broker at port 1883 (and test topic "abc")
-root@sm-ns1-deployment-975657c95-g5sx5:/# mosquitto_sub -d -h ns1-cc-broker-service -p 1883 -t abc
-Client mosqsub|29-sm-ns1-deplo sending CONNECT
-Client mosqsub|29-sm-ns1-deplo received CONNACK (0)
-Client mosqsub|29-sm-ns1-deplo sending SUBSCRIBE (Mid: 1, Topic: abc, QoS: 0)
-Client mosqsub|29-sm-ns1-deplo received SUBACK
-Subscribed (mid: 1): 0
-# connection successful!
+$ kubectl get pods
+NAME                                           READY   STATUS              RESTARTS   AGE
+ns1-cc-broker-deployment-867484cd6b-nxjsx      1/1     Running             0          2m10s
+ns1-cc-processor-deployment-7d9ddc9599-c9gz2   1/1     Running             0          2m10s
+ns1-eae-deployment-787c944c87-n88gm            1/1     Running             0          2m10s
+ns2-mdc-deployment-5544c6589-r94x5             0/1     ContainerCreating   0          2s
 ```
 
-At the same time watch the logs of the CC broker:
+Check logs of all VNFs using MQTT (MDC, CC broker, and CC processor):
 
 ```bash
-$ kubectl logs -f ns1-cc-broker-deployment-867484cd6b-s8f7k
+# mdc (publish)
+$ kubectl logs ns2-mdc-deployment-5544c6589-r94x5
+SIOCADDRT: Operation not permitted
+MDC: Configured route to NS1 over RTR:
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         172.17.0.1      0.0.0.0         UG    0      0        0 eth0
+172.17.0.0      0.0.0.0         255.255.0.0     U     0      0        0 eth0
+MDC: Starting SAMBA server (in background)...
+MDC: Starting MDC VNF APP ...
+debug_parse_params: unrecognized debug class name or format [verbose]
+smbd version 4.3.11-Ubuntu started.
+Copyright Andrew Tridgell and the Samba Team 1992-2015
+STATUS=daemon 'smbd' finished starting up and ready to serve connections
+---------------------------------------------
+Machine defined:  WIMMS
+Path defined:  /em63_share
+Use  parameter.em63
+Connecting to broker  ns1-cc-broker-service
+Connected.
+...
+
+# cc broker (broker)
+$ kubectl logs ns1-cc-broker-deployment-867484cd6b-nxjsx
 CC-CDU01 (broker): Starting Mosquitto ...
-1550678435: mosquitto version 1.5.5 starting
-1550678435: Using default config.
-1550678435: Opening ipv4 listen socket on port 1883.
-1550678435: Opening ipv6 listen socket on port 1883.
+1551443488: mosquitto version 1.5.7 starting
+1551443488: Using default config.
+1551443488: Opening ipv4 listen socket on port 1883.
+1551443488: Opening ipv6 listen socket on port 1883.
+1551443493: New connection from 172.17.0.4 on port 1883.
+1551443493: New client connected from 172.17.0.4 as CC-Client-Sub (c1, k60).
+1551443493: No will message specified.
+1551443493: Sending CONNACK to CC-Client-Sub (0, 0)
+1551443493: Received SUBSCRIBE from CC-Client-Sub
+1551443493:     WIMMS/EM63/# (QoS 0)
+1551443493: CC-Client-Sub 0 WIMMS/EM63/#
+1551443493: Sending SUBACK to CC-Client-Sub
+1551443553: Received PINGREQ from CC-Client-Sub
+1551443553: Sending PINGRESP to CC-Client-Sub
+1551443613: Received PINGREQ from CC-Client-Sub
+1551443613: Sending PINGRESP to CC-Client-Sub
+1551443617: New connection from 172.17.0.10 on port 1883.
+1551443617: New client connected from 172.17.0.10 as WIMMS-client-pub (c1, k60).
+...
+
+# cc processor (subscribe)
+$ kubectl logs ns1-cc-processor-deployment-7d9ddc9599-c9gz2
+CC-CDU02 (processor): Starting Azure Cloud Connector ...
+Cloud connection disabled. Not reading json.keys. ENABLE_CLOUD_CONNECTION = False
+---------------------------------------------
+Connecting to MQTT broker: ns1-cc-broker-service:1883
+Subscribing to MQTT broker's topic WIMMS/EM63/#
+---------------------------------------------
+...
 ```
 
 #### curl: Access EAE's Grafana dashboard from CC broker
@@ -271,6 +292,35 @@ kubectl logs -l ns=ns1 --all-containers=true
 ```
 
 You can also use different selectors, e.g., `cnf=cc`, `cdu=cc-broker`, `pilot=sm`.
+
+### Manual MQTT tests
+
+In the CC client:
+
+```bash
+# get bash access
+kubectl exec -it sm-ns1-deployment-975657c95-g5sx5 -- /bin/bash
+
+# inside the container, use the mosquitto client to connect to the broker at port 1883 (and test topic "abc")
+root@sm-ns1-deployment-975657c95-g5sx5:/# mosquitto_sub -d -h ns1-cc-broker-service -p 1883 -t abc
+Client mosqsub|29-sm-ns1-deplo sending CONNECT
+Client mosqsub|29-sm-ns1-deplo received CONNACK (0)
+Client mosqsub|29-sm-ns1-deplo sending SUBSCRIBE (Mid: 1, Topic: abc, QoS: 0)
+Client mosqsub|29-sm-ns1-deplo received SUBACK
+Subscribed (mid: 1): 0
+# connection successful!
+```
+
+At the same time watch the logs of the CC broker:
+
+```bash
+$ kubectl logs -f ns1-cc-broker-deployment-867484cd6b-s8f7k
+CC-CDU01 (broker): Starting Mosquitto ...
+1550678435: mosquitto version 1.5.5 starting
+1550678435: Using default config.
+1550678435: Opening ipv4 listen socket on port 1883.
+1550678435: Opening ipv6 listen socket on port 1883.
+```
 
 ## Background
 
