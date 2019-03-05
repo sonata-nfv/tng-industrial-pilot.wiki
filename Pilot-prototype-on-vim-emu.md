@@ -139,10 +139,12 @@ $ vim-emu compute list
 #### Step 6: Test the deployment:
 
 ```sh
-# follow logs of cc
+# follow logs of cc processor
 docker exec -it mn.vnf_cc.cdu02 tail -f /var/cc.log
+# follow logs of cc mqtt exporter
+docker exec -it mn.vnf_cc.cdu03 tail -f /var/mqe.log
 
-# alternative
+# alternative: directly subscribe to broker
 docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
 ```
 #### Step 8: Terminate the services:
