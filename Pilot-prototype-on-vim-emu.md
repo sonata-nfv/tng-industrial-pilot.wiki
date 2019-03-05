@@ -147,6 +147,15 @@ docker exec -it mn.vnf_cc.cdu03 tail -f /var/mqe.log
 # alternative: directly subscribe to broker
 docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
 ```
+#### Step 7: Access edge analytics
+
+Use your browser and go to the Prometheus Dashboard to view the recorded metrics:
+
+* http://127.0.0.1:9090
+* http://{your-host}:9090
+
+Select metric `wimms_em63_actsimpara2` and press execute.
+
 #### Step 8: Terminate the services:
 **ATTANTION:** It is important to terminate the services before the emulator is stopped, to ensure that the DT correctly unmounts the shared folder. Otherwise vim-emu and the DT container will hang!
 
