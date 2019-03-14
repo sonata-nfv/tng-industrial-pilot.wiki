@@ -139,15 +139,6 @@ kubectl delete service -l pilot=sm
 
 ## Networking
 
-### General networking concept using SP and k8s
-
-* Each CDU is deployed as a separate container in a separate pod
-* Each pod has its own k8s service, which allows accessing the pod from another pod using the service name (and Kubernetes DNS)
-* When starting a NS, the SP will provide the service names of all CDUs as environmental variables (key, value pairs)
-* The key is `vendor.name.version.cdu_id`, which are specified in the descriptors and known by the CDUs
-* The values are the k8s service names of each CDU, e.g., `vendor.name.version.cdu_id.uuid`, which are created by the SP when starting a NS
-* In doing so, each CDU can simply connect to another CDU by checking the value with the k8s service name using the CDU's vendor, name, version, cdu ID as key.
-
 ### Testing connection between containers/pods
 
 **Important:** In `microk8s`, Kubernetes DNS is disabled by default! You have to enable it first:
