@@ -16,6 +16,7 @@ Related wiki pages:
 
 * [Connecting the digital twin](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Connecting-the-digital-twin)
 * [Pilot prototype on vim emu](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Pilot-prototype-on-vim-emu)
+* [Integration with SP](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Integration-with-SP)
 
 ## Setup
 
