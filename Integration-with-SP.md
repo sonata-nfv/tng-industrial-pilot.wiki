@@ -81,7 +81,7 @@ spec:
     cdu: cc-broker
   ports:
     - name: mqtt
-	  port: 1883
+      port: 1883
 ```
 
 Other CDUs can easily connect to this one using Kubernetes DNS and connecting to `ns1-cc-broker-service:1883`.
