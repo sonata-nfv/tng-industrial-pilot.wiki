@@ -2,17 +2,15 @@
 
 Once [NS1 and NS2 are deployed in Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Deploying-the-service-on-Kubernetes), how to connect the digital twin (DT) from the outside?
 
-## Deploying the DT
-
-### Important ports
+**Important ports**
 
 Digital twin:
 
-* `ENV DT_WEB_PORT 15001`: Exposed web interface of the DT
+- `ENV DT_WEB_PORT 15001`: Exposed web interface of the DT
 
 MDC:
 
-``` 
+```
 # Samba 139, 445 TCP and 137, 138 UDP
 EXPOSE 139
 EXPOSE 445
@@ -21,6 +19,8 @@ EXPOSE 138/udp
 ```
 
 How to expose these Samba port to outside the cluster? DT expects these ports (not sure if possible to reconfigure).
+
+## Deploying the DT
 
 ### Build Docker image
 
@@ -40,7 +40,7 @@ docker build -t sonatanfv/vnf-dt:k8s -f dt-digitaltwin-docker/containers/Dockerf
 docker run --rm --privileged -p 15001:15001 sonatanfv/vnf-dt:k8s
 ```
 
-### Expose the MDC's Samba ports externall
+### Expose the MDC's Samba ports externally
 
 The DT is running outside the k8s cluster and the MDC is running inside.
 
@@ -52,10 +52,9 @@ Using a `NodePort` service would expose the ports on the cluster node's IP (here
 
 It is possible to set custom, fixed ports, but only within that pre-defined port range. Apparently, the range can be changed too: https://github.com/kubernetes/kubernetes/issues/11690#issuecomment-123747053
 
-When starting Minikube:
+[When starting Minikube](https://itnext.io/running-asp-net-core-on-minikube-ad69472c4c95):
 
 ```
-# see https://itnext.io/running-asp-net-core-on-minikube-ad69472c4c95
 # important: make sure that these ports don't conflict with sth else running on the machine!
 minikube start --extra-config=apiserver.service-node-port-range=137-445
 ```
@@ -68,6 +67,16 @@ NAME              TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)               
 kubernetes        ClusterIP   10.96.0.1     <none>        443/TCP                                           44d
 ns2-mdc-service   NodePort    10.97.205.7   <none>        139:139/TCP,445:445/TCP,137:137/UDP,138:138/UDP   24m
 ```
+
+**Problem:** When starting first the MDC like this and then the DT outside like above, it still seems like they cannot connect:
+
+```bash
+$ kubectl logs -f ns2-mdc-deployment-5544c6589-l8zcm
+...
+Error no EM63 response file was found! Retry!
+```
+
+Not sure how to debug this...
 
 #### [LoadBalancer Service](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/)
 
