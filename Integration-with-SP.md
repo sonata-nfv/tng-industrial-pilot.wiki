@@ -18,86 +18,10 @@ The SP will automate the deployment of NS and VNFs on Kubernetes by doing the fo
 
 ## Example
 
-Assume an example NS with vendor, name, version `5gtango.example.v1` that contains two VNFs and in total three CDUs. All this information is known to the SP thanks to the NSD and VNFDs. The SP also decides a NS UUID and a VNF UUID.
-
-It now needs to create Kubernetes descriptors which are then used to start the service on Kubernetes. It creates a separate deployment with one pod per CDU, which specifies metadata, the container image, and open ports (all available in the VNFDs). See example [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/k8s/ns1/cc-broker.yaml#L22):
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ns1-cc-broker-deployment
-  labels:
-    pilot: sm
-    ns: ns1
-    cnf: cc
-    cdu: cc-broker
-spec:
-  selector:
-    # must match the labels of the template
-    matchLabels:
-      pilot: sm
-      ns: ns1
-      cnf: cc
-      cdu: cc-broker
-  # the pod(s) to deploy = 1 CDU
-  template:
-    metadata:
-      labels:
-        pilot: sm
-        ns: ns1
-        cnf: cc
-        cdu: cc-broker
-    spec:
-      containers:
-      - name: vnf-cc-broker
-        image: sonatanfv/vnf-cc-broker:k8s
-        imagePullPolicy: Always
-        ports:
-        - containerPort: 1883
-```
-
-*Note:* The names and metadata are still handwritten here and will be automatically assigned by the SP based on vendor, name, version, and UUIDs.
-
-To connect the CDUs, each CDU has its own k8s service that exposes its ports to the other CDUs. See example [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/k8s/ns1/cc-broker.yaml#L1):
-
-```yaml
-apiVersion: v1
-kind: Service
-metadata:
-  name: ns1-cc-broker-service
-  # for easy reference later on
-  labels:
-    pilot: sm
-    ns: ns1
-    cnf: cc
-    cdu: cc-broker
-spec:
-  # to which deployment does this service belong?
-  selector:
-    pilot: sm
-    ns: ns1
-    cnf: cc
-    cdu: cc-broker
-  ports:
-    - name: mqtt
-      port: 1883
-```
-
-Other CDUs can easily connect to this one using Kubernetes DNS and connecting to `ns1-cc-broker-service:1883`.
-
-To ensure the other CDUs know this k8s service name, the SP has to pass this information via environmental variables (e.g., in the generated deployment descriptor). See example [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/k8s/ns1/cc-processor.yaml#L49):
-
-```yaml
-env:
-# this needs to be set by the SP dynamically!
-# we will change the var name to vendor.name.version.cdu_id
-- name: MQTT_BROKER_HOST
-  value: ns1-cc-broker-service
-- name: MQTT_BROKER_PORT
-  value: "1883"
-```
-
-This figure tries to capture the bigger picture:
-
 ![k8s-sp-integration](https://raw.githubusercontent.com/sonata-nfv/tng-industrial-pilot/master/doc/k8s-sp-integration.png)
+
+* The EAE knows it wants to talk to the CC's Prometheus DB (CDU 4)
+* It also knows that the CC's `vendor.name.version` is `eu.5gtango.smpilot-cc.0.1` and that the DB's port is 9090. This info is hardcoded or passed as environmental variable by the developer.
+* The service platform dynamically decides the unique Kubernetes service name using some UUID and provides this service name to all involved CNFs.
+* By checking the value for env var `eu.5gtango.smpilot-cc.0.1`, the EAE knows that the CC's k8s service name is `eu.5gtango.smpilot-cc.0.1.uuid1234`. 
+* It can now easily reach the CC's DB at `eu.5gtango.smpilot-cc.0.1.uuid1234:9090`.
