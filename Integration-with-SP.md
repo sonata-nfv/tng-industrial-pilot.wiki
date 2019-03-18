@@ -9,12 +9,12 @@ Related artifacts and wiki pages:
 
 The SP will automate the deployment of NS and VNFs on Kubernetes by doing the following:
 
-- Each CDU is deployed as a separate container in a separate pod, which is described in a separate k8s deployment
-- Each CDU has its own k8s service, which allows accessing the pod from another pod using the service name (and Kubernetes DNS)
-- When starting a CDU, the SP will provide the service names of all other CDUs in the NS as environmental variables (key, value pairs)
-- The key is `vendor.name.version.cdu_id`, which are specified in the descriptors and known by the CDUs (only need to be unique *within* a NS)
-- The values are the k8s service names of each CDU, which are created and can be decided by the SP (but should be unique), e.g., `vendor.name.version.ns_uuid.cdu_id.vnf_uuid`
-- In doing so, each CDU can simply connect to another CDU by checking the value with the k8s service name using the CDU's vendor, name, version, cdu ID as key.
+- Each CDU is deployed as a separate container, but all CDUs of one CNF are deployed in one pod, which is described in a k8s deployment
+- Each CNF has its own k8s service, which allows accessing the pod from another pod using the service name (and Kubernetes DNS)
+- When starting a CNF (or shortly after via a rolling update), the SP will provide the service names of all other CNFs in the NS as environmental variables (key, value pairs)
+- The key is `vendor.name.version` of the CNF, which is specified in the descriptors and known by the CNFs (may also be configurable as when starting the CNF)
+- The values are the k8s service names of each CNF, which are created and can be decided by the SP (but should be unique), e.g., `vendor.name.version.some_uuid`
+- In doing so, each CNF can simply connect to another CNF within the same NS by checking the value with the k8s service name using the CNF's vendor, name, version as key.
 
 ## Example
 
