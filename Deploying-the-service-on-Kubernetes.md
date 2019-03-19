@@ -1,4 +1,4 @@
-# Deployment of the smart manufacturing services on microk8s (or minikube)
+# Deployment of the smart manufacturing services on microk8s
 
 As a first step before deployment on regular Kubernetes.
 
@@ -21,6 +21,8 @@ Related wiki pages:
 ## Setup
 
 ### Setup of microk8s on Ubuntu (recommended)
+
+See guide [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/doc/Microk8s-guide-V2.pdf). In short:
 
 ```bash
 # install snapd
@@ -47,7 +49,42 @@ Grafana is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/servic
 InfluxDB is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/monitoring-influxdb:http/proxy
 ```
 
-### Setup of minikube on Windows
+#### Install and configure MetalLB
+
+Install MetalLB:
+
+```bash
+# install
+$ kubectl apply -f https://raw.githubusercontent.com/google/metallb/v0.7.3/manifests/metallb.yaml
+# check installation
+$ kubectl get all --all-namespaces
+```
+
+Check your machine's Ethernet address (here `10.1.1.1`):
+
+```bash
+$ ifconfig
+cbr0: flags=4419<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500
+        inet 10.1.1.1  netmask 255.255.255.0  broadcast 0.0.0.0
+        inet6 fe80::c89f:f1ff:fe70:cfd3  prefixlen 64  scopeid 0x20<link>
+        ether ca:9f:f1:70:cf:d3  txqueuelen 1000  (Ethernet)
+        RX packets 3969  bytes 1597839 (1.5 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 4108  bytes 3462749 (3.4 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0      
+```
+
+and adjust the corresponding address range of the LB in `k8s/metallb-conf.yml` accordingly if necessary (currently set to `10.1.1.1-10.1.1.21`). Apply the configuration:
+
+```bash
+$ cd tng-industrial-pilot/k8s
+$ kubectl apply -f metallb-conf.yml
+configmap/config created
+```
+
+### Setup of minikube on Windows (deprecated: LB doesn't work!)
+
+**Important:** With introduction of the `LoadBalancer` service for external access of the EAE and the MDC, *deployment on Windows with minikube doesn't work anymore*! I can figure out how to configure the MetalLB on Windows to work correctly...
 
 * Option 1: If you have Docker for Desktop, you can simply enable Kubernetes in the settings
 * Option 2: You can download the binaries for `kubectl` and `minikube` and add them to your path as described [here](https://www.assistanz.com/installing-minikube-on-windows-10-home-edition-using-virtualbox/)
@@ -57,10 +94,12 @@ Here, DNS seems to be enabled by default. Check with `kubectl cluster-info`.
 
 ## Starting microk8s/minikube
 
+**Important:** When starting, we have to specify a custom port range to ensure that the MDC's `NodePort` service can expose its Samba ports correctly (see [wiki page](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Connecting-the-digital-twin#start-minikubemicrok8s-with-a-custom-port-range)). Make sure that the port range doesn't collide with something else running on the machine!
+
 microk8s:
 
 ```bash
-microk8s.start
+microk8s.start ???
 # check status
 microk8s.status
 ```
@@ -68,7 +107,7 @@ microk8s.status
 minikube:
 
 ```bash
-minikube start
+minikube start --extra-config=apiserver.service-node-port-range=137-445
 # check status
 minikube status
 ```
