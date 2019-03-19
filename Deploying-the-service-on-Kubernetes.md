@@ -1,6 +1,6 @@
 Related issues:
 
-* [Migrate Emulator Pilot to native K8s](https://github.com/sonata-nfv/tng-industrial-pilot/issues/72)
+* [Migrate Emulator Pilot to native K8s](https://github.com/sonata-nfv/tng-industrial-pilot/issues/72) (done)
 * [SP-using-K8s deployment of pilot](https://github.com/sonata-nfv/tng-industrial-pilot/issues/76)
 
 Related artifacts:
