@@ -20,7 +20,17 @@ Related wiki pages:
 
 ## Setup
 
-### Setup of microk8s on Ubuntu (recommended)
+Tested on Ubuntu 18.04
+
+### Build all Docker images
+
+In the `vnfs` directory:
+
+```bash
+./build_docker_vnfs.sh
+```
+
+### Install microk8s
 
 See guide [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/doc/Microk8s-guide-V2.pdf). In short:
 
@@ -49,7 +59,17 @@ Grafana is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/servic
 InfluxDB is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/monitoring-influxdb:http/proxy
 ```
 
-#### Install and configure MetalLB
+### Start microk8s
+
+```bash
+microk8s.start
+# check status
+microk8s.status
+```
+
+### Install and configure MetalLB
+
+[MetalLB](https://github.com/google/metallb) is required for providing the `LoadBalancer` service of the EAE and the MDC, which need to be accessed externally.
 
 Install MetalLB:
 
@@ -82,38 +102,7 @@ $ kubectl apply -f metallb-conf.yml
 configmap/config created
 ```
 
-### Setup of minikube on Windows (deprecated: LB doesn't work!)
-
-**Important:** With introduction of the `LoadBalancer` service for external access of the EAE and the MDC, *deployment on Windows with minikube doesn't work anymore*! I can figure out how to configure the MetalLB on Windows to work correctly...
-
-* Option 1: If you have Docker for Desktop, you can simply enable Kubernetes in the settings
-* Option 2: You can download the binaries for `kubectl` and `minikube` and add them to your path as described [here](https://www.assistanz.com/installing-minikube-on-windows-10-home-edition-using-virtualbox/)
-
-Here, DNS seems to be enabled by default. Check with `kubectl cluster-info`.
-
-
-## Starting microk8s/minikube
-
-**Important:** When starting, we have to specify a custom port range to ensure that the MDC's `NodePort` service can expose its Samba ports correctly (see [wiki page](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Connecting-the-digital-twin#start-minikubemicrok8s-with-a-custom-port-range)). Make sure that the port range doesn't collide with something else running on the machine!
-
-microk8s:
-
-```bash
-microk8s.start ???
-# check status
-microk8s.status
-```
-
-minikube:
-
-```bash
-minikube start --extra-config=apiserver.service-node-port-range=137-445
-# check status
-minikube status
-```
-
-
-## Deployment of NS1 and NS2 using the descriptors
+## Deployment of NS1 and NS2 inside Kubernetes
 
 ### Starting both services
 
@@ -145,9 +134,26 @@ ns2-dt-deployment-6f8486884-pvbfm              1/1     Running   0          18s
 ns2-mdc-deployment-655dfddc7b-4hvr7            1/1     Running   0          18s
 ```
 
-### Accessing the services
+### Accessing the services (Example: EAE)
 
-Example: Access the EAE
+#### Through the load balancer (recommended)
+
+The easiest way to access the EAE is through its LB service.
+
+```bash
+# get the external IP of the LB service
+$ kubectl get svc -l cnf=eae
+NAME              TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+ns1-eae-service   LoadBalancer   10.152.183.22   10.1.1.1      3000:30963/TCP   6m59s
+
+# the EAE can be accessed at external IP with the original port number (targetPort)
+$ curl 10.1.1.1:3000
+<a href="/login">Found</a>.
+```
+
+#### Through the node port
+
+Instead of using the LB's external IP, the EAE can also be accessed through the cluster's node IP directly.
 
 1. Get the cluster IP:
    ```bash
@@ -156,24 +162,72 @@ Example: Access the EAE
    KubeDNS is running at https://192.168.99.100:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
    ```
    Here, the IP is 192.168.99.100
-1. Get the service's port:
+1. Get the service's `nodePort`:
    ```bash
-   $ kubectl get service -l cdu=eae
-   NAME              TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
-   ns1-eae-service   NodePort   10.106.244.214   <none>        3000:30000/TCP   81s
+   $ kubectl get svc -l cnf=eae
+   NAME              TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+   ns1-eae-service   LoadBalancer   10.152.183.22   10.1.1.1      3000:30963/TCP   6m59s
    ```
-   Here, the EAE's port 3000 (inside the cluster) is mapped to 30000 for external access.
-1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30000. Grafana's default login is: admin, admin
+   Here, the EAE's port 3000 (inside the cluster and through the LB) is mapped to the node's port 30963 for external access.
+1. Access the EAE's dashboard under `<cluster-ip>:<port>`. In this case, `192.168.99.100:30963`. Grafana's default login is: admin, admin
 
 *Attention:* Using `https://` will not work.
 
-### Terminate and clean up
+## Starting and connecting the digital twin
 
-It's easiest to use the label `pilot=sm` to filter and select the correct services and deployments of both NS1 and NS2 belonging to the SM pilot, which we want to delete.
+The digital twin runs, similar to a real manufacturing machine, outside the Kubernetes deployment. Here, it's deployed as an individual Docker container. It connects to the MDC's Samba file share, which is exposed via a `LoadBalancer` service:
 
 ```bash
-kubectl delete deployment -l pilot=sm
-kubectl delete service -l pilot=sm
+$ kubectl get svc -l cnf=mdc
+NAME              TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                       AGE
+ns2-mdc-service   LoadBalancer   10.152.183.192   10.1.1.2      139:31334/TCP,445:30372/TCP   18m
+```
+
+Here, the external IP is `10.1.1.2`. This has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it:
+
+``` bash
+docker run --rm --privileged -p 15001:15001 -e DT_EM63_SHARE_HOST='10.1.1.2' --name vnf-dt sonatanfv/vnf-dt:k8s
+```
+
+To check that it's working, check the logs of the MDC:
+
+```bash
+$ kubectl get pods -l cnf=mdc
+NAME                                 READY   STATUS    RESTARTS   AGE
+ns2-mdc-deployment-5544c6589-59kml   1/1     Running   0          22m
+
+$ kubectl logs -f ns2-mdc-deployment-5544c6589-59kml
+...
+Connecting to broker  ns1-cc-broker-service
+Connected.
+JOB file and Request file are created:
+Job file:  /em63_share/00010551.JOB
+REQ file:  /em63_share/SESS0001.REQ
+Looking for:  /em63_share/00010551.DAT
+DAT file found. Processing ...
+Start transfer: publishing...
+#0       :      DATE            20190319
+#1       :      TIME            08:27:51
+#2       :      @ActSimPara1            5
+#3       :      @ActSimPara2              1.6127
+#4       :      ActCntCyc               40
+#5       :      ActCntPrt               39
+#6       :      ActStsMach              0A000
+#7       :      ActTimCyc                 1.0012
+#8       :      SetCntMld               1
+#9       :      SetCntPrt               10000
+---------------------------------------------
+...
+```
+
+## Terminate and clean up
+
+```bash
+# stop the DT (can take a while)
+docker stop vnf-dt
+
+# stop NS1 and NS2 inside Kubernetes (also takes a while)
+kubectl delete all -l pilot=sm
 ```
 
 ## Networking
@@ -280,6 +334,10 @@ root@ns1-cc-broker-deployment-867484cd6b-4krr2:/# curl ns1-eae-service
 
 Works!
 
+### Options for external access
+
+
+
 ### General notes
 
 * [Service debugging](https://kubernetes.io/docs/tasks/debug-application-cluster/debug-service/)
@@ -356,6 +414,25 @@ CC-CDU01 (broker): Starting Mosquitto ...
 1550678435: Using default config.
 1550678435: Opening ipv4 listen socket on port 1883.
 1550678435: Opening ipv6 listen socket on port 1883.
+```
+
+## Minikube on Windows (deprecated: LB doesn't work!)
+
+### Setup of minikube on Windows
+
+**Important:** With introduction of the `LoadBalancer` service for external access of the EAE and the MDC, *deployment on Windows with minikube doesn't work anymore*! I can figure out how to configure the MetalLB on Windows to work correctly...
+
+- Option 1: If you have Docker for Desktop, you can simply enable Kubernetes in the settings
+- Option 2: You can download the binaries for `kubectl` and `minikube` and add them to your path as described [here](https://www.assistanz.com/installing-minikube-on-windows-10-home-edition-using-virtualbox/)
+
+Here, DNS seems to be enabled by default. Check with `kubectl cluster-info`.
+
+### Start minikube
+
+```bash
+minikube start
+# check status
+minikube status
 ```
 
 ## Background
