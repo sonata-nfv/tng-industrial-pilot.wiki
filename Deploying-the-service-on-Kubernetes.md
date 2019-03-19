@@ -1,13 +1,11 @@
-# Deployment of the smart manufacturing services on microk8s
-
-As a first step before deployment on regular Kubernetes.
-
 Related issues:
 
 * [Migrate Emulator Pilot to native K8s](https://github.com/sonata-nfv/tng-industrial-pilot/issues/72)
 * [SP-using-K8s deployment of pilot](https://github.com/sonata-nfv/tng-industrial-pilot/issues/76)
 
 Related artifacts:
+
+* [microk8s setup guide](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/doc/Microk8s-guide-V2.pdf)
 
 * [Kubernetes resource descriptors](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s)
 * CNF containers with `:k8s` tag (see [VNFs directory](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs))
@@ -17,9 +15,11 @@ Related wiki pages:
 * [Pilot prototype on vim emu](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Pilot-prototype-on-vim-emu)
 * [Integration with SP](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Integration-with-SP)
 
-## Setup
+# Deployment walkthrough
 
 Tested on Ubuntu 18.04
+
+## Setup
 
 ### Build all Docker images
 
@@ -133,9 +133,9 @@ ns2-dt-deployment-6f8486884-pvbfm              1/1     Running   0          18s
 ns2-mdc-deployment-655dfddc7b-4hvr7            1/1     Running   0          18s
 ```
 
-### Accessing the services (Example: EAE)
+### Accessing the EAE
 
-#### Through the load balancer (recommended)
+#### Through the load balancer
 
 The easiest way to access the EAE is through its LB service.
 
@@ -152,7 +152,7 @@ $ curl 10.1.1.1:3000
 
 #### Through the node port
 
-Instead of using the LB's external IP, the EAE can also be accessed through the cluster's node IP directly.
+Instead of using the LB's external IP, the EAE can also be accessed through the cluster's node IP directly. This is useful for accessing from a remote host.
 
 1. Get the cluster IP:
    ```bash
@@ -172,20 +172,20 @@ Instead of using the LB's external IP, the EAE can also be accessed through the 
 
 *Attention:* Using `https://` will not work.
 
-## Starting and connecting the digital twin
+## Starting and connecting the digital twin externally
 
 The digital twin runs, similar to a real manufacturing machine, outside the Kubernetes deployment. Here, it's deployed as an individual Docker container. It connects to the MDC's Samba file share, which is exposed via a `LoadBalancer` service:
 
 ```bash
 $ kubectl get svc -l cnf=mdc
 NAME              TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                       AGE
-ns2-mdc-service   LoadBalancer   10.152.183.192   10.1.1.2      139:31334/TCP,445:30372/TCP   18m
+ns2-mdc-service   LoadBalancer   10.152.183.192   10.1.1.3      139:31334/TCP,445:30372/TCP   18m
 ```
 
-Here, the external IP is `10.1.1.2`. This has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it:
+Here, the external IP is `10.1.1.3`. This has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it:
 
 ``` bash
-docker run --rm --privileged -p 15001:15001 -e DT_EM63_SHARE_HOST='10.1.1.2' --name vnf-dt sonatanfv/vnf-dt:k8s
+docker run --rm --privileged -p 15001:15001 -e DT_EM63_SHARE_HOST='10.1.1.3' --name vnf-dt sonatanfv/vnf-dt:k8s
 ```
 
 To check that it's working, check the logs of the MDC:
@@ -219,6 +219,43 @@ Start transfer: publishing...
 ...
 ```
 
+## Show the Prometheus GUI
+
+The CC's Prometheus DB exposes a simple GUI to illustrate stored time series data.
+
+```bash
+$ kubectl get svc -l cnf=cc
+NAME             TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                         AGE
+ns1-cc-service   LoadBalancer   10.152.183.134   10.1.1.1      1883:30887/TCP,9090:32340/TCP   9m48s
+```
+
+Again, there are two options for accessing:
+
+* Through the LB service:
+
+  ```bash
+  $ curl 10.1.1.1:9090
+  <a href="/graph">Found</a>.
+  ```
+
+* Through the cluster's IP (`kubectl cluster-info`) and the `nodePort`:
+
+  ```bash
+  $ kubectl cluster-info
+  Kubernetes master is running at http://127.0.0.1:8080
+  Heapster is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/heapster/proxy
+  KubeDNS is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+  Grafana is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/monitoring-grafana/proxy
+  InfluxDB is running at http://127.0.0.1:8080/api/v1/namespaces/kube-system/services/monitoring-influxdb:http/proxy
+  
+  $ curl 127.0.0.1:32340
+  <a href="/graph">Found</a>.
+  ```
+
+In the GUI, select the metric `wimms_em63_actsimpara2`, which should show a sinus-like curve if all VNFs and the DT are running correctly:
+
+![prometheus_screenshot](https://raw.githubusercontent.com/sonata-nfv/tng-industrial-pilot/master/doc/prometheus-screenshot.png)
+
 ## Terminate and clean up
 
 ```bash
@@ -228,6 +265,10 @@ docker stop vnf-dt
 # stop NS1 and NS2 inside Kubernetes (also takes a while)
 kubectl delete all -l pilot=sm
 ```
+
+# Additional information
+
+Additional info that may be useful but that is not strictly part of the deployment walkthrough. This info may be slightly outdated.
 
 ## Networking
 
@@ -411,7 +452,7 @@ From all containers of a service:
 kubectl logs -l ns=ns1 --all-containers=true
 ```
 
-You can also use different selectors, e.g., `cnf=cc`, `cdu=cc-broker`, `pilot=sm`.
+You can also use different selectors, e.g., `cnf=cc`,  `pilot=sm`.
 
 ### Manual MQTT tests
 
