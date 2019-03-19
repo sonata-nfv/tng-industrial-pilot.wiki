@@ -6,7 +6,6 @@ Related issues:
 Related artifacts:
 
 * [microk8s setup guide](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/doc/Microk8s-guide-V2.pdf)
-
 * [Kubernetes resource descriptors](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s)
 * CNF containers with `:k8s` tag (see [VNFs directory](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs))
 
