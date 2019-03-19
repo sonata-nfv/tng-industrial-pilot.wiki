@@ -14,7 +14,6 @@ Related artifacts:
 
 Related wiki pages:
 
-* [Connecting the digital twin](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Connecting-the-digital-twin)
 * [Pilot prototype on vim emu](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Pilot-prototype-on-vim-emu)
 * [Integration with SP](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Integration-with-SP)
 
@@ -336,7 +335,34 @@ Works!
 
 ### Options for external access
 
+#### [LoadBalancer Service](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/)
 
+The typical way to expose a service to the outside would be using a `LoadBalancer` k8s service. In a cloud, e.g., AWS, this would create the default load balancer and connect it to the different pods of the service. From the outside the pods could be reached through the LB.
+
+[But this doesn't work with Minikube or microk8s out of the box.](https://stackoverflow.com/a/44112285/2745116) That's why we installed and configured MetalLB at the beginning.
+
+The exposed service can be accessed via `<LB-external-ip>:<targetPort>`. Note that typically `targetPort = port != nodePort`.
+
+#### [NodePort Service](https://kubernetes.io/docs/concepts/services-networking/service/#nodeport)
+
+A `NodePort` service exposes a service on a random or specified `nodePort` at the cluster's node. It can be accessed via `<cluster/node-ip>:<node-port>`.
+
+One limitation is that original port numbers are mapped to numbers in the range 30000-32767. If we want to keep the original port numbers, e.g., for [Samba, where they cannot be reconfigured](https://unix.stackexchange.com/a/301240/203270), we need to a) set fixed `nodePorts` in the Kubernetes `NodePort` service description and b) to [start minikube/microk8s with a custom port range](https://itnext.io/running-asp-net-core-on-minikube-ad69472c4c95) that includes the ports that we want to expose. 
+
+In minikube, this works as follows:
+
+```
+# important: make sure that these ports don't conflict with sth else running on the machine!
+minikube start --extra-config=apiserver.service-node-port-range=137-445
+```
+
+In microk8s, this doesn't work.
+
+#### [Ingress Controller](https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-controllers)
+
+> An Ingress does not expose arbitrary ports or protocols. Exposing services other than HTTP and HTTPS to the internet typically uses a service of type [Service.Type=NodePort](https://kubernetes.io/docs/concepts/services-networking/service/#nodeport) or [Service.Type=LoadBalancer](https://kubernetes.io/docs/concepts/services-networking/service/#loadbalancer).
+
+Hence, an ingress may be good choice for the EAE, but not for the MDC because we must not change the Samba ports.
 
 ### General notes
 
@@ -453,6 +479,8 @@ minikube status
 * [Most important Kubernetes terminology](https://kubernetes.io/docs/reference/glossary/?fundamental=true)
 * [Kubernetes equivalents to typical Docker commands](https://kubernetes.io/docs/reference/kubectl/docker-cli-to-kubectl/)
 * [Differences between NodePort, LoadBalancer, Ingress](https://medium.com/google-cloud/kubernetes-nodeport-vs-loadbalancer-vs-ingress-when-should-i-use-what-922f010849e0)
+* [Kubernetes: Using a service to expose your app](https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/)
+* [Exposing an External IP Address to Access an Application in a Cluster](https://kubernetes.io/docs/tutorials/stateless-application/expose-external-ip-address/)
 
 ### Intro example: Deploy individual VNF (EAE)
 
@@ -476,10 +504,3 @@ Otherwise, `kubectl cluster-info` will give you the IP address of the cluster, w
 
 You can now access the Grafana dashboard, which is deployed via k8s.
 
-#### Clean up
-
-```bash
-# remove service and deployment again
-kubectl delete services eae-vnf
-kubectl delete deployment eae-vnf
-```
