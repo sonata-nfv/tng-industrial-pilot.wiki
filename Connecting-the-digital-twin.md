@@ -8,7 +8,7 @@ Assumption: NS1 and NS2, in particular the MDC, are already deployed in Kubernet
 
 ### Start minikube/microk8s with a custom port range
 
-To export the MDC's Samba ports externally, we're using a Kubernetes [`NodePort`](https://kubernetes.io/docs/concepts/services-networking/service/#nodeport), which exposes the service on the cluster node's IP. The problem is that, by default, the original port numbers are mapped to random numbers in the range 30000-32767. But here we want to keep the original Samba port numbers!
+To export the MDC's Samba ports externally, we're using a Kubernetes [`NodePort`](https://kubernetes.io/docs/concepts/services-networking/service/#nodeport), which exposes the service on the cluster node's IP. The problem is that, by default, the original port numbers are mapped to random numbers in the range 30000-32767. But here we have to keep the original Samba port numbers (see [ref](https://unix.stackexchange.com/a/301240/203270), [ref](https://serverfault.com/a/131226/367927), and [ref](https://serverfault.com/a/60612/367927))!
 
 The workaround is to a) set fixed `nodePorts` in the Kubernetes `NodePort` service description and b) to [start minikube/microk8s with a custom port range](https://itnext.io/running-asp-net-core-on-minikube-ad69472c4c95) that includes [the ports that we want to expose](#Important-MDC-and-DT-ports):
 
@@ -142,3 +142,4 @@ EXPOSE 445
 EXPOSE 137/udp
 EXPOSE 138/udp
 ```
+
