@@ -47,7 +47,7 @@ Documents how to deploy and run the pilot on the emulator.
 **Requirements:**
 
 * Python2 (vim-emu), Python3 (5GTANGO SDK)
-* bare-metal installation of [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator)
+* bare-metal installation of [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator) (on Ubuntu 18.04: also install `net-tools` for `ifconfig`)
 * installation of [5GTANGO SDK tools](https://sonata-nfv.github.io/sdk-installation)
 * local clone of this repository
 
