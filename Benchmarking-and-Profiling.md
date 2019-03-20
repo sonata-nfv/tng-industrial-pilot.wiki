@@ -46,3 +46,7 @@ End-to-end pilot with all perf. relevant VNFs
 ## Profiling Analysis
 
 TBD
+
+## Integration
+
+Prometheus really the right thing? If I stop a DB, things are lost. I can not share the data of the DB etc. .... Maybe simple CSVs are more suitable? 
