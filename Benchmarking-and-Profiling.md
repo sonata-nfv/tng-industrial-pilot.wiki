@@ -18,11 +18,11 @@ Idea is to focus on the CNFs that are relevant for the performance and skip CNFs
 | Name | Involved CDUs | Effort | Stimuli Probe | Measurem. Probe | Description |
 | --- | --- | --- | --- | --- | --- |
 | cnf_cc_01 | broker | low | MQTT | MQTT | TBD 
-| cnf_cc_02 | broker | low | MQTT | MQTT | TBD 
-| cnf_cc_03 | broker | low | MQTT | MQTT | TBD 
-| cnf_cc_04 | broker | low | MQTT | MQTT | TBD 
-| --- | --- | --- | --- | --- | --- |
-| cnf_mdc_01 | broker | low | MQTT | MQTT | TBD 
+| cnf_cc_02 | broker, processor | medium | MQTT | MQTT | TBD 
+| cnf_cc_03 | broker, prom. exporter, prometheus | low | MQTT | ?? | TBD 
+| cnf_cc_04 | broker, processor, Prom. exporter, prometheus | low | MQTT | ?? | TBD 
+| cnf_mdc_01 | mdc | high | SMB | ?? | TBD
+| end-to-end | broker | high | SMB | ?? | End-to-end pilot with all perf. relevant VNFs
 
 ### Experiment 1
 
