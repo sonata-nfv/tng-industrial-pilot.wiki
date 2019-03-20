@@ -19,10 +19,10 @@ Idea is to focus on the CNFs that are relevant for the performance and skip CNFs
 | --- | --- | --- | --- | --- |
 | cnf_cc_01 | broker | low | MQTT | MQTT  
 | cnf_cc_02 | broker, processor | medium | MQTT | MQTT 
-| cnf_cc_03 | broker, prom. exporter, prometheus | low | MQTT | ?? 
-| cnf_cc_04 | broker, processor, Prom. exporter, prometheus | low | MQTT | ?? 
-| cnf_mdc_01 | mdc | high | SMB | ?? 
-| e2e_pilot_01 | broker | high | SMB | ??
+| cnf_cc_03 | broker, prom. exporter, prometheus | medium | MQTT | (?) 
+| cnf_cc_04 | broker, processor, Prom. exporter, prometheus | medium | MQTT | MQTT / (?)
+| cnf_mdc_01 | mdc | high | SMB | MQTT
+| e2e_pilot_01 | broker | high | SMB | MQTT / (?)
 
 ### Experiment: cnf_cc_01
 TBD
