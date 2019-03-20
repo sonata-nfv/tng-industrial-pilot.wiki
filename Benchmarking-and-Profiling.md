@@ -13,6 +13,10 @@ Main heads involved:
 
 ### Overview
 
+| Name | Type | Effort | Description |
+| --- | --- | --- | --- |
+| cnf_mdc_01 | single CNF | low | TBD 
+
 ### Experiment 1
 
 TBD
