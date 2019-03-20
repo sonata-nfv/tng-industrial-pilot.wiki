@@ -15,9 +15,14 @@ Main heads involved:
 
 Idea is to focus on the CNFs that are relevant for the performance and skip CNFs that are not interesting for benchmarking, e.g., the EAE is more or less a user interface and not relevant for benchmarking experiments. Also the DT is considered to live outside the service in a real setup. Still the DT might server as stimuli probe.
 
-| Name | Involved CDUss | Effort | Stimuli Probe. | Measurem. Probe | Description |
+| Name | Involved CDUs | Effort | Stimuli Probe | Measurem. Probe | Description |
 | --- | --- | --- | --- | --- | --- |
 | cnf_cc_01 | broker | low | MQTT | MQTT | TBD 
+| cnf_cc_02 | broker | low | MQTT | MQTT | TBD 
+| cnf_cc_03 | broker | low | MQTT | MQTT | TBD 
+| cnf_cc_04 | broker | low | MQTT | MQTT | TBD 
+| --- | --- | --- | --- | --- | --- |
+| cnf_mdc_01 | broker | low | MQTT | MQTT | TBD 
 
 ### Experiment 1
 
