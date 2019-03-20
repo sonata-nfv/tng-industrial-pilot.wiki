@@ -20,9 +20,9 @@ Idea is to focus on the CNFs that are relevant for the performance and skip CNFs
 | cnf_cc_01 | broker | low | MQTT | MQTT  
 | cnf_cc_02 | broker, processor | medium | MQTT | MQTT 
 | cnf_cc_03 | broker, prom. exporter, prometheus | medium | MQTT | (?) 
-| cnf_cc_04 | broker, processor, Prom. exporter, prometheus | medium | MQTT | MQTT / (?)
+| cnf_cc_04 | broker, processor, prom. exporter, prometheus | medium | MQTT | MQTT / (?)
 | cnf_mdc_01 | mdc | high | SMB | MQTT
-| e2e_pilot_01 | broker | high | SMB | MQTT / (?)
+| e2e_pilot_01 | modc, rtr, broker, processor, prom. exporter, prometheus | high | SMB | MQTT / (?)
 
 ### Experiment: cnf_cc_01
 Description: Test the MQTT broker as central component of the pilot in isolation. Measure how much messages we can pump through it (per second).
