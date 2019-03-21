@@ -9,6 +9,8 @@ Main heads involved:
 * Tasos
 * Eleni
 
+Goal to publish to [this call](http://www.ieee-ies.org/images/files/tii/ss/2019/AI-Driven-Developments-in-5G-Envisioned-Industrial-Automation-Big-Data-Perspective-2019-1-19.pdf).
+
 ## Benchmarking Experiments
 
 ### Overview
