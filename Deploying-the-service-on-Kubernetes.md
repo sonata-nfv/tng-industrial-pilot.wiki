@@ -11,6 +11,7 @@ Related artifacts:
 
 Related wiki pages:
 
+* [Kubernetes deployment demo walkthrough](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Manual-kubernetes-demo)
 * [Pilot prototype on vim emu](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Pilot-prototype-on-vim-emu)
 * [Integration with SP](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Integration-with-SP)
 
