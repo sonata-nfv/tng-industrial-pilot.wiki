@@ -20,14 +20,6 @@ Tested on Ubuntu 18.04
 
 ## Setup
 
-### Build all Docker images
-
-In the `vnfs` directory:
-
-```bash
-./build_docker_vnfs.sh
-```
-
 ### Install microk8s
 
 See guide [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/doc/Microk8s-guide-V2.pdf). In short:
