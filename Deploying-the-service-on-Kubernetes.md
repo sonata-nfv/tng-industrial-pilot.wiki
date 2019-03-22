@@ -20,6 +20,16 @@ Tested on Ubuntu 18.04
 
 ## Setup
 
+### Build the digital twin's Docker image
+
+Since the digital twin (DT) is running outside the Kubernetes deployment, it is the only Docker image that needs to be build locally. All other VNFs, which will be deployed inside Kubernetes, are pulled directly from [Docker Hub](https://hub.docker.com/u/sonatanfv) (using the `k8s` tag).
+
+To build the DT, run the following within the `vnfs` directory:
+
+```bash
+./build_dt_k8s.sh
+```
+
 ### Install microk8s
 
 See guide [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/doc/Microk8s-guide-V2.pdf). In short:
@@ -94,6 +104,25 @@ configmap/config created
 
 ## Deployment of NS1 and NS2 inside Kubernetes
 
+### Starting point
+
+At the start, `microk8s` should be running but with nothing insde:
+
+```bash
+$ microk8s.status
+microk8s is running
+...
+
+$ kubectl get pods
+No resources found.
+$ kubectl get services
+NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+kubernetes   ClusterIP   10.152.183.1   <none>        443/TCP   2d23h
+
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+```
+
 ### Starting both services
 
 To simplify starting all containers of both network services, we use the Kubernetes descriptors. By applying the `apply` command to the whole `ns1` and `ns2` directory, respectively. This will trigger Kubernetes to create the deployments and services described in the `.yml` files (one per CDU).
@@ -102,26 +131,31 @@ To simplify starting all containers of both network services, we use the Kuberne
 # from project root
 $ cd k8s
 $ kubectl apply -f ns1
-service/ns1-cc-broker-service created
-deployment.apps/ns1-cc-broker-deployment created
-deployment.apps/ns1-cc-processor-deployment created
+service/ns1-cc-service created
+deployment.apps/ns1-cc-deployment created
 service/ns1-eae-service created
 deployment.apps/ns1-eae-deployment created
 $ kubectl apply -f ns2
-deployment.apps/ns2-dt-deployment created
+service/ns2-mdc-service created
 deployment.apps/ns2-mdc-deployment created
 ```
 
-You can check that all pods with the containers inside are started:
+You can check that all pods with the containers inside and all services are started:
 
 ```bash
 $ kubectl get pods
-NAME                                           READY   STATUS    RESTARTS   AGE
-ns1-cc-broker-deployment-867484cd6b-d59kb      1/1     Running   0          37s
-ns1-cc-processor-deployment-5d64659ff8-4l445   1/1     Running   0          37s
-ns1-eae-deployment-787c944c87-7jjcz            1/1     Running   0          37s
-ns2-dt-deployment-6f8486884-pvbfm              1/1     Running   0          18s
-ns2-mdc-deployment-655dfddc7b-4hvr7            1/1     Running   0          18s
+NAME                                  READY   STATUS    RESTARTS   AGE
+ns1-cc-deployment-6cc8d5bf5f-6n6q4    4/4     Running   0          13s
+ns1-eae-deployment-8564dc4946-kpw67   1/1     Running   0          13s
+ns2-mdc-deployment-c4d5db55c-zjgpv    1/1     Running   0          5s
+
+$ kubectl get services
+NAME              TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                         AGE
+kubernetes        ClusterIP      10.152.183.1     <none>        443/TCP                         2d23h
+ns1-cc-service    LoadBalancer   10.152.183.136   10.1.1.1      1883:30112/TCP,9090:30184/TCP   96s
+ns1-eae-service   LoadBalancer   10.152.183.163   10.1.1.2      3000:30912/TCP                  96s
+ns2-mdc-service   LoadBalancer   10.152.183.164   10.1.1.3      139:30790/TCP,445:32638/TCP     88s
+# external IP of LB services assigned correctly by MetalLB
 ```
 
 ### Accessing the EAE
@@ -145,7 +179,10 @@ $ curl 10.1.1.1:3000
 
 Instead of using the LB's external IP, the EAE can also be accessed through the cluster's node IP directly. This is useful for accessing from a remote host.
 
-1. Get the cluster IP:
+1. Usually: Just use the IP/DNS name of the node/machine.
+
+   Within the same node get the cluster IP:
+
    ```bash
    $ kubectl cluster-info
    Kubernetes master is running at https://192.168.99.100:8443
@@ -173,7 +210,7 @@ NAME              TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)         
 ns2-mdc-service   LoadBalancer   10.152.183.192   10.1.1.3      139:31334/TCP,445:30372/TCP   18m
 ```
 
-Here, the external IP is `10.1.1.3`. This has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it:
+Here, the external IP is `10.1.1.3`. This has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it (in new terminal):
 
 ``` bash
 docker run --rm --privileged -p 15001:15001 -e DT_EM63_SHARE_HOST='10.1.1.3' --name vnf-dt sonatanfv/vnf-dt:k8s
