@@ -129,10 +129,13 @@ Result Dataset to be analyzed:
 
 ## Integration
 
-Prometheus really the right thing? If I stop a DB, things are lost. I can not share the data of the DB etc. .... Maybe simple CSVs are more suitable? 
+> Prometheus really the right thing? If I stop a DB, things are lost. I can not share the data of the DB etc. .... Maybe simple CSVs are more suitable? 
 
 Profiler could support both ways of interaction. Analyzing csv files gains in simplicity. Fetching data from Prometheus supports a more sophisticated way for metric values fetching & combination.
 
-For more details see APIs defined [here (getting data via Prometheus)](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-specific-experiment(s)----Prometheus) and [here (getting data via csv)](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-sdk-experiment-(input-from-csv)).  
+For more details see APIs:
+* [Invoke profiling analysis process getting data via Prometheus](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-specific-experiment(s)----Prometheus) 
+* [Invoke profiling analysis process getting data via csv file(s)](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-sdk-experiment-(input-from-csv)).
+  
 _(Note6:Profiler is operating as a web server right now, so it's execution is done via curl requests but we foresee to support also a CLI operation mode.)_  
 
