@@ -1,5 +1,7 @@
 # Manual Kubernetes deployment demo (F2F Paris)
 
+![k8s_deployment](https://raw.githubusercontent.com/sonata-nfv/tng-industrial-pilot/master/doc/industry-pilot-services-k8s-prototype-data-flow.png)
+
 ### Starting point
 
 At the start, `microk8s` should be running but with nothing insde:
