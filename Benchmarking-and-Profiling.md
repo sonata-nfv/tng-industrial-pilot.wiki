@@ -76,8 +76,7 @@ Taking under consideration Prometheus best practices for naming:
 
 eg. `mn_mp_output_vdu01_cpu_stats__online_cpus_int {ns_id:"ns-1vnf-ids-suricata",experiment_id:"suricata_performance"}`
 
-_Note1: if we will use Prometheus putting the ns_id and experiment_id as a dimension helps to easily querying all timeseries data for a specific network service and/or experiment. Otherwise can be part of the metric name. For 
-example: `mn_mp_output_vdu01_cpu_stats__online_cpus_int_ns-1vnf-ids-suricata_suricata_performance` or skipped `mn_mp_output_vdu01_cpu_stats__online_cpus_int`_  
+_Note1: if we will use Prometheus putting the ns_id and experiment_id as a dimension helps to easily querying all timeseries data for a specific network service and/or experiment. Otherwise can be part of the metric name (`mn_mp_output_vdu01_cpu_stats__online_cpus_int_ns-1vnf-ids-suricata_suricata_performance`) or skipped (`mn_mp_output_vdu01_cpu_stats__online_cpus_int`)_  
 
 _Note2: Some data in csv format can be:_
 * [existing csv format](https://github.com/sonata-nfv/tng-profiler/blob/master/files/results_complete.csv)
