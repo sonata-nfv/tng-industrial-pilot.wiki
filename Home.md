@@ -1,1 +1,24 @@
 Welcome to the tng-industrial-pilot wiki!
+
+Research:
+
+* [Benchmarking and Profiling of the Industrial Pilot](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Benchmarking-and-Profiling)
+
+Integration:
+
+* [Kubernetes integration with SP](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Integration-with-SP)
+
+Deployment:
+
+* [Deployment on vim-emu](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Pilot-prototype-on-vim-emu)
+* [Deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Deploying-the-service-on-Kubernetes)
+
+Demo walkthroughs:
+
+* [Manual deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Manual-kubernetes-demo)
+* [Kubernetes deployment with the service platform](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/SP-kubernetes-demo)
+
+Other:
+
+* [How to control a Docker VNF from another Docker container](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/How-to-control-a-docker-VNFs-using-another-docker-container)
+

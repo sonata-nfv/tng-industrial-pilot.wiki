@@ -1,4 +1,4 @@
-# Manual Kubernetes deployment demo (F2F Paris)
+# Demo: Manual Kubernetes deployment
 
 ![k8s_deployment](https://raw.githubusercontent.com/sonata-nfv/tng-industrial-pilot/master/doc/industry-pilot-services-k8s-prototype-data-flow.png)
 
