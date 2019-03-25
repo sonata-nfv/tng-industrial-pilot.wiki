@@ -85,11 +85,13 @@ COMMON AMONG ALL EXPERIMENTS:
     * mem_usage ...
     * ....
 
+NOT COMMON: Depends on experiment definition, e.g., which kind of probes are used
+
 * Per experiment for the complete system under test parameters:
     * runtime
     * ...
 * Per experiment for the complete system under test metrics:
-    * measures_through_put
+    * measured_throughput
     * ...
 
 NOT COMMON (specific for a given VNF implementation)
