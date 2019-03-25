@@ -70,6 +70,23 @@ Data that are generated from the tng-sdk-benchmark can be of a **Type**:
 * **system under test** specific such as: cpu_cores, mem_max (is this common in all experiments?)
 * **VNF specific** such as: TO BE COMPLETED (can we have an example here?)
 
+```
+Manuel: Not exactly. A Container is a VNF. CPU_CORES etc are also specified per container. So it is more like:
+
+* Per container parameters:
+    *  
+* Per container metrics:
+    *  
+
+* Per experiment for the complete system under test parameters:
+    * 
+* Per experiment for the complete system under test metrics:
+    * 
+
+Legend:
+parameter = fixed configuration value
+metric = something that is measured
+```
 ####  Metrics Naming 
 Taking under consideration Prometheus best practices for naming:  
  https://prometheus.io/docs/practices/naming/
