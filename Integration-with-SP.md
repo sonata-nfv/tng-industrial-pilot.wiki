@@ -5,6 +5,21 @@ Related artifacts and wiki pages:
 * [Manually created Kubernetes descriptors](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s)
 * [Wiki page on manual Kubernetes deployment](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Deploying-the-service-on-Kubernetes)
 
+## Update 25.03.19: Implementation in the SP
+
+Implementation by @tsoenen:
+
+> I have implemented these changes (some testing is still needed, but seems ok overall). I have adjusted the proposed key and values a bit to make it more generic.
+> For each connection point in each CNF in the service, there are three envs:
+> * <name>_<vendor>_<version>_<cp_id>_ip: contains the floating ip of the loadbalancer of the cnf
+> * <name>_<vendor>_<version>_<cp_id>_port: contains the port of that connection point
+> * <name>_<vendor>_<version>_<cp_id>_type: container
+> For each connection point in each VNF in the service, there are two envs:
+> * <name>_<vendor>_<version>_<cp_id>_ip: contains the ip that this connection point maps on
+> * <name>_<vendor>_<version>_<cp_id>_type: vm
+>
+> I used '_' instead of '.' as seperator as version can contain a '.', making it difficult to split the values. The other extra fields (type, port) should reduce the data needed in the descriptors. We are always using the ip of the load balancer, even if cnfs are on the same cluster, for consistency. What do you think? Whenever you want, we can test it (only pre-int for now).
+
 ## General networking concept using SP and k8s
 
 The SP will automate the deployment of NS and VNFs on Kubernetes by doing the following:
