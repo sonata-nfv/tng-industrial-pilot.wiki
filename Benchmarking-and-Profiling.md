@@ -71,20 +71,37 @@ Data that are generated from the tng-sdk-benchmark can be of a **Type**:
 * **VNF specific** such as: TO BE COMPLETED (can we have an example here?)
 
 ```
-Manuel: Not exactly. A Container is a VNF. CPU_CORES etc are also specified per container. So it is more like:
+Manuel: Not exactly. It is more like:
+
+COMMON AMONG ALL EXPERIMENTS:
 
 * Per container parameters:
-    *  
+    * cpu_cores
+    * cpu_bwandwidth
+    * max_mem
+    * ...
 * Per container metrics:
-    *  
+    * cpu_usage_total_usage
+    * mem_usage ...
+    * ....
 
 * Per experiment for the complete system under test parameters:
-    * 
+    * runtime
+    * ...
 * Per experiment for the complete system under test metrics:
-    * 
+    * measures_through_put
+    * ...
+
+NOT COMMON (specific for a given VNF implementation)
+
+* VNF-specific metrics (e.g. a Suricata IDS)
+    * pkts_matched
+    * pkts_dropped
+    * rules_matched
+    * ...
 
 Legend:
-parameter = fixed configuration value
+parameter = fixed configuration value (which can be a different value for every experiment)
 metric = something that is measured
 ```
 ####  Metrics Naming 
