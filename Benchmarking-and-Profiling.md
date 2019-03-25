@@ -114,14 +114,19 @@ Taking under consideration Prometheus best practices for naming:
 
 eg. `mn_mp_output_vdu01_cpu_stats__online_cpus_int {ns_id:"ns-1vnf-ids-suricata",experiment_id:"suricata_performance"}`
 
+`Manuel: Yes, Looks reasonable. This is something I can do. Agreed. Note: One experiment, e.g., 'suricata_performance' will have multiple executions and each of them with multiple repetitions, each with different configuration parameters. That can be hundreds or thousands. To the experiment_id is usually something like 'suricata_performance_0098' meaning configuration/repetition number 98 of experiment  suricata_performance.`
+
 _Note1: if we will use Prometheus putting the ns_id and experiment_id as a dimension helps to easily querying all timeseries data for a specific network service and/or experiment. Otherwise can be part of the metric name (`mn_mp_output_vdu01_cpu_stats__online_cpus_int_ns-1vnf-ids-suricata_suricata_performance`) or skipped (`mn_mp_output_vdu01_cpu_stats__online_cpus_int`)_  
 
 _Note2: Some data in csv format can be:_
 * [existing csv format](https://github.com/sonata-nfv/tng-profiler/blob/master/files/results_complete.csv)
   * Question: What is the preread and read?
+      * `Manuel: I don't know :-D Need to check the Docker doc., I just collect everything Docker gives me. Maybe timestamps of the container images.`
   * Tip: Columns that contain arrays should be split
+      * `Manuel: Yes, for sure. Just didn't had the time to implement this so far. In the version I am preparing for the collaboration this will be the case.`
   * Tip: Timestamp values should be unique (not repeated within the column values)
   * Tip: id column can be removed since timestamp can be used as primary key id
+      * `Manuel: Yes, this will be the case in the format we produce for you. The existing formats are for another toolchain.`
 
 * [clean existing csv format](https://github.com/sonata-nfv/tng-profiler/blob/master/files/clean_results.csv)
 * [proposed csv format](https://github.com/sonata-nfv/tng-profiler/blob/master/files/new_results.csv)
@@ -171,9 +176,13 @@ Result Dataset to be analyzed:
 
 Profiler could support both ways of interaction. Analyzing csv files gains in simplicity. Fetching data from Prometheus supports a more sophisticated way for metric values fetching & combination.
 
+`Manuel: After some reading I decided to use Prometheus to collect the data. The only thing we need to solve is how I can share those data with you. Because there will no "single Prometheus instance" for everything we all have access to. Maybe just copy/share the files Prometheus writes to the disk. You can then run a own Prometheus instance wich uses this data.`
+
 For more details see APIs:
 * [Invoke profiling analysis process getting data via Prometheus](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-specific-experiment(s)----Prometheus) 
 * [Invoke profiling analysis process getting data via csv file(s)](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-sdk-experiment-(input-from-csv)).
   
 _(Note6:Profiler is operating as a web server right now, so it's execution is done via curl requests but we foresee to support also a CLI operation mode.)_  
+
+`Manuel: I think it can stay like this.`
 
