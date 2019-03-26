@@ -65,14 +65,7 @@ End-to-end pilot with all perf. relevant VNFs
 
 ## Data Format
 #### Metrics Types
-Data that are generated from the tng-sdk-benchmark can be of a **Type**:
-* **container specific** such as: cpu_usage_total_usage (common in all experiments)
-* **system under test** specific such as: cpu_cores, mem_max (is this common in all experiments?)
-* **VNF specific** such as: TO BE COMPLETED (can we have an example here?)
-
 ```
-Manuel: Not exactly. It is more like:
-
 COMMON AMONG ALL EXPERIMENTS:
 
 * Per container parameters:
@@ -112,11 +105,13 @@ Taking under consideration Prometheus best practices for naming:
 
 | container name | monitoring parameter | dimensions|
 | ----------| --- | --- |
-| cname| monitoring parameter | ns_id & experiment_id| 
+| cname| monitoring parameter | ns_name & experiment_name| 
 
-eg. `mn_mp_output_vdu01_cpu_stats__online_cpus_int {ns_id:"ns-1vnf-ids-suricata",experiment_id:"suricata_performance"}`
+eg. `mn_mp_output_vdu01_cpu_stats__online_cpus_int {ns_name:"ns-1vnf-ids-suricata",experiment_name:"suricata_performance"}`
 
 `Manuel: Yes, Looks reasonable. This is something I can do. Agreed. Note: One experiment, e.g., 'suricata_performance' will have multiple executions and each of them with multiple repetitions, each with different configuration parameters. That can be hundreds or thousands. To the experiment_id is usually something like 'suricata_performance_0098' meaning configuration/repetition number 98 of experiment  suricata_performance.`
+
+`Eleni: i just renamed the dimensions to to ns_name and experiment_name. I do not think that the iteration should be depicted at the dimension part because this will result to a very extensive fragmentation of the data.`
 
 _Note1: if we will use Prometheus putting the ns_id and experiment_id as a dimension helps to easily querying all timeseries data for a specific network service and/or experiment. Otherwise can be part of the metric name (`mn_mp_output_vdu01_cpu_stats__online_cpus_int_ns-1vnf-ids-suricata_suricata_performance`) or skipped (`mn_mp_output_vdu01_cpu_stats__online_cpus_int`)_  
 
@@ -174,17 +169,13 @@ Result Dataset to be analyzed:
 
 ## Integration
 
-> Prometheus really the right thing? If I stop a DB, things are lost. I can not share the data of the DB etc. .... Maybe simple CSVs are more suitable? 
-
 Profiler could support both ways of interaction. Analyzing csv files gains in simplicity. Fetching data from Prometheus supports a more sophisticated way for metric values fetching & combination.
 
 `Manuel: After some reading I decided to use Prometheus to collect the data. The only thing we need to solve is how I can share those data with you. Because there will no "single Prometheus instance" for everything we all have access to. Maybe just copy/share the files Prometheus writes to the disk. You can then run a own Prometheus instance wich uses this data.`
 
+`Eleni: we are fine with this option. we can also support a Prometheus instance at our premises with public access so as you can push directly the data. whatever you prefer.`
+
 For more details see APIs:
 * [Invoke profiling analysis process getting data via Prometheus](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-specific-experiment(s)----Prometheus) 
 * [Invoke profiling analysis process getting data via csv file(s)](https://github.com/sonata-nfv/tng-profiler/wiki/Execute-Analytic-Service-for-sdk-experiment-(input-from-csv)).
-  
-_(Note6:Profiler is operating as a web server right now, so it's execution is done via curl requests but we foresee to support also a CLI operation mode.)_  
-
-`Manuel: I think it can stay like this.`
 
