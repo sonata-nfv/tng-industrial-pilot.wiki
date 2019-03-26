@@ -111,7 +111,7 @@ eg. `mn_mp_output_vdu01_cpu_stats__online_cpus_int {ns_name:"ns-1vnf-ids-suricat
 
 `Manuel: Yes, Looks reasonable. This is something I can do. Agreed. Note: One experiment, e.g., 'suricata_performance' will have multiple executions and each of them with multiple repetitions, each with different configuration parameters. That can be hundreds or thousands. To the experiment_id is usually something like 'suricata_performance_0098' meaning configuration/repetition number 98 of experiment  suricata_performance.`
 
-`Eleni: i just renamed the dimensions to to ns_name and experiment_name. I do not think that the iteration number(0098) should be depicted at the dimension part because this will result to a very extensive fragmentation of the timeseries data.`
+`Eleni: i just renamed the dimensions to to ns_name and experiment_name. I do not think that the iteration number(0098) should be depicted at the dimension part because this will result to a very extensive fragmentation of the timeseries data. (each different dimension represents a different timeseries dataset)`
 
 _Note1: if we will use Prometheus putting the ns_id and experiment_id as a dimension helps to easily querying all timeseries data for a specific network service and/or experiment. Otherwise can be part of the metric name (`mn_mp_output_vdu01_cpu_stats__online_cpus_int_ns-1vnf-ids-suricata_suricata_performance`) or skipped (`mn_mp_output_vdu01_cpu_stats__online_cpus_int`)_  
 
@@ -124,6 +124,8 @@ _Note2: Some data in csv format can be:_
   * Tip: Timestamp values should be unique (not repeated within the column values)
   * Tip: id column can be removed since timestamp can be used as primary key id
       * `Manuel: Yes, this will be the case in the format we produce for you. The existing formats are for another toolchain.`
+
+`Eleni: Great with all tips.Feel free to keep them at the wiki page or delete them`
 
 * [clean existing csv format](https://github.com/sonata-nfv/tng-profiler/blob/master/files/clean_results.csv)
 * [proposed csv format](https://github.com/sonata-nfv/tng-profiler/blob/master/files/new_results.csv)
