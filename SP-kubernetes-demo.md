@@ -2,26 +2,28 @@
 
 ![k8s_deployment](https://raw.githubusercontent.com/sonata-nfv/tng-industrial-pilot/master/doc/industry-pilot-services-k8s-prototype-data-flow.png)
 
-## Starting point
+## Preparations
 
 * Connect to VPN
-* Check with `kubectl` that there are no deployments or services running of the manufacturing pilot
+
+Terminal 1 (local virtualenv):
+
 * Activate virtualenv with Tango SDK tools and `tng-cli` installed
 * In the terminal with the venv, do `export SP_PATH=http://pre-int-sp-ath.5gtango.eu`
 * Clean the available packages: `tng-cli package -c`
-* Stop the DT container
 
-Show that no packages in the SP: 
+Terminal 2 (on k8s machine):
 
-- https://pre-int-sp-ath.5gtango.eu/service-platform/packages
-- `tng-cli package -l`
+* Check with `kubectl` that there are no deployments or services running of the manufacturing pilot
+* Stop the DT container if it's running
 
-Also available services:
+## Starting point
 
-* `tng-cli service --descriptor`
-* `tng-cli service --instance`
+Show that no packages and no services in the SP: https://pre-int-sp-ath.5gtango.eu/service-platform/packages
 
 ## Start NS1
+
+This would be usually done once per machine park.
 
 ### Package and on-board
 
@@ -36,7 +38,17 @@ Also available services:
   * Keep other fields empty and use "sm-ns1" as instance name
 * Takes a few moments (4 minutes?). Continue with explaining workflow.
 
-## Start NS2
+### Access the Prometheus dashboard
+
+* Check the CC's k8s service name: `kubectl get svc`
+* Access the GUI at `<external-svc-ip>:9090`
+* DT's `wimms_em63_actsimpara2` metric not yet available because not yet running
+
+## Start NS2 and the DT
+
+Now, what you would do to connect a new machine in the machine park
+
+### Configure and start NS2
 
 * Get the k8s service name of NS1's CC: `kubectl get svc`, e.g., `eu-5gtango-smpilot-cc-0-1-0af47e7b`
 
@@ -46,13 +58,7 @@ Also available services:
 * On-board NS2: `tng-cli package -u eu.5gtango.tng-smpilot-ns2-k8s.0.1.tgo`
 * Instantiate NS2 in the GUI using "sm-ns2" as instance name
 
-### Access the Prometheus dashboard
-
-- Check the CC's k8s service name: `kubectl get svc`
-- Access the GUI at `<external-svc-ip>:9090`
-- DT's `wimms_em63_actsimpara2` metric not yet available because not yet running
-
-## Start the digital twin
+### Start the digital twin
 
 The digital twin runs, similar to a real manufacturing machine, outside the Kubernetes deployment. Here, it's deployed as an individual Docker container. 
 
