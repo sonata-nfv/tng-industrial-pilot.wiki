@@ -71,7 +71,7 @@ sudo docker pull sonatanfv/vnf-dt:k8s
 It connects to the MDC's Samba file share, which is exposed via a `LoadBalancer` service. The LB's *external* IP has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it (example here: `10.200.16.20`):
 
 ```bash
-sudo docker run -d --rm --privileged -p 15001:15001 -e DT_EM63_SHARE_HOST='10.200.16.20' --name vnf-dt sonatanfv/vnf-dt:k8s
+sudo docker run -d --rm --privileged -p 15001:15001 --name vnf-dt sonatanfv/vnf-dt:k8s -e DT_EM63_SHARE_HOST='10.200.16.20'
 ```
 
 ## Access the service
