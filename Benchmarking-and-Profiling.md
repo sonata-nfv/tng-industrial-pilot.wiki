@@ -68,7 +68,8 @@ End-to-end pilot with all perf. relevant VNFs
 | resource efficiency - broker | cnf_cc_01 | broker | memory_usage, cpu_usage, packets_served | linear regression | regression model, scaterplot   
 | elasticity efficiency - broker | cnf_cc_01 | broker | memory_usage, cpu_usage, packets_served, scaling_request_timestamp, scaling_completion_timestamp | visualisation | graph with scaling requests and actions
 | correlation analysis - broker | cnf_cc_02 | broker, processor| set of resource usage and vnf specific metrics | correlation analysis | correlogram, Rsq, statistical significance   
-
+| resource efficiency - mdc| cnf_mdc_01 | mdc | memory_usage, cpu_usage, outgoing_traffic | linear regression | regression model, scaterplot   
+| time series decomposition - mdc| cnf_mdc_01 | mdc | memory_usage, cpu_usage, outgoing_traffic | time series decomposition | graph with trend, cycle and seasonality views  
 
 
 ## Data Format
