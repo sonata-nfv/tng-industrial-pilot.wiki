@@ -52,8 +52,9 @@ End-to-end pilot with all perf. relevant VNFs
 ## Profiling Analysis
 
 #### Resource Efficiency Analysis 
-- Identify VNF Resources Consumption Trends based on Workload Characteristics 
-Test: cnf_cc_01 - produce graph with memory usage, cpu usage vs # of packets served
+- Identify VNF Resources Consumption Trends based on Workload Characteristics
+ 
+analysis1: cnf_cc_01 - produce graph with memory_usage, cpu_usage vs #of_packets_served
 
 
 #### Elasticity Efficiency Analysis and Elasticity Policies Formulation
