@@ -53,6 +53,8 @@ End-to-end pilot with all perf. relevant VNFs
 
 #### Resource Efficiency Analysis 
 - Identify VNF Resources Consumption Trends based on Workload Characteristics 
+Test: cnf_cc_01 - produce graph with memory usage, cpu usage vs # of packets served
+
 
 #### Elasticity Efficiency Analysis and Elasticity Policies Formulation
 - Identify VNF horizontally and vertical scalability needs 
