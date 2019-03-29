@@ -66,6 +66,12 @@ analysis1: cnf_cc_01 - produce graph with memory_usage, cpu_usage vs #of_packets
 #### Time Series Decomposition and Forecasting 
 - Forecast the activity of some of the VNFs (ex.digital tween?)
 
+| analysis name | experiment name | involved CDUs | metrics | analysis type | output | 
+| --- | --- | --- | --- | --- | --|
+| resource efficiency - broker | cnf_cc_01 | broker | +++ | linear regression | regression model, scaterplot   
+
+
+
 ## Data Format
 #### Metrics Types
 ```
