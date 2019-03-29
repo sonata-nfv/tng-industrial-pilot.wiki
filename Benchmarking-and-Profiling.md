@@ -54,9 +54,6 @@ End-to-end pilot with all perf. relevant VNFs
 #### Resource Efficiency Analysis 
 - Identify VNF Resources Consumption Trends based on Workload Characteristics
  
-analysis1: cnf_cc_01 - produce graph with memory_usage, cpu_usage vs #of_packets_served
-
-
 #### Elasticity Efficiency Analysis and Elasticity Policies Formulation
 - Identify VNF horizontally and vertical scalability needs 
 
@@ -68,7 +65,7 @@ analysis1: cnf_cc_01 - produce graph with memory_usage, cpu_usage vs #of_packets
 
 | analysis name | experiment name | involved CDUs | metrics | analysis type | output | 
 | --- | --- | --- | --- | --- | --|
-| resource efficiency - broker | cnf_cc_01 | broker | +++ | linear regression | regression model, scaterplot   
+| resource efficiency - broker | cnf_cc_01 | broker | memory_usage, cpu_usage, packets_served | linear regression | regression model, scaterplot   
 
 
 
