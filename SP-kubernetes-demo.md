@@ -14,6 +14,12 @@ Terminal 1 (local virtualenv):
 
 Terminal 2 (on k8s machine):
 
+Pull the DT's Docker image:
+
+```bash
+sudo docker pull sonatanfv/vnf-dt:k8s
+```
+
 * Check with `kubectl` that there are no deployments or services running of the manufacturing pilot
 * Stop the DT container if it's running
 
@@ -28,7 +34,6 @@ This would be usually done once per machine park.
 ### Package and on-board
 
 * Package NS1 in `sdk-projects` with `./pack-ns1-k8s.sh`
-
 * On-board with `tng-cli package -u eu.5gtango.tng-smpilot-ns1-k8s.0.1.tgo`
 * Show package list: `tng-cli package -l`
 
@@ -51,22 +56,14 @@ Now, what you would do to connect a new machine in the machine park
 ### Configure and start NS2
 
 * Get the k8s service name of NS1's CC: `kubectl get svc`, e.g., `eu-5gtango-smpilot-cc-0-1-0af47e7b`
-
 * Adjust the MDC's `MQTT_BROKER_HOST` in the VNFD according to the k8s service name of NS1's CC. 
 * Package NS2: `./pack-ns2-k8s.sh`
-
 * On-board NS2: `tng-cli package -u eu.5gtango.tng-smpilot-ns2-k8s.0.1.tgo`
 * Instantiate NS2 in the GUI using "sm-ns2" as instance name
 
 ### Start the digital twin
 
 The digital twin runs, similar to a real manufacturing machine, outside the Kubernetes deployment. Here, it's deployed as an individual Docker container. 
-
-Pull the DT's Docker image:
-
-```bash
-sudo docker pull sonatanfv/vnf-dt:k8s
-```
 
 It connects to the MDC's Samba file share, which is exposed via a `LoadBalancer` service. The LB's *external* IP has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it (example here: `10.200.16.20`):
 
@@ -87,7 +84,9 @@ sudo docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHA
 - Login with `admin`/`admin` (change pw to `tango`)
 - Add the CC's Prometheus DB as data source:
   - Click `Add data source` (at top menu/progress bar), then select Prometheus
-  - In the settings, set HTTP URL to`http://ns1-cc-service:9090` (Kubernetes service name of CC!). Otherwise keep the defaults. Save and test.
+  - In the settings, set HTTP URL to`http://ns1-cc-service:9090` (Kubernetes service name of CC!).
+  - Set scrape interval to `1s`.
+  - Otherwise keep the defaults. Save and test.
 - Dashboards -> New dashboard -> Graph -> Panel Title: Edit -> Metrics
 - Select "Prometheus" as Data Source
 - Paste metric `wimms_em63_actsimpara2` in query field below
