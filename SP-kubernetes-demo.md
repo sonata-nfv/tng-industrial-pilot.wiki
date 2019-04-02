@@ -5,6 +5,7 @@
 ## Preparations
 
 * Connect to VPN
+* Use Chrome as browser (SP portal has some bugs in Firefox)
 
 Terminal 1 (local virtualenv):
 
