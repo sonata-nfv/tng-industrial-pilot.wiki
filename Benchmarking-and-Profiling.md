@@ -23,6 +23,7 @@ Idea is to focus on the CNFs that are relevant for the performance and skip CNFs
 
 | Name | Involved CDUs | Effort | Stimuli Probe | Measurem. Probe | 
 | --- | --- | --- | --- | --- |
+| cnf_ids_01 | suricata_ids | Traffic Traces | - |
 | cnf_cc_01 | broker | low | MQTT | MQTT  
 | cnf_cc_02 | broker, processor | medium | MQTT | MQTT 
 | cnf_cc_03 | broker, prom. exporter, prometheus | medium | MQTT | (?) 
