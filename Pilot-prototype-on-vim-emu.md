@@ -140,12 +140,12 @@ $ vim-emu compute list
 
 ```sh
 # follow logs of cc processor
-docker exec -it mn.vnf_cc.cdu02 tail -f /var/cc.log
+docker exec -it mn.vnf_cc.cdu02.0 tail -f /var/cc.log
 # follow logs of cc mqtt exporter
-docker exec -it mn.vnf_cc.cdu03 tail -f /var/mqe.log
+docker exec -it mn.vnf_cc.cdu03.0 tail -f /var/mqe.log
 
 # alternative: directly subscribe to broker
-docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
+docker exec -it mn.vnf_cc.cdu02.0 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
 ```
 #### Step 7: Access edge analytics
 
@@ -196,15 +196,15 @@ This is automatically done by `./instantiate-ns2.sh`.
 ### Checks
 ```sh
 # check if the RTR (NS2) can ping CC (NS1)
-docker exec -it mn.vnf_rtr.cdu01 ping 30.0.0.1
+docker exec -it mn.vnf_rtr.cdu01.0 ping 30.0.0.1
 # check if the MDC (NS2) can ping CC (NS1)
-docker exec -it mn.vnf_mdc.cdu01 ping 30.0.0.1
+docker exec -it mn.vnf_mdc.cdu01.0 ping 30.0.0.1
 # check if the MDC (NS2) publishes random data to the CC (NS1) broker
-docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t machines/+/sensors/+
+docker exec -it mn.vnf_cc.cdu02.0 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t machines/+/sensors/+
 # or (with real MDC)
-docker exec -it mn.vnf_cc.cdu02 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
+docker exec -it mn.vnf_cc.cdu02.0 mosquitto_sub -h 30.0.0.1 -p 1883 -v -t WIMMS/+/+
 # or (with real CC)
-docker exec -it mn.vnf_cc.cdu02 tail -f /var/cc.log
+docker exec -it mn.vnf_cc.cdu02.0 tail -f /var/cc.log
 ```
 
 ...
