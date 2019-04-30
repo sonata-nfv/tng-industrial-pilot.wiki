@@ -52,6 +52,8 @@ and logstach.
 
 # 3 LogStash CNF
 
+![](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/images/ids2.jpg)
+
 Logstash is an open source tool for collecting, parsing, and storing logs for
 future use. It permits a reordering of the events properties when logged for
 posterity. We can add a new output that facilitates our search for intrusion
