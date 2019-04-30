@@ -5,8 +5,8 @@
 The suricata CNF is responsible to monitor network packets to detect possible
 intrusions on the network chain. During its work Suricata fills logs related
 with the packets it surveys, being the information related with interesting
-events in our perspective or not at all. To obtain an intrusion event we
-need to search on this logs for specific patterns related on what to espect
+events in our perspective or not at all. To obtain an intrusion event, we
+need to search on these logs for specific patterns related on what to espect
 when we have undue access to the CNFs we are patrolling.
 
 ## Advantages
