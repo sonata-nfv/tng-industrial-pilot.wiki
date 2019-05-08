@@ -60,7 +60,7 @@ In a _first terminal_ window, on the machine on which the emulator is installed,
 ```sh
 git clone https://github.com/sonata-nfv/tng-industrial-pilot.git
 cd tng-industrial-pilot/vnfs
-./build_emulator_vnfs.sh
+./build_docker_vnfs.sh
 ````
 
 This will build all necessary VNFs (Docker containers) that will be used during this demo.
