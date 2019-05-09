@@ -47,10 +47,10 @@ ns2-mdc-deployment-c4d5db55c-lc2z6                 1/1     Running   0          
 ns2ids-5d69f8dfc6-52ps9                            1/1     Running   0          5h48m
 </pre></code>
 
-The Kibana web application should now be up and running: http://'KIBANA_IP_ADDR:5601
+The Kibana web application should now be up and running: http://'KIBANA_IP_ADDR':5601
 
-## Network Interface Name workaround
-Actually the name of the Ethernet interface is hard-coded in the `ids.yml` definition file. This means that you must manually change 'enp3s0' to your interface name (ex, 'eth0'). Otherwise this will produce a 'CrashLookBackOff' message like:
+### Network Interface Name workaround
+Actually the name of the Ethernet interface is hard-coded in the `ids.yml` and `e-ids/sf.yml` definition files. This means that you must manually change 'enp3s0' to your interface name (ex, 'eth0'). Otherwise this will produce a 'CrashLookBackOff' message like:
 
 ```bash
 $ kubectl apply -f ids.yml && kubectl get po
@@ -58,7 +58,7 @@ $ kubectl apply -f ids.yml && kubectl get po
 
 <pre><code>
 NAME                                  READY   STATUS             RESTARTS   AGE
-ns2-ids-deployment                    0/1     CrashLoopBackOff   5          4m3s`
+ns2-ids-deployment                    0/1     CrashLoopBackOff   5          4m3s
 </pre></code>
 
 ```bash
