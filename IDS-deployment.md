@@ -36,22 +36,35 @@ To check the Enhanced IDS deployment, use the `kubectl` command line tool to ver
 
 ```bash
 $ kubectl get pod 
+```
+
+<pre></ode>
 NAME                                               READY   STATUS    RESTARTS   AGE
 elasticsearch-6dfcbc994d-n7cpw                     1/1     Running   0          5h48m
 kibana-5b896c4866-qv2h2                            1/1     Running   0          5h48m
 logstash-5846579bfb-4cnsn                          1/1     Running   0          5h48m
 ns2-mdc-deployment-c4d5db55c-lc2z6                 1/1     Running   0          5h48m
 ns2ids-5d69f8dfc6-52ps9                            1/1     Running   0          5h48m
-```
+</pre></code>
 
 The Kibana web application should now be up and running: http://'KIBANA_IP_ADDR:5601
 
 ## Network Interface Name workaround
 Actually the name of the Ethernet interface is hard-coded in the `ids.yml` definition file. This means that you must manually change 'enp3s0' to your interface name (ex, 'eth0'). Otherwise this will produce a 'CrashLookBackOff' message like:
 
-`$ kubectl apply -f ids.yml && kubectl get po
+```bash
+$ kubectl apply -f ids.yml && kubectl get po
+```
+
+<pre><code>
 NAME                                  READY   STATUS             RESTARTS   AGE
 ns2-ids-deployment                    0/1     CrashLoopBackOff   5          4m3s`
+</pre></code>
 
-`$ kubectl logs ns2-ids-deployment
-26/4/2019 -- 14:10:40 - <Error> - [ERRCODE: SC_ERR_AFP_CREATE(190)] - Unable to find type for iface "enp3s0": No such device`
+```bash
+$ kubectl logs ns2-ids-deployment
+```
+
+<pre><code>
+26/4/2019 -- 14:10:40 - <Error> - [ERRCODE: SC_ERR_AFP_CREATE(190)] - Unable to find type for iface "enp3s0": No such device
+</pre></code>
