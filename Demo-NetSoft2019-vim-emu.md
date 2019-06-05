@@ -8,6 +8,17 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ## Walkthrough
 
+### Step 0: Preparations
+
+### Step 1:
+
+### Step 2:
+
+### Step 3:
+
+### Step 4:
+### Step 5:
+### Step 6:
 
 ## Installation
 
