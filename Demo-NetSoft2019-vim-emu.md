@@ -1,0 +1,15 @@
+# IEEE NetSoft 2019 demo "Prototyping and Demonstrating 5G Verticals: The Smart Manufacturing Case"
+
+Presenter/Lead: Manuel Peuster (UPB)
+
+_Abstract:_ 5G together with software defined networking (SDN) and network function virtualisation (NFV) will enable a wide variety of vertical use cases. One of them is the smart manufacturing case which utilises 5G networks to interconnect production machines, machine parks, and factory sites to enable new possibilities in terms of flexibility, automation, and novel applications (industry 4.0). However, the availability of realistic and practical proof-of-concepts for those smart manufacturing scenarios is still limited.
+
+This demo fills this gap by not only showing a real-world smart manufacturing application entirely implemented using NFV concepts, but also a lightweight prototyping framework that simplifies the realisation of vertical NFV proof-of-concepts. During the demo, we show how an NFV-based smart manufacturing scenario can be specified, on-boarded, and instantiated before we demonstrate how the presented NFV services simplify machine data collection, aggregation, and analysis.
+
+## Walkthrough
+
+
+## Installation
+
+
+## Other notes
