@@ -8,7 +8,7 @@ Integration:
 
 * [Kubernetes integration with SP](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Integration-with-SP)
 
-Deployment:
+Deployment/prototyping:
 
 * [Deployment on vim-emu](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Pilot-prototype-on-vim-emu)
 * [Deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Deploying-the-service-on-Kubernetes)
@@ -16,8 +16,11 @@ Deployment:
 
 Demos:
 
-* [Manual deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Manual-kubernetes-demo)
-* [Kubernetes deployment with the service platform](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/SP-kubernetes-demo)
+* vim-emu
+    * [IEEE NetSoft 2019: "Prototyping and Demonstrating 5G Verticals: The Smart Manufacturing Case"](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Demo-NetSoft2019-vim-emu)
+* K8s:
+    * [Manual deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Manual-kubernetes-demo)
+    * [Kubernetes deployment with the service platform](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/SP-kubernetes-demo)
 
 Other:
 
