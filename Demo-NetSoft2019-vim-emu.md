@@ -10,15 +10,17 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ### Step 0: Preparations
 
-### Step 1:
+### Step 1: Show Descriptors
 
-### Step 2:
+### Step 2: Package and On-board
 
-### Step 3:
+### Step 3: Instantiation and Configuration
 
-### Step 4:
-### Step 5:
-### Step 6:
+### Step 4: Activate Production (at IMMS)
+
+### Step 5: Analysis of data (EAE and Enterprise Cloud)
+
+### Step 6: Termination
 
 ## Installation
 
