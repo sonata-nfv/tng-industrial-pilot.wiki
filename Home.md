@@ -14,7 +14,7 @@ Deployment:
 * [Deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Deploying-the-service-on-Kubernetes)
   * [Deployment with the IDS on k8s](IDS-deployment)
 
-Demo walkthroughs:
+Demos:
 
 * [Manual deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Manual-kubernetes-demo)
 * [Kubernetes deployment with the service platform](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/SP-kubernetes-demo)
