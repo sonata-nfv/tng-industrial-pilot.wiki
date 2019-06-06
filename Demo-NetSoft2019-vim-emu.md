@@ -64,7 +64,9 @@ TBD
 ### Step 6: Termination
 
 ```sh
-TBD
+# terminate service instances
+tng-cli -u http://127.0.0.1 -v service -t tng-smpilot-ns1-emulator
+tng-cli -u http://127.0.0.1 -v service -t tng-smpilot-ns2-emulator
 ```
 
 ## Installation
