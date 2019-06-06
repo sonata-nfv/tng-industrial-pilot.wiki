@@ -24,8 +24,13 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ## Installation
 
-* 5GTANGO SDK (project, validate, package)
-* tng-cli
+### Requirements
+
+* Python2 system wide
+    * vim-emu
+* Python3 SDK venv:
+    * 5GTANGO SDK (project, validate, package)
+    * tng-cli
 
 
 ## Other notes
