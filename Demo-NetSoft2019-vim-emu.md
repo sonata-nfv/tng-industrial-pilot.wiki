@@ -44,7 +44,9 @@ tng-cli -u http://127.0.0.1 service --descriptor
 ### Step 3: Instantiation and Configuration
 
 ```sh
-TBD
+# instantiate
+tng-cli -u http://127.0.0.1 -v service -i tng-smpilot-ns1-emulator
+tng-cli -u http://127.0.0.1 -v service -i tng-smpilot-ns2-emulator
 ```
 
 ### Step 4: Activate Production (at IMMS)
