@@ -33,6 +33,9 @@ $ tng-pkg --validation_level i  -p tng-smpilot-ns1-emulator/
 # on-boarding
 tng-cli -u http://127.0.0.1 package -u eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo
 tng-cli -u http://127.0.0.1 package -u eu.5gtango.tng-smpilot-ns2-emulator.0.1.tgo
+
+# list packages
+tng-cli -u http://127.0.0.1 package -l
 ```
 
 ### Step 3: Instantiation and Configuration
