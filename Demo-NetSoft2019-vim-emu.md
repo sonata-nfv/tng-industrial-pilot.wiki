@@ -36,6 +36,9 @@ tng-cli -u http://127.0.0.1 package -u eu.5gtango.tng-smpilot-ns2-emulator.0.1.t
 
 # list packages
 tng-cli -u http://127.0.0.1 package -l
+
+# list services
+tng-cli -u http://127.0.0.1 service --descriptor
 ```
 
 ### Step 3: Instantiation and Configuration
