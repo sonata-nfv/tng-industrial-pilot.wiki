@@ -12,15 +12,46 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ### Step 1: Show Descriptors
 
+```sh
+TBD
+```
+
 ### Step 2: Package and On-board
+
+```sh
+cd ~/tng-industrial-pilot/sdk-projects
+# packaging
+$ tng-pkg --validation_level i  -p tng-smpilot-ns2-emulator/
+$ tng-pkg --validation_level i  -p tng-smpilot-ns1-emulator/
+
+# on-boarding
+
+
+```
 
 ### Step 3: Instantiation and Configuration
 
+```sh
+TBD
+```
+
 ### Step 4: Activate Production (at IMMS)
+
+```sh
+TBD
+```
 
 ### Step 5: Analysis of data (EAE and Enterprise Cloud)
 
+```sh
+TBD
+```
+
 ### Step 6: Termination
+
+```sh
+TBD
+```
 
 ## Installation
 
