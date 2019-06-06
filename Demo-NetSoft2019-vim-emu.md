@@ -10,6 +10,12 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ### Step 0: Preparations
 
+#### Start Emulator
+
+```sh
+$ sudo python ~/tng-industrial-pilot/emulator-topologies/netsoft19-demo.py
+```
+
 ### Step 1: Show Descriptors
 
 ```sh
