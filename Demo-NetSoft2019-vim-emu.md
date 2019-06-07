@@ -10,7 +10,7 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ### Step 0: Preparations
 
-#### Start Emulator
+#### Start Emulator (Terminal 1)
 
 ```sh
 $ sudo python ~/tng-industrial-pilot/emulator-topologies/netsoft19-demo.py
@@ -22,10 +22,12 @@ $ sudo python ~/tng-industrial-pilot/emulator-topologies/netsoft19-demo.py
 TBD
 ```
 
-### Step 2: Package and On-board
+### Step 2: Package and On-board (Terminal 2)
 
 ```sh
+source venv_tango_sdk/bin/activate
 cd ~/tng-industrial-pilot/sdk-projects
+
 # packaging
 $ tng-pkg --validation_level i  -p tng-smpilot-ns2-emulator/
 $ tng-pkg --validation_level i  -p tng-smpilot-ns1-emulator/
@@ -41,7 +43,7 @@ tng-cli -u http://127.0.0.1 package -l
 tng-cli -u http://127.0.0.1 service --descriptor
 ```
 
-### Step 3: Instantiation and Configuration
+### Step 3: Instantiation and Configuration (Terminal 2)
 
 ```sh
 # instantiate
