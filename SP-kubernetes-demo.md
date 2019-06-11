@@ -44,6 +44,7 @@ This would be usually done once per machine park.
 
 * Press "play" in portal: https://pre-int-sp-ath.5gtango.eu/service-management/network-services
   * Keep other fields empty and use "sm-ns1" as instance name
+  * If there's a warning about the license, simply click "accept"
 * Takes a few moments. Continue with explaining workflow.
 
 ### Access the Prometheus dashboard
