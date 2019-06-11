@@ -13,8 +13,7 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 #### Start Emulator (Terminal 1)
 
 ```sh
-$ cd ~/tng-industrial-pilot/emulator-topologies/
-$ sudo python netsoft19-demo.py
+$ sudo python ~/tng-industrial-pilot/emulator-topologies/netsoft19-demo.py
 ```
 
 ### Step 1: Show Descriptors
@@ -89,5 +88,5 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 
 ### Placement configuration
 
-This is done by a static file: `tng-industrial-pilot/emulator-topologies/static_placement.yml`. This is why the emulator MUST be started in `tng-industrial-pilot/emulator-topologies/`.
+This is done by a static file: `~/tng-industrial-pilot/emulator-topologies/static_placement.yml`. 
 
