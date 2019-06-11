@@ -13,7 +13,7 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 #### Start Emulator (Terminal 1)
 
 ```sh
-$ cd ~/cd tng-industrial-pilot/emulator-topologies/
+$ cd ~/tng-industrial-pilot/emulator-topologies/
 $ sudo python netsoft19-demo.py
 ```
 
