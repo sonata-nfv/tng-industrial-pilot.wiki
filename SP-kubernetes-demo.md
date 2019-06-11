@@ -42,11 +42,12 @@ This would be usually done once per machine park.
 
 * Press "play" in portal: https://pre-int-sp-ath.5gtango.eu/service-management/network-services
   * Keep other fields empty and use "sm-ns1" as instance name
-* Takes a few moments (4 minutes?). Continue with explaining workflow.
+* Takes a few moments. Continue with explaining workflow.
 
 ### Access the Prometheus dashboard
 
 * Check the CC's k8s service name: `kubectl get svc`
+  * To sort according to age: `kubectl get svc --sort-by=.metadata.creationTimestamp`
 * Access the GUI at `<external-svc-ip>:9090`
 * DT's `wimms_em63_actsimpara2` metric not yet available because not yet running
 
