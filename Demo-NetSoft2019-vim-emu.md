@@ -86,3 +86,8 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 
 
 ## Other notes
+
+### Placement configuration
+
+This is done by a static file: `tng-industrial-pilot/emulator-topologies/static_placement.yml`. This is why the emulator MUST be started in `tng-industrial-pilot/emulator-topologies/`.
+
