@@ -22,6 +22,8 @@ sudo docker pull sonatanfv/vnf-dt:k8s
 ```
 
 * Check with `kubectl` that there are no deployments or services running of the manufacturing pilot
+  * `kubectl delete deployment -l sp=sonata`
+  * `kubectl delete svc-l sp=sonata`
 * Stop the DT container if it's running: `sudo docker stop vnf-dt`
 
 ## Starting point
