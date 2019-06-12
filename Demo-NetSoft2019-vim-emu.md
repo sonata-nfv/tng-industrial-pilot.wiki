@@ -101,5 +101,16 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 
 ### Placement configuration
 
-This is done by a static file: `~/tng-industrial-pilot/emulator-topologies/static_placement.yml`. 
+This is done by a static file: `~/tng-industrial-pilot/emulator-topologies/static_placement.yml`.
 
+### Container instance specific configurations
+
+Done by files `<container_name>.env.yml` in `~/tng-industrial-pilot/emulator-topologies/envs`.
+
+### Check interconnection btw. NS2 and NS1
+
+```sh
+docker exec mn.vnf_rtr.cdu01.0 ping 30.0.0.1
+docker exec mn.vnf_rtr.cdu01.1 ping 30.0.0.1
+...
+```
