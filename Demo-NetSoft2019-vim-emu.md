@@ -27,12 +27,14 @@ TBD
 ```sh
 source venv_tango_sdk/bin/activate
 cd ~/tng-industrial-pilot/sdk-projects
+```
 
+```sh
 # packaging
 $ tng-pkg --validation_level i  -p tng-smpilot-ns2-emulator/
 $ tng-pkg --validation_level i  -p tng-smpilot-ns1-emulator/
 
-# on-boarding
+# on-boarding (short: ./netsoft_onboard.sh)
 tng-cli -u http://127.0.0.1 package -u eu.5gtango.tng-smpilot-ns1-emulator.0.1.tgo
 tng-cli -u http://127.0.0.1 package -u eu.5gtango.tng-smpilot-ns2-emulator.0.1.tgo
 
@@ -43,15 +45,21 @@ tng-cli -u http://127.0.0.1 package -l
 tng-cli -u http://127.0.0.1 service --descriptor
 ```
 
-### Step 3: Instantiation and Configuration (Terminal 2)
+### Step 3: Instantiation (Terminal 2)
 
+#### Stage 1
 ```sh
 # instantiate
-tng-cli -u http://127.0.0.1 service -i tng-smpilot-ns1-emulator
-tng-cli -u http://127.0.0.1 service -i tng-smpilot-ns2-emulator
+./netsoft_instantiate_stage1.sh
+./netsoft_connect_stage1.sh
 
 # list instances
 tng-cli -u http://127.0.0.1 -v service --instance
+```
+#### Stage 2
+```sh
+./netsoft_instantiate_stage2.sh
+./netsoft_connect_stage2.sh
 ```
 
 ### Step 4: Activate Production (at IMMS)
