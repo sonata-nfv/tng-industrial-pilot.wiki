@@ -83,6 +83,11 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
     * 5GTANGO SDK (project, validate, package)
     * tng-cli
 
+## Further documentation
+
+### Deployment overview
+
+![deployment overview](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/netsoft19deployment.png)
 
 ## Other notes
 
