@@ -76,9 +76,9 @@ This is done **automatically**.
 
 #### Option B: EAE (Grafana) Dashboard (part of NS1)
 
-* [NS1.0 EAE](http://fgcn-peuster2.cs.upb.de:3000)
-* [NS1.1 EAE](http://fgcn-peuster2.cs.upb.de:4000)
-* [NS1.2 EAE](http://fgcn-peuster2.cs.upb.de:4000)
+* [NS1.0 EAE](http://fgcn-peuster2.cs.upb.de:13011)
+* [NS1.1 EAE](http://fgcn-peuster2.cs.upb.de:14011)
+* [NS1.2 EAE](http://fgcn-peuster2.cs.upb.de:15011)
 
 #### Option C: Enterprise Cloud Backend
 
