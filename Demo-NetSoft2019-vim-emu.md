@@ -114,3 +114,10 @@ docker exec mn.vnf_rtr.cdu01.0 ping 30.0.0.1
 docker exec mn.vnf_rtr.cdu01.1 ping 30.0.0.1
 ...
 ```
+
+### Check MQTT messages
+
+```sh
+docker exec -it mn.vnf_cc.cdu03.0 /bin/bash
+mosquitto_sub -h 30.0.0.1 -p 1883 -v -t +/+/+
+```
