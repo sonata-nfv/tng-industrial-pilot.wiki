@@ -64,15 +64,15 @@ tng-cli -u http://127.0.0.1 -v service --instance
 
 ### Step 4: Activate Production (at IMMS)
 
-```sh
-TBD
-```
+This is done **automatically**.
 
 ### Step 5: Analysis of data (EAE and Enterprise Cloud)
 
-```sh
-TBD
-```
+#### Option A: Prometheus Dashboard (part of NS1)
+
+* [NS1.0 Prometheus](http://fgcn-peuster2.cs.upb.de:9090/graph?g0.range_input=15m&g0.expr=em63_actsimpara2&g0.tab=0)
+* [NS1.1 Prometheus](http://fgcn-peuster2.cs.upb.de:10090/graph?g0.range_input=15m&g0.expr=em63_actsimpara2&g0.tab=0)
+* [NS1.2 Prometheus](http://fgcn-peuster2.cs.upb.de:11090/graph?g0.range_input=15m&g0.expr=em63_actsimpara2&g0.tab=0)
 
 ### Step 6: Termination
 
