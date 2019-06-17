@@ -89,6 +89,7 @@ sudo docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHA
 - Check the EAE's *external* k8s service IP: `kubectl get svc`
 - Open the browser at `<eae-external-svc-ip>:3000`
 - Login with `admin`/`tango`
+- Open the data source settings and update the IP address of the Prometheus DB using the CC's IP address
 - Access the pre-configured dashboard: Dashboards -> Manage -> Manufacturing Edge Analytics
 
 ## Terminate and clean up
