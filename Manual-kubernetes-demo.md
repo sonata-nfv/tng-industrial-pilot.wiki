@@ -4,7 +4,7 @@
 
 ### Starting point
 
-At the start, `microk8s` should be running but with nothing insde:
+At the start, `microk8s` and DNS should be running but with nothing inside:
 
 ```bash
 $ microk8s.status
@@ -59,7 +59,7 @@ ns2-mdc-service   LoadBalancer   10.152.183.164   10.1.1.3      139:30790/TCP,44
 ### Access the Prometheus dashboard
 
 * Open the browser at http://schneider-dev.cs.upb.de:30090 (mention port = `nodePort`)
-* DT's `wimms_em63_actsimpara2` metric not yet available because not yet running
+* DT's `em63_actsimpara2` metric not yet available because not yet running
 
 ### Start the digital twin
 
@@ -79,22 +79,17 @@ docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HO
 
 ### Check Prometheus dashboard again
 
-* Select the DT's `wimms_em63_actsimpara2` metric -> Execute -> Graph -> reduce time granularity
+* Select the DT's `em63_actsimpara2` metric -> Execute -> Graph -> reduce time granularity
 
 ### Accessing the EAE
 
 * Open the browser at http://schneider-dev.cs.upb.de:30000 (mention port = `nodePort`)
-* Login with `admin`/`admin`
-* Add the CC's Prometheus DB as data source:
-  * Click `Add data source` (at top menu/progress bar), then select Prometheus
+* Login with `admin`/`tango`
+* Update the CC's Prometheus DB as data source:
+  * Click Configuration -> Data sources -> cc_database (default)
   * In the settings, set HTTP URL to`http://ns1-cc-service:9090` (Kubernetes service name of CC!). Otherwise keep the defaults. Save and test.
-* Dashboards -> New dashboard -> Graph -> Panel Title: Edit -> Metrics
-* Select "Prometheus" as Data Source
-* Paste metric `wimms_em63_actsimpara2` in query field below
+* Dashboards -> Manage -> Manufacturing Edge Analytics
 
-* At top right (clock symbol) select something like "Last 15 minutes" -> should show the same graph
-
-* Mention: Future work to pre-configure Grafana; set thresholds and alerts, ...
 
 ## Terminate and clean up
 
