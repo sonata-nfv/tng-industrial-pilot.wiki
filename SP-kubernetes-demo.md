@@ -54,7 +54,7 @@ This would be usually done once per machine park.
 * Check the CC's k8s service name: `kubectl get svc`
   * To sort according to age: `kubectl get svc --sort-by=.metadata.creationTimestamp`
 * Access the GUI at `<external-svc-ip>:9090`
-* DT's `wimms_em63_actsimpara2` metric not yet available because not yet running
+* DT's `em63_actsimpara2` metric not yet available because not yet running
 
 ## Start NS2 and the DT
 
@@ -82,23 +82,14 @@ sudo docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHA
 
 ### Check Prometheus dashboard again
 
-- Select the DT's `wimms_em63_actsimpara2` metric -> Execute -> Graph -> reduce time granularity
+- Select the DT's `em63_actsimpara2` metric -> Execute -> Graph -> reduce time granularity
 
 ### Accessing the EAE
 
 - Check the EAE's *external* k8s service IP: `kubectl get svc`
 - Open the browser at `<eae-external-svc-ip>:3000`
-- Login with `admin`/`admin` (change pw to `tango`)
-- Add the CC's Prometheus DB as data source:
-  - Click `Add data source` (at top menu/progress bar), then select Prometheus
-  - In the settings, set HTTP URL to`http://ns1-cc-service:9090` (Kubernetes service name of CC!).
-  - Set scrape interval to `1s`.
-  - Otherwise keep the defaults. Save and test.
-- Dashboards -> New dashboard -> Graph -> Panel Title: Edit -> Metrics
-- Select "Prometheus" as Data Source
-- Paste metric `wimms_em63_actsimpara2` in query field below
-- At top right (clock symbol) select something like "Last 15 minutes" -> should show the same graph
-- Mention: Future work to pre-configure Grafana; set thresholds and alerts, ...
+- Login with `admin`/`tango`
+- Access the pre-configured dashboard: Dashboards -> Manage -> Manufacturing Edge Analytics
 
 ## Terminate and clean up
 
