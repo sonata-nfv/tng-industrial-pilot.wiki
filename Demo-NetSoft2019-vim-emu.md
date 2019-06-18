@@ -10,6 +10,12 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ### Step 0: Preparations
 
+#### Activate Azure IoT Backend connection (optional)
+
+If the demo should be done with a Azur IoT backend connection you need to activate the connection in  the CC and provide the required access credentials and tokens: [Dockerfile.vimemu](https://github.com/sonata-nfv/tng-industrial-pilot/blob/e2c8e96b6c1acd2c098b9c49cf0afa268dd7b1ed/vnfs/cc-cloudconnector-docker/containers/cdu_processor/Dockerfile.vimemu#L63).
+
+For external users it is recommended to leave this deactivated to reproduce the demo.
+
 #### Start Emulator (Terminal 1)
 
 ```sh
