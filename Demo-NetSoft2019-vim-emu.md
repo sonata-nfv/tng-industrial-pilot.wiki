@@ -68,6 +68,14 @@ tng-cli -u http://127.0.0.1 -v service --instance
 ./netsoft_connect_stage2.sh
 ```
 
+#### Show deployment
+
+```sh
+vim-emu compute list
+```
+
+Or use the vim-emu dashboard: [http://fgcn-peuster2.cs.upb.de:5001/dashboard/dashboard.html](http://fgcn-peuster2.cs.upb.de:5001/dashboard/dashboard.html)
+
 ### Step 4: Activate Production (at IMMS)
 
 This is done **automatically**.
