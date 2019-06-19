@@ -111,11 +111,29 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 
 ### Requirements
 
+* Ubuntu 18.04 LTS (fresh!)
 * Python2 system wide
     * vim-emu
 * Python3 SDK venv:
     * 5GTANGO SDK (project, validate, package)
     * tng-cli
+
+#### Install vim-emu (bare metal)
+
+* First run `sudo apt-get install python-backports.ssl-match-hostname`
+* Follow [this guide](https://osm.etsi.org/wikipub/index.php/VIM_emulator). Manual installation with option 1 "bare metal".
+
+#### Install 5GTANGO SDK tools
+
+TODO
+
+#### Install tng-cli
+
+TODO
+
+#### Clone this repo and build VNFs
+
+TODO
 
 ## Further documentation
 
