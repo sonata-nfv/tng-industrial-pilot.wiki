@@ -120,13 +120,31 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 
 #### Install vim-emu (bare metal)
 
-* First run `sudo apt-get install python-backports.ssl-match-hostname`
+* First run `sudo apt-get install python-backports.ssl-match-hostname` and `sudo apt remove ufw`
 * Then follow [this guide](https://osm.etsi.org/wikipub/index.php/VIM_emulator). Manual installation with option 1 "bare metal".
 * Finally `cd ~/vim-emu` and `sudo python setup.py develop`
 
 #### Install 5GTANGO SDK tools
 
-TODO
+Following [this guide](https://sonata-nfv.github.io/sdk-installation), do:
+
+```sh
+# find out the path to your python3
+which python3
+# create a fresh virtualenv
+virtualenv -p <path_to_python3> venv
+# activate the virtualenv
+source venv/bin/activate
+
+# install tng-sdk-project
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-project.git
+
+# install tng-sdk-validator
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-validation.git
+
+# install tng-sdk-package
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-package
+```
 
 #### Install tng-cli
 
