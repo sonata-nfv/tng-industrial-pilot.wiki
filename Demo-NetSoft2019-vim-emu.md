@@ -111,6 +111,7 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 
 ### Requirements
 
+* >= 4 cores, 8 GB mem, 100GB disk
 * Ubuntu 18.04 LTS (fresh!)
 * Python2 system wide
     * vim-emu
@@ -124,18 +125,20 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 * Then follow [this guide](https://osm.etsi.org/wikipub/index.php/VIM_emulator). Manual installation with option 1 "bare metal".
 * Finally `cd ~/vim-emu` and `sudo python setup.py develop`
 
-#### Install 5GTANGO SDK tools
+#### Install 5GTANGO SDK tools and 5GTANGO CLI
 
 Following [this guide](https://sonata-nfv.github.io/sdk-installation), do:
 
 ```sh
 cd ~/
+# install virutalenv
+sudo apt install virtualenv
 # find out the path to your python3
 which python3
 # create a fresh virtualenv
 virtualenv -p <path_to_python3> venv_tango_sdk
 # activate the virtualenv
-source venv/bin/activate
+source venv_tango_sdk/bin/activate
 
 # install tng-sdk-project
 pip3 install git+https://github.com/sonata-nfv/tng-sdk-project.git
@@ -145,15 +148,27 @@ pip3 install git+https://github.com/sonata-nfv/tng-sdk-validation.git
 
 # install tng-sdk-package
 pip3 install git+https://github.com/sonata-nfv/tng-sdk-package
+
+# install tng-cli
+pip3 install git+https://github.com/sonata-nfv/tng-cli
 ```
-
-#### Install tng-cli
-
-TODO
 
 #### Clone this repo and build VNFs
 
-TODO
+Clone this repo to get all the demo materials:
+
+```sh
+git clone https://github.com/sonata-nfv/tng-industrial-pilot.git
+```
+
+Build the VNF containers (that might take time, be patient)
+
+```sh
+cd ~/tng-industrial-pilot/vnfs/
+./build_docker_vnfs.sh
+```
+
+Done. Your machine is now prepared to execute the demo walkthrough.
 
 ## Further documentation
 
