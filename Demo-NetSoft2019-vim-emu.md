@@ -165,7 +165,7 @@ Build the VNF containers (that might take time, be patient)
 
 ```sh
 cd ~/tng-industrial-pilot/vnfs/
-./build_docker_vnfs.sh
+sudo ./build_docker_vnfs.sh
 ```
 
 Done. Your machine is now prepared to execute the demo walkthrough.
