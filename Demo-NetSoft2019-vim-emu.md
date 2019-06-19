@@ -96,7 +96,9 @@ This is done **automatically**.
 
 #### Option C: Enterprise Cloud Backend
 
-TODO
+This is a private Azure/Power BI account. Skip this if you try to reproduce the demo.
+
+* [PowerBI dashboard](https://app.powerbi.com/groups/me/dashboards/e1c5281c-5bc8-4796-90fc-185dfe27c456)
 
 ### Step 6: Termination
 
