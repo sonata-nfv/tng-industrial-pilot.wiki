@@ -121,7 +121,8 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 #### Install vim-emu (bare metal)
 
 * First run `sudo apt-get install python-backports.ssl-match-hostname`
-* Follow [this guide](https://osm.etsi.org/wikipub/index.php/VIM_emulator). Manual installation with option 1 "bare metal".
+* Then follow [this guide](https://osm.etsi.org/wikipub/index.php/VIM_emulator). Manual installation with option 1 "bare metal".
+* Finally `cd ~/vim-emu` and `sudo python setup.py develop`
 
 #### Install 5GTANGO SDK tools
 
