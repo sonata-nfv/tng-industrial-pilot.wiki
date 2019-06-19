@@ -111,7 +111,7 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 
 ### Requirements
 
-* >= 4 cores, 8 GB mem, 100GB disk
+* about 4 CPU cores, 8 GB mem, 100GB disk (less might work, but won't be fun)
 * Ubuntu 18.04 LTS (fresh!)
 * Python2 system wide
     * vim-emu
