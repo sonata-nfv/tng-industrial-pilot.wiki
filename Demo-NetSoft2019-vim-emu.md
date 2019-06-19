@@ -129,6 +129,7 @@ curl -X DELETE http://127.0.0.1:32002/instantiations -d {}
 Following [this guide](https://sonata-nfv.github.io/sdk-installation), do:
 
 ```sh
+cd ~/
 # find out the path to your python3
 which python3
 # create a fresh virtualenv
