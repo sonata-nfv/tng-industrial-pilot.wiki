@@ -1,6 +1,6 @@
 # Demo: Kubernetes deployment with the SP
 
-**YouTube video: https://youtu.be/W-gsHhB0m-A**
+**YouTube video: https://youtu.be/69wKTo7CXgM**
 
 ![k8s_deployment](https://raw.githubusercontent.com/sonata-nfv/tng-industrial-pilot/master/doc/industry-pilot-services-k8s-prototype-data-flow.png)
 
