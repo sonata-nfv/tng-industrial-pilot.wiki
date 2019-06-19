@@ -132,7 +132,7 @@ Following [this guide](https://sonata-nfv.github.io/sdk-installation), do:
 # find out the path to your python3
 which python3
 # create a fresh virtualenv
-virtualenv -p <path_to_python3> venv
+virtualenv -p <path_to_python3> venv_tango_sdk
 # activate the virtualenv
 source venv/bin/activate
 
