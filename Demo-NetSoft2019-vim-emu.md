@@ -16,6 +16,16 @@ If the demo should be done with a Azure IoT backend connection you need to activ
 
 For external users it is recommended to leave this deactivated to reproduce the demo.
 
+#### Activate Demo Dashboard
+
+In a dedicated terminal (keep open):
+
+```
+cd ~/tng-industrial-pilot/emulator-topologies/demo-dashboard/
+./serve.sh
+```
+Dashboard is available under `<MACHINE_IP_HOST>:5002`.
+
 #### Start Emulator (Terminal 1)
 
 ```sh
