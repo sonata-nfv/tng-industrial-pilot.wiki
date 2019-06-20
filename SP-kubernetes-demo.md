@@ -12,7 +12,7 @@
 Terminal 1 (local virtualenv):
 
 * Activate virtualenv with Tango SDK tools and `tng-cli` installed
-* In the terminal with the venv, do `export SP_PATH=http://pre-int-sp-ath.5gtango.eu`
+* In the terminal with the venv, do `export SP_PATH=http://pre-int-sp-ath.5gtango.eu` or `export SP_PATH=http://int-sp-ath.5gtango.eu` depending on the environment you want to use
 * Clean the available packages: `tng-cli package -c`
 
 Terminal 2 (on k8s machine):
