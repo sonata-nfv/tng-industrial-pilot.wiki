@@ -212,8 +212,7 @@ Select metric `wimms_em63_actsimpara2` and press execute.
 Do the following to interconnect the two network services:
 
 ```sh
-# do a containernet> dump or containernet> links to the to wich switch port the router's 'uplink' interface connects
-containernet> dc2.s1 ovs-vsctl set port dc2.s1-eth6 tag=2
+sudo ovs-vsctl set port dc1.s1-eth5 tag=1
 ```
 Explanation: The networks of the services are separated with VLANs in vim-emu. With this command we connect the 'uplink' interface of the router to the VLAN of NS1 (tag=2).
 
