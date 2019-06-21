@@ -1,20 +1,5 @@
 This page is crated by @mpeuster and is used to document the developments of the first pilot prototype, deployed on [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator). This is a living document until the prototype is ready.
 
-## Pointers to Issues / Todos
-
-Collection of pointers to related issues among different repositories:
-
-Main issue: [**1st working demo (for F2F in Dublin)**](https://github.com/sonata-nfv/tng-industrial-pilot/issues/55)
-
-- vim-emu
-  - [x] [5GTANGO LLCM: Support for CNFs](https://github.com/sonata-nfv/son-emu/issues/291)
-  - [x] [5GTANGO LLCM: Support multi-VDU/CDU VNFs](https://github.com/sonata-nfv/son-emu/issues/290)
-  - [x] [5GTANGO LLCM: Support deployment of multiple service instances #294](https://github.com/sonata-nfv/son-emu/issues/294)
-  - [x] [5GTANGO LLCM: Allow port mappings for VNFs #295](https://github.com/sonata-nfv/son-emu/issues/295)
-- tng-industrial-pilot
-  - Project: [Emulator-based Pilot Deployment](https://github.com/sonata-nfv/tng-industrial-pilot/projects/3)
-  - Project: [VNF CC Development](https://github.com/sonata-nfv/tng-industrial-pilot/projects/1)
-  - Project: [VNF EAE Development](https://github.com/sonata-nfv/tng-industrial-pilot/projects/2)
 
 ## Pointers to Artifacts
 - VNFs
