@@ -25,15 +25,73 @@ The following figure shows the data flow of the current prototype:
 
 [Full Figure](https://github.com/sonata-nfv/tng-industrial-pilot/raw/master/doc/industry-pilot-services-emulator-prototype-data-flow.png)
 
+## Installation
+
+This section describes how to prepare an empty Ubuntu machine to become an execution environment for the pilot prototype.
+
+### Requirements
+
+* about 4 CPU cores, 8 GB mem, 100GB disk (less might work, but won't be fun)
+* Ubuntu 18.04 LTS (fresh!)
+* Python2 system wide
+    * vim-emu
+* Python3 SDK venv:
+    * 5GTANGO SDK (project, validate, package)
+    * tng-cli
+
+#### Install vim-emu (bare metal)
+
+* First run `sudo apt-get install python-backports.ssl-match-hostname` and `sudo apt remove ufw`
+* Then follow [this guide](https://osm.etsi.org/wikipub/index.php/VIM_emulator). Manual installation with option 1 "bare metal".
+* Finally `cd ~/vim-emu` and `sudo python setup.py develop`
+
+#### Install 5GTANGO SDK tools and 5GTANGO CLI
+
+Following [this guide](https://sonata-nfv.github.io/sdk-installation), do:
+
+```sh
+cd ~/
+# install virutalenv
+sudo apt install virtualenv
+# find out the path to your python3
+which python3
+# create a fresh virtualenv
+virtualenv -p <path_to_python3> venv_tango_sdk
+# activate the virtualenv
+source venv_tango_sdk/bin/activate
+
+# install tng-sdk-project
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-project.git
+
+# install tng-sdk-validator
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-validation.git
+
+# install tng-sdk-package
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-package
+
+# install tng-cli
+pip3 install git+https://github.com/sonata-nfv/tng-cli
+```
+
+#### Clone this repo and build VNFs
+
+Clone this repo to get all the demo materials:
+
+```sh
+git clone https://github.com/sonata-nfv/tng-industrial-pilot.git
+```
+
+Build the VNF containers (that might take time, be patient)
+
+```sh
+cd ~/tng-industrial-pilot/vnfs/
+sudo ./build_docker_vnfs.sh
+```
+
+Done. Your machine is now prepared to execute the walkthrough.
+
 ## Walkthrough
 Documents how to deploy and run the pilot on the emulator.
-
-**Requirements:**
-
-* Python2 (vim-emu), Python3 (5GTANGO SDK)
-* bare-metal installation of [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator) (on Ubuntu 18.04: also install `net-tools` for `ifconfig`)
-* installation of [5GTANGO SDK tools](https://sonata-nfv.github.io/sdk-installation)
-* local clone of this repository
 
 ### Deploy NS1 and NS2 on emulator
 
