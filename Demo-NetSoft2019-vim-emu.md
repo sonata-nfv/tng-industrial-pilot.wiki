@@ -67,7 +67,6 @@ tng-cli -u http://127.0.0.1 service --descriptor
 ```sh
 # instantiate
 ./netsoft_instantiate_stage1.sh
-./netsoft_connect_stage1.sh
 
 # list instances
 tng-cli -u http://127.0.0.1 -v service --instance
@@ -75,7 +74,6 @@ tng-cli -u http://127.0.0.1 -v service --instance
 #### Stage 2
 ```sh
 ./netsoft_instantiate_stage2.sh
-./netsoft_connect_stage2.sh
 ```
 
 #### Show deployment
