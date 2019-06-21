@@ -1,5 +1,4 @@
-This page is crated by @mpeuster and is used to document the developments of the first pilot prototype, deployed on [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator). This is a living document until the prototype is ready.
-
+This page is crated by @mpeuster and is used to document the developments of the smart manufacturing pilot prototype, deployed on [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator). This is a living document until the prototype is ready. A more complex version of this prototype was shown at [IEEE NetSoft 2019](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Demo-NetSoft2019-vim-emu).
 
 ## Pointers to Artifacts
 - VNFs
