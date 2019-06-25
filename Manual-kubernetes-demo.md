@@ -74,7 +74,7 @@ ns2-mdc-service   LoadBalancer   10.152.183.192   10.1.1.3      139:31334/TCP,44
 Here, the external IP is `10.1.1.3`. This has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it (in new terminal):
 
 ```bash
-docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST='10.200.16.20' sonatanfv/vnf-dt:k8s
+docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST='10.1.1.3' sonatanfv/vnf-dt:k8s
 ```
 
 ### Check Prometheus dashboard again
