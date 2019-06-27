@@ -6,6 +6,10 @@ _Abstract:_ 5G together with software defined networking (SDN) and network funct
 
 This demo fills this gap by not only showing a real-world smart manufacturing application entirely implemented using NFV concepts, but also a lightweight prototyping framework that simplifies the realisation of vertical NFV proof-of-concepts. During the demo, we show how an NFV-based smart manufacturing scenario can be specified, on-boarded, and instantiated before we demonstrate how the presented NFV services simplify machine data collection, aggregation, and analysis.
 
+## Video
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/WKtf-QpORoM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 ## Walkthrough
 
 ### Step 0: Preparations
