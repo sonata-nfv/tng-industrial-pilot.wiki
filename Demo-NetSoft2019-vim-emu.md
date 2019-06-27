@@ -8,7 +8,7 @@ This demo fills this gap by not only showing a real-world smart manufacturing ap
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/WKtf-QpORoM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Demo Video](https://img.youtube.com/vi/WKtf-QpORoM/0.jpg)](https://www.youtube.com/watch?v=WKtf-QpORoM)
 
 ## Walkthrough
 
