@@ -36,36 +36,10 @@ b) a K8s deployment directory for manual deployment to a k8s cluster
 
 ## Manual deployment to a k8s cluster
 
-This repository provides two ways for IDS usage:
-
-1. [Simple IDS](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/k8s/ns2/ids.yml)
-
-2. [Enhanced IDS with ELK stack](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s/ns2/e-ids)
-
-### Simple IDS
-
-```bash
-cd tng-industrial-pilot/k8s/ns2
-kubectl apply -f ./ 
-```
-
-To check the Basic IDS deployment, use the `kubectl` command line tool to verify that IDS is running:
-
-```bash
-kubectl get pod 
-```
-
-Also, go into the IDS container and check the Suricata logs:
-
-```bash
-kubectl exec -it 'POD_NAME' -- bash
-$ tail -f /var/log/suricata/eve.log'
-```
-
 ### Extended IDS with ELK
 
 ```bash
-cd tng-industrial-pilot/k8s/ns2/e-ids
+cd tng-industrial-pilot/k8s/ns2-e-ids
 kubectl apply -f ./ 
 ```
 To check the Enhanced IDS deployment, use the `kubectl` command line tool to verify that IDS and ELK are running:
@@ -84,6 +58,13 @@ ns2ids-5d69f8dfc6-52ps9                            1/1     Running   0          
 </pre></code>
 
 The Kibana web application should now be up and running: http://'KIBANA_IP_ADDR':5601
+
+Also, go into the IDS container and check the Suricata logs:
+
+```bash
+kubectl exec -it 'POD_NAME' -- bash
+$ tail -f /var/log/suricata/eve.log'
+```
 
 #### Network Interface Name workaround
 Actually the name of the Ethernet interface is hard-coded in the `ids.yml` and `e-ids/sf.yml` definition files. This means that you must manually change 'enp3s0' to your interface name (ex, 'eth0'). Otherwise this will produce a 'CrashLookBackOff' message like:
@@ -107,20 +88,15 @@ $ kubectl logs ns2-ids-deployment
 
 #### Version 2 of e-IDS with ELK
 
-`$ cd ./tng-industrial-pilot/k8s/ns2/e-ids-v2/`
+```bash
+$ cd ./tng-industrial-pilot/k8s/ns2-e-ids-v2/
+# deploy to cluster
+$ kubectl apply -f ./
+# confirm the deployed resources
+$ kubectl get deploy
+# get the external IP address of Kibana visualizer
+$ kubectl get svc | grep kibana
+```
 
-// deploy to cluster
+Finally, point your browser to the Kibana URL: `http://<KIBANA_IPADDR>:5601`
 
-`$ kubectl apply -f ./`
-
-// confirm the deployed resources
-
-`$ kubectl get deploy`
-
-// get the external IP address of Kibana visualizer
-
-`$ kubectl get svc | grep kibana`
-
-// finally, point your browser to the Kibana URL
-
-`http://<KIBANA_IPADDR>:5601`
