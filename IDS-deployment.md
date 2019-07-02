@@ -2,7 +2,7 @@
 
 The goal now is to add a security barrier to NS2 in order to be able to identify an attack and protect NS2 against that threat. The original NS2 was built of MDC + EAE + CC. The extended NS2 added SELK (Suricata/Filebeat + Logstash + Elasticsearch + Kibana) as shown in the picture.
 
-![MDC w/ SELK](https://meocloud.pt/link/85ac0229-cf40-426e-b708-4325e1341b9a/40_.png/)
+![MDC w/ SELK](https://cld.pt/dl/download/85ac0229-cf40-426e-b708-4325e1341b9a/40_.png)
 
 The extended NS2 offers two ways of deployment:
 
