@@ -39,23 +39,19 @@ b) a K8s deployment directory for manual deployment to a k8s cluster
 ### Extended IDS with ELK
 
 ```bash
-cd tng-industrial-pilot/k8s/ns2-e-ids
-kubectl apply -f ./ 
+cd tng-industrial-pilot/k8s
+kubectl apply -f ns2-e-ids 
 ```
 To check the Enhanced IDS deployment, use the `kubectl` command line tool to verify that IDS and ELK are running:
 
 ```bash
 $ kubectl get pod 
+NAME                             READY   STATUS    RESTARTS   AGE
+elasticsearch-6d8497ff6c-cvnxn   1/1     Running   0          2m30s
+kibana-7c9bf5bcc4-zs758          1/1     Running   0          2m30s
+logstash-74977795cd-gwjdm        2/2     Running   0          2m30s
+ns2-mdc-sf-7b4c6965f9-swbdl      3/3     Running   2          2m30s
 ```
-
-<pre></ode>
-NAME                                               READY   STATUS    RESTARTS   AGE
-elasticsearch-6dfcbc994d-n7cpw                     1/1     Running   0          5h48m
-kibana-5b896c4866-qv2h2                            1/1     Running   0          5h48m
-logstash-5846579bfb-4cnsn                          1/1     Running   0          5h48m
-ns2-mdc-deployment-c4d5db55c-lc2z6                 1/1     Running   0          5h48m
-ns2ids-5d69f8dfc6-52ps9                            1/1     Running   0          5h48m
-</pre></code>
 
 The Kibana web application should now be up and running: http://'KIBANA_IP_ADDR':5601
 
