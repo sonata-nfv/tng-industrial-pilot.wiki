@@ -59,7 +59,10 @@ Also, go into the IDS container and check the Suricata logs:
 
 ```bash
 kubectl exec -it 'POD_NAME' -- bash
-$ tail -f /var/log/suricata/eve.log'
+$ tail -f /var/log/suricata/eve.log
+
+# stefan: this didn't work for me. instead:
+kubectl logs <POD_NAME> suricata
 ```
 
 #### Network Interface Name workaround
