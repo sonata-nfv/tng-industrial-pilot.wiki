@@ -30,7 +30,7 @@ sudo docker pull sonatanfv/vnf-dt:k8s
 
 ## Starting point
 
-Show that no packages and no services in the SP: https://pre-int-sp-ath.5gtango.eu/service-platform/packages
+Show that no packages and no services in the SP: https://pre-int-sp-ath.5gtango.eu/service-platform/packages (login with `tango` / `admin`, if required).
 
 ## Start NS1
 
