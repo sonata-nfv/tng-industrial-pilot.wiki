@@ -14,6 +14,10 @@ Deployment/prototyping:
 * [Deployment on Kubernetes](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Deploying-the-service-on-Kubernetes)
 * [Deployment with the IDS in NS2](IDS-deployment)
 
+Environments:
+
+* [Weidmüller environment](weid-env)
+
 Demos:
 
 * vim-emu
