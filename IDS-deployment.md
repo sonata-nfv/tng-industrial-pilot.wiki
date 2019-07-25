@@ -6,9 +6,105 @@ The goal now is to add a security barrier to NS2 in order to be able to identify
 
 The extended NS2 offers two ways of deployment:
 
-a) a TNG package for SP onboarding and deployment
+*  a K8s deployment directory for manual deployment to a k8s cluster
+* a TNG package for SP onboarding and deployment
 
-b) a K8s deployment directory for manual deployment to a k8s cluster
+## Manual deployment to a k8s cluster
+
+### Instantiation
+
+Start NS with the extended IDS with ELK:
+
+```bash
+cd tng-industrial-pilot/k8s
+kubectl apply -f ns2-e-ids-v2
+```
+To check the Enhanced IDS deployment, use the `kubectl` command line tool to verify that IDS and ELK are running:
+
+```bash
+$ kubectl get pod 
+NAME                             READY   STATUS    RESTARTS   AGE
+elasticsearch-6d8497ff6c-cvnxn   1/1     Running   0          2m30s
+kibana-7c9bf5bcc4-zs758          1/1     Running   0          2m30s
+logstash-74977795cd-gwjdm        2/2     Running   0          2m30s
+ns2-mdc-sf-7b4c6965f9-swbdl      3/3     Running   2          2m30s
+```
+
+### Optional: Fix CrashLoopBackOff
+
+If the MDC pod is constantly crashing (`CrashLoopBackOff`). The specified Ethernet interface may be wrong.
+
+Actually the name of the Ethernet interface is hard-coded in the `mdc-sf.yml` definition files. By default, it is set to `eth0`, which should work. Otherwise, change it to the correct name of your network interface.
+
+### Optional: Check Suricata logs
+
+*Warning*: Even if Suricata is working correctly, `kubectl logs` prints warning and error messages:
+
+```bash
+# check for correct pod name
+$ kubectl get po
+NAME                             READY   STATUS    RESTARTS   AGE
+elasticsearch-6d8497ff6c-qjpxj   1/1     Running   0          47m
+kibana-7c9bf5bcc4-5zpv7          1/1     Running   0          47m
+logstash-74977795cd-m2ksr        2/2     Running   0          47m
+ns2-mdc-sf-7b4c6965f9-hzjwk      3/3     Running   2          47m
+
+# display logs
+$ kubectl logs ns2-mdc-sf-7b4c6965f9-hzjwk suricata
+25/7/2019 -- 13:14:00 - <Notice> - This is Suricata version 4.1.2 RELEASE
+25/7/2019 -- 13:14:00 - <Warning> - [ERRCODE: SC_ERR_NO_RULES(42)] - No rule files match the pattern /var/lib/suricata/rules/suricata.rules
+25/7/2019 -- 13:14:00 - <Warning> - [ERRCODE: SC_ERR_NO_RULES_LOADED(43)] - 1 rule files specified, but no rule was loaded at all!
+25/7/2019 -- 13:14:00 - <Warning> - [ERRCODE: SC_ERR_SYSCALL(50)] - Failure when trying to set feature via ioctl for 'eth0': Operation not permitted (1)
+25/7/2019 -- 13:14:00 - <Warning> - [ERRCODE: SC_ERR_SYSCALL(50)] - Failure when trying to set feature via ioctl for 'eth0': Operation not permitted (1)
+25/7/2019 -- 13:14:00 - <Warning> - [ERRCODE: SC_ERR_SYSCALL(50)] - Failure when trying to set feature via ioctl for 'eth0': Operation not permitted (1)
+25/7/2019 -- 13:14:00 - <Warning> - [ERRCODE: SC_ERR_SYSCALL(50)] - Failure when trying to set feature via ioctl for 'eth0': Operation not permitted (1)
+25/7/2019 -- 13:14:00 - <Notice> - all 16 packet processing threads, 4 management threads initialized, engine started.
+```
+
+Instead, log into the IDS container and check the Suricata logs there :
+
+```bash
+# log into suricata
+$ kubectl exec ns2-mdc-sf-7b4c6965f9-hzjwk -c suricata -it bash
+# display logs
+[root@ns2-mdc-sf /]# cd var/log/suricata/
+[root@ns2-mdc-sf suricata]# ls
+eve.json  fast.log  stats.log  suricata.log
+[root@ns2-mdc-sf suricata]# tail eve.json
+{"timestamp":"2019-07-25T14:04:12.995573+0000","flow_id":182152630907125,"in_iface":"eth0","event_type":"dns","src_ip":"10.1.1.131","src_port":37641,"dest_ip":"10.152.183.10","dest_port":53,"proto":"UDP","dns":{"type":"query","id":63893,"rrname":"ns1-cc-service.cluster.local","rrtype":"A","tx_id":0}}
+{"timestamp":"2019-07-25T14:04:12.995613+0000","flow_id":182152630907125,"in_iface":"eth0","event_type":"dns","src_ip":"10.1.1.131","src_port":37641,"dest_ip":"10.152.183.10","dest_port":53,"proto":"UDP","dns":{"type":"query","id":2526,"rrname":"ns1-cc-service.cluster.local","rrtype":"AAAA","tx_id":1}}
+...
+```
+
+`eve.json` contains all logs and info collected by Suricata. Most of the data is irrelevant for Tango, but it shows that Suricata is working.
+
+
+### Display Kibana log dashboard
+
+```bash
+# get the external IP address of Kibana visualizer
+$ kubectl get svc | grep kibana
+kibana          LoadBalancer   10.152.183.206   10.1.1.2      5601:31526/TCP                              53m
+```
+
+Finally, point your browser to the Kibana URL: `http://<KIBANA_IPADDR>:5601`.
+Alternative: `<IP of your host>:<external port (here 31526)>`.
+
+In the Kibana dashboard, click on "Logs" to see all relevant logs.
+
+### Triggering an alarm
+
+Concept:
+
+* Alarms are triggered based on the `hostname` of the machine that connects to the shared Samba folder. (Check hostname with `hostname`)
+* Inside `lh.yaml` it is specified via an environmental variable, which hostname is allowed
+* If a Samba client from another hostname tries to connect, an intrusion is detected and logged
+
+Trigger alarm:
+
+* Get external IP of MDC
+* On machine with allowed `hostname` do `smbclient -L <external-IP-of-mdc>`. This should be fine and not trigger an alarm.
+* Try the same thing on a machine with a different `hostname`. Now an alarm should be visible in the Kibana logs
 
 ## Deployment and on-boarding on Tango SP
 
@@ -33,69 +129,3 @@ b) a K8s deployment directory for manual deployment to a k8s cluster
 `$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/requests`
 
 // Finally, you will see the instantiated resources on the SP (and even on the Openstack or Kubernetes dashboard, if you have access to that)
-
-## Manual deployment to a k8s cluster
-
-### Extended IDS with ELK
-
-```bash
-cd tng-industrial-pilot/k8s
-kubectl apply -f ns2-e-ids 
-```
-To check the Enhanced IDS deployment, use the `kubectl` command line tool to verify that IDS and ELK are running:
-
-```bash
-$ kubectl get pod 
-NAME                             READY   STATUS    RESTARTS   AGE
-elasticsearch-6d8497ff6c-cvnxn   1/1     Running   0          2m30s
-kibana-7c9bf5bcc4-zs758          1/1     Running   0          2m30s
-logstash-74977795cd-gwjdm        2/2     Running   0          2m30s
-ns2-mdc-sf-7b4c6965f9-swbdl      3/3     Running   2          2m30s
-```
-
-The Kibana web application should now be up and running: http://'KIBANA_IP_ADDR':5601
-
-Also, go into the IDS container and check the Suricata logs:
-
-```bash
-kubectl exec -it 'POD_NAME' -- bash
-$ tail -f /var/log/suricata/eve.log
-
-# stefan: this didn't work for me. instead:
-kubectl logs <POD_NAME> suricata
-```
-
-#### Network Interface Name workaround
-Actually the name of the Ethernet interface is hard-coded in the `ids.yml` and `e-ids/sf.yml` definition files. This means that you must manually change 'enp3s0' to your interface name (ex, 'eth0'). Otherwise this will produce a 'CrashLookBackOff' message like:
-
-```bash
-$ kubectl apply -f ids.yml && kubectl get po
-```
-
-<pre><code>
-NAME                                  READY   STATUS             RESTARTS   AGE
-ns2-ids-deployment                    0/1     CrashLoopBackOff   5          4m3s
-</pre></code>
-
-```bash
-$ kubectl logs ns2-ids-deployment
-```
-
-<pre><code>
-26/4/2019 -- 14:10:40 - <Error> - [ERRCODE: SC_ERR_AFP_CREATE(190)] - Unable to find type for iface "enp3s0": No such device
-</pre></code>
-
-#### Version 2 of e-IDS with ELK
-
-```bash
-$ cd ./tng-industrial-pilot/k8s/ns2-e-ids-v2/
-# deploy to cluster
-$ kubectl apply -f ./
-# confirm the deployed resources
-$ kubectl get deploy
-# get the external IP address of Kibana visualizer
-$ kubectl get svc | grep kibana
-```
-
-Finally, point your browser to the Kibana URL: `http://<KIBANA_IPADDR>:5601`
-
