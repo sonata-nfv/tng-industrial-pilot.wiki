@@ -61,7 +61,7 @@ $ kubectl logs ns2-mdc-sf-7b4c6965f9-hzjwk suricata
 25/7/2019 -- 13:14:00 - <Notice> - all 16 packet processing threads, 4 management threads initialized, engine started.
 ```
 
-Instead, log into the IDS container and check the Suricata logs there :
+Just ignore these warnings. Instead, log into the IDS container and check the Suricata logs there :
 
 ```bash
 # log into suricata
