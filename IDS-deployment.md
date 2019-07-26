@@ -100,8 +100,8 @@ Concept:
 * Inside `lh.yaml` it is specified via an environmental variable, which hostname is allowed
 ```yaml
 env:
-        - name: SMB_CLIENT_NAME
-          value: "K8PRDCTRL1"
+    - name: SMB_CLIENT_NAME
+      value: "K8PRDCTRL1"		# this should be set to the desired hostname
 ```
 * If a Samba client from another hostname tries to connect, an intrusion is detected and logged
 
