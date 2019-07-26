@@ -6,7 +6,7 @@ The goal now is to add a security barrier to NS2 in order to be able to identify
 
 The extended NS2 offers two ways of deployment:
 
-*  a K8s deployment directory for manual deployment to a k8s cluster
+* a K8s deployment directory for manual deployment to a k8s cluster
 * a TNG package for SP onboarding and deployment
 
 ## Manual deployment to a k8s cluster
@@ -98,6 +98,11 @@ Concept:
 
 * Alarms are triggered based on the `hostname` of the machine that connects to the shared Samba folder. (Check hostname with `hostname`)
 * Inside `lh.yaml` it is specified via an environmental variable, which hostname is allowed
+```yaml
+env:
+        - name: SMB_CLIENT_NAME
+          value: "K8PRDCTRL1"
+```
 * If a Samba client from another hostname tries to connect, an intrusion is detected and logged
 
 Trigger alarm:
