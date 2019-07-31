@@ -96,20 +96,22 @@ In the Kibana dashboard, click on "Logs" to see all relevant logs.
 
 Concept:
 
-* Alarms are triggered based on the `hostname` of the machine that connects to the shared Samba folder. (Check hostname with `hostname`)
-* Inside `lh.yaml` it is specified via an environmental variable, which hostname is allowed
+* Alarms are triggered based on the `user` and `hostname` of the machine that connects to the shared Samba folder. (Check username with `echo $USER` and hostname with `hostname`.)
+* Inside `lh.yaml` it is specified via an environmental variable, which user and hostname is allowed
 ```yaml
 env:
     - name: SMB_CLIENT_NAME
       value: "K8PRDCTRL1"		# this should be set to the desired hostname
+    - name: SMB_USER_NAME
+      value: "stefan"                   # and this to the desired user name
 ```
-* If a Samba client from another hostname tries to connect, an intrusion is detected and logged
+* If a Samba client from another user or hostname tries to connect, an intrusion is detected and logged
 
 Trigger alarm:
 
 * Get external IP of MDC
-* On machine with allowed `hostname` do `smbclient -L <external-IP-of-mdc>`. This should be fine and not trigger an alarm. `smbclient` will ask for a password, which you can leave blank.
-* Try the same thing on a machine with a different `hostname`. Now an alarm should be visible in the Kibana logs
+* On machine with allowed `user` and `hostname` do `smbclient -L <external-IP-of-mdc>`. This should be fine and not trigger an alarm. `smbclient` will ask for a password, which you can leave blank.
+* Try the same thing on a machine with a different `user` or `hostname`. Now an alarm should be visible in the Kibana logs
 
 ## Deployment and on-boarding on Tango SP
 
