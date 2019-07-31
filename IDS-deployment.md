@@ -108,7 +108,7 @@ env:
 Trigger alarm:
 
 * Get external IP of MDC
-* On machine with allowed `hostname` do `smbclient -L <external-IP-of-mdc>`. This should be fine and not trigger an alarm.
+* On machine with allowed `hostname` do `smbclient -L <external-IP-of-mdc>`. This should be fine and not trigger an alarm. `smbclient` will ask for a password, which you can leave blank.
 * Try the same thing on a machine with a different `hostname`. Now an alarm should be visible in the Kibana logs
 
 ## Deployment and on-boarding on Tango SP
