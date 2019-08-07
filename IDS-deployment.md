@@ -90,7 +90,7 @@ kibana          LoadBalancer   10.152.183.206   10.1.1.2      5601:31526/TCP    
 Finally, point your browser to the Kibana URL: `http://<KIBANA_IPADDR>:5601`.
 Alternative: `<IP of your host>:<external port (here 31526)>`.
 
-In the Kibana dashboard, click on "Logs" to see all relevant logs.
+In the Kibana dashboard, click on "Logs" to see all relevant logs. The logs section should show only detected intrusions and should initially be empty.
 
 ### Triggering an alarm
 
@@ -111,15 +111,26 @@ Trigger alarm:
 
 * Get external IP of MDC
 * On machine with allowed `user` and `hostname` do `smbclient -L <external-IP-of-mdc>`. This should be fine and not trigger an alarm. `smbclient` will ask for a password, which you can leave blank.
-* Try the same thing on a machine with a different `user` or `hostname`. Now an alarm should be visible in the Kibana logs
+* Try the same thing on a machine with a different `user` or `hostname`. Now an alarm should be triggered and an entry should be visible in the Kibana logs
 
 ## Deployment and on-boarding on Tango SP
 
-`$ cd ./tng-industrial-pilot/sdk-projects/tng-smpilot-ns2-k8s-eids`
+Package NS2 with the IDS (requires [`tng-sdk-package`](https://github.com/sonata-nfv/tng-sdk-package) to be installed):
 
-// create the package 
+```bash
+cd tng-industrial-pilot/sdk-projects
+tng-pkg -p tng-smpilot-ns2-k8s-eids
+```
 
-`$ tng-pkg -p ./`
+If it fails, it's probably due to errors in the validation. You can check these again separately:
+
+```bash
+tng-validate --project tng-smpilot-ns2-k8s-eids
+```
+
+
+
+
 
 // onboard the package
 
