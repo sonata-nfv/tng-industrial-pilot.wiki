@@ -2,7 +2,7 @@
 
 The goal now is to add a security barrier to NS2 in order to be able to identify an attack and protect NS2 against that threat. The original NS2 was built of MDC + EAE + CC. The extended NS2 added SELK (Suricata/Filebeat + Logstash + Elasticsearch + Kibana) as shown in the picture.
 
-![MDC w/ SELK](https://cld.pt/dl/download/85ac0229-cf40-426e-b708-4325e1341b9a/40_.png)
+![NS2 MDC with eIDS](https://meocloud.pt/link/08b0c9d8-f60d-4eb0-98d8-751b68858789/40_.v3.png/)
 
 The extended NS2 offers two ways of deployment:
 
@@ -20,25 +20,6 @@ cd tng-industrial-pilot/k8s
 kubectl apply -f ns2-e-ids-v2
 ```
 To check the Enhanced IDS deployment, use the `kubectl` command line tool to verify that IDS and ELK are running:
-
-```bash
-$ kubectl get pod 
-NAME                             READY   STATUS    RESTARTS   AGE
-elasticsearch-6d8497ff6c-cvnxn   1/1     Running   0          2m30s
-kibana-7c9bf5bcc4-zs758          1/1     Running   0          2m30s
-logstash-74977795cd-gwjdm        2/2     Running   0          2m30s
-ns2-mdc-sf-7b4c6965f9-swbdl      3/3     Running   2          2m30s
-```
-
-### Optional: Fix CrashLoopBackOff
-
-If the MDC pod is constantly crashing (`CrashLoopBackOff`). The specified Ethernet interface may be wrong.
-
-Actually the name of the Ethernet interface is hard-coded in the `mdc-sf.yml` definition files. By default, it is set to `eth0`, which should work. Otherwise, change it to the correct name of your network interface.
-
-### Optional: Check Suricata logs
-
-*Warning*: Even if Suricata is working correctly, `kubectl logs` prints warning and error messages:
 
 ```bash
 # check for correct pod name
@@ -127,9 +108,6 @@ If it fails, it's probably due to errors in the validation. You can check these 
 ```bash
 tng-validate --project tng-smpilot-ns2-k8s-eids
 ```
-
-
-
 
 
 // onboard the package
