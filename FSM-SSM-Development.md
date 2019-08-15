@@ -19,8 +19,8 @@ Responsible: Manuel (UPB)
 
 ## Open Questions and Issues
 
-- [ ] **Reachability of FSM/SSM from outside?**
-- [ ] **How does FMP know addresses of FSM/SSM to be called for a specific NS2 instance?**
+- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button.
+- [ ] **How does FMP know addresses of FSM/SSM to be called for a specific NS2 instance?** Thats a challenge. I have to think about the most elegant solution. I don't think we have such infos in the service records. If nothing else works, we might hardcode this.
 
 ## Prototype
 
