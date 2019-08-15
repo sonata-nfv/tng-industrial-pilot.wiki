@@ -7,11 +7,13 @@ Responsible: Manuel (UPB)
 
 ## User Stories
 
-* **US1: Deployment of FSM/SSM as part of NS2 instance** - 
+* **[US1] Deployment of FSM/SSM as part of NS2 instance:** The FSM/SSM that controls the reconfiguration of the MDC will be part of the same service (NS2). A user wants to add this FSM/SSM to the service package and get it deployed along with NS2.
 
-* **US2: Manually trigger reconfiguration** - 
+* **[US2] Manually trigger reconfiguration:** 
 
-* **US3: Policy-triggered reconfiguration based on alarm of IDS** -
+* **[US3] Policy-triggered reconfiguration based on alarm of IDS:**
+
+* **[US4] Reconfigure the MDC CNF:** 
 
 ## Open Questions and Issues
 
