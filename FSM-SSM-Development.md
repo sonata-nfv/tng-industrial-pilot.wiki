@@ -15,7 +15,7 @@ Responsible: Manuel (UPB)
 
 * **[US3] Policy-triggered reconfiguration based on alarm of IDS:** As the SONATA-SP, I want to trigger the reconfiguration action if a specific policy in the policy manager is triggered. This policy is triggered when it receives the "intrusion" alarm from the IDS system over the monitoring system of the SONATA-SP, i.e., a metric like `intrusion_detected` jumps from `0` to `1`.
 
-* **[US4] Reconfigure the MDC CNF:** 
+* **[US4] Reconfigure the MDC CNF:** If US2 or US3 is performed, I as the FSM/SSM want to reconfigure the MDC VNF to let it point to another (predefined and already running) NS1 instance, i.e., another MQTT broker. To this end, the MDC is restarted with a changed ENV variable pointing to the new broker.
 
 ## Open Questions and Issues
 
