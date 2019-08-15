@@ -4,6 +4,10 @@ Research:
 
 * [Benchmarking and Profiling of the Industrial Pilot](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Benchmarking-and-Profiling)
 
+Development:
+
+* [FSM/SSM Development](FSM-SSM-Development)
+
 Integration:
 
 * [Kubernetes integration with SP](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Integration-with-SP)
