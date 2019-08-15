@@ -7,9 +7,11 @@ Responsible: Manuel (UPB)
 
 ## User Stories
 
-* **[US1] Deployment of FSM/SSM as part of NS2 instance:** The FSM/SSM that controls the reconfiguration of the MDC will be part of the same service (NS2). A user wants to add this FSM/SSM to the service package and get it deployed along with NS2.
+("user" here means: We as project members that want to use this stuff for the review demo. The role is not further broken down into developers, shop managers or similar. It doesn't matter.)
 
-* **[US2] Manually trigger reconfiguration:** 
+* **[US1] Deployment of FSM/SSM as part of NS2 instance:** The FSM/SSM that controls the reconfiguration of the MDC will be part of the same service (NS2). As a user I want to add this FSM/SSM to the service package and get it deployed along with NS2.
+
+* **[US2] Manually trigger reconfiguration:** As a user, I want to manually trigger the reconfiguration action of a running NS2 instance. I want to do this through an API (e.g. a single, super-simple REST call). If we have this API we can let the factory management portal (FMP) trigger it when the user presses the "quarantine" button.
 
 * **[US3] Policy-triggered reconfiguration based on alarm of IDS:**
 
@@ -18,6 +20,7 @@ Responsible: Manuel (UPB)
 ## Open Questions and Issues
 
 - [ ] **Reachability of FSM/SSM from outside?**
+- [ ] **How does FMP know addresses of FSM/SSM to be called for a specific NS2 instance?**
 
 ## Prototype
 
