@@ -31,8 +31,30 @@ Code locations: [fsms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/m
 
 Those are the initial notes made during testing:
 
+* Environment 1: http://pre-int-sp-ath.5gtango.eu
+* Environment 2: http://int-sp-ath.5gtango.eu
+* SP dashboard: https://pre-int-sp-ath.5gtango.eu/
+* Logs:  [http://logs.sonata-nfv.eu](http://logs.sonata-nfv.eu/) 
+	* Search platform: `source:pre-int-sp-ath`
+	* Search FSM container: `source:pre-int-sp-ath && container_name:sonfsm*`
+
+Workflow:
 ```sh
+# set target platform
+export SP_PATH=http://pre-int-sp-ath.5gtango.eu
 
+# package
+cd sdk-projects
+./pack.sh
 
-
+# on-board
+tng-cli package -u eu.5gtango.tng-smpilot-ns1-k8s.0.1.tgo
+tng-cli package -u eu.5gtango.tng-smpilot-ns2-k8s.0.1.tgo
+tng-cli package -l
 ```
+
+Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1`.
+
+## Issues identified during testing
+
+- Issue01: There seems to be no FSM deployed. At least I couldn't find anything in the logs.
