@@ -57,4 +57,4 @@ Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1
 
 ## Issues identified during testing
 
-- Issue01: FSM is started in `sta-sp-ave` but throws some Python errors.
+- Issue01: FSM is started in `sta-sp-ave` but throws some Python errors. Should be resolved by [PR204](https://github.com/sonata-nfv/tng-industrial-pilot/pull/204). Needs to be tested!
