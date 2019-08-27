@@ -27,6 +27,16 @@ The development takes mainly place in branch [`feature-31`](https://github.com/m
 
 Code locations: [fsms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/fsms)
 
+### Development/local testing
+```sh
+cd fsms
+# build the container locally
+./build.sh
+# run the container locally
+docker run -it --rm sonatanfv/sonfsmindustry-pilotmdc-vnf1:latest      
+```
+
+
 ### Deploying/testing the FSM
 
 Those are the initial notes made during testing:
