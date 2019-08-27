@@ -57,4 +57,4 @@ Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1
 
 ## Issues identified during testing
 
-- Issue01: There seems to be no FSM deployed. At least I couldn't find anything in the logs.
+- Issue01: FSM is started in `sta-sp-ave` but throws some Python errors.
