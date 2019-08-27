@@ -19,8 +19,7 @@ Responsible: Manuel (UPB)
 
 ## Open Questions and Issues
 
-- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button.
-- [ ] **How does FMP know addresses of FSM/SSM to be called for a specific NS2 instance?** Thats a challenge. I have to think about the most elegant solution. I don't think we have such infos in the service records. If nothing else works, we might hardcode this.
+- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button. BUT: FSM are not reachable from the outside. So we need to use some kind of command-and-control-server we run outside the platform next to the FMP. Maybe a broker solution. Maybe a gRPC solution. This also solves the addressing issue. The CC server can have a fixed address.
 
 ## Prototype Development
 The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
