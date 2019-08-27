@@ -25,10 +25,14 @@ Responsible: Manuel (UPB)
 ## Prototype Development
 The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
 
-Code locations: TODO
+Code locations: [fsms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/fsms)
 
-### Setting up a FSM
-...
+### Deploying/testing the FSM
 
-### Deploying the FSM
-...
+Those are the initial notes made during testing:
+
+```sh
+
+
+
+```
