@@ -76,30 +76,28 @@ This small auxiliary component intents to solve the problem that FSMs are not re
 Planned design:
 
 ```
-   {private}                {public}
-+------------+         +-----------------+
-|            |         |     SMP-CC      |
-|    FMP     |--REST-->|(e.g. in Docker) |
-|            |         |                 |
-+------------+         +-----------------+
-                           ^        |
-                           |  (2) gRPC srv.
-                           |     stream
-                       (1) gRPC     |
-                         req.       |
-                           |        |
-                     + - - + - - - -|- - - +
-                           |        v
-                     | +-----------------+ |
-                       |       FSM       |
-                     | +-----------------+ |
+   {private}                        {public}
++------------+                 +-----------------+
+|            |                 |     SMP-CC      |
+|    FMP     |-----REST------->|(e.g. in Docker) |
+|            |                 |                 |
++------------+                 +-----------------+
+                                   ^        |
+                                   |  (2) gRPC srv.
+                                   |     stream
+                               (1) gRPC     |
+                                 req.       |
+                                   |        |
+                    + - - - - - - -|- - - - + - - - - - - - +
+                                   |        v
+                    |          +-----------------+          |
+                               |       FSM       |
+                    |          +-----------------+          |
 
-                     |                     |
+                    |                                       |
 
-                     |                     |
-
-                     |                     |
-                         SONATA-NFV MANO
-                     + - - - - - - - - - - +
-                            {private}
+                    |                                       |
+                                 SONATA-NFV MANO
+                    + - - - - - - - - - - - - - - - - - - - +
+                                    {private}
 ```
