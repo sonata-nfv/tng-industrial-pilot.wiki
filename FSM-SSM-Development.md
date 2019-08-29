@@ -19,7 +19,7 @@ Responsible: Manuel (UPB)
 
 ## Open Questions and Issues
 
-- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button. BUT: FSM are not reachable from the outside. So we need to use some kind of command-and-control-server we run outside the platform next to the FMP. Maybe a broker solution. Maybe a gRPC solution. This also solves the addressing issue. The CC server can have a fixed address.
+- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button. BUT: FSM are not reachable from the outside. So we need to use some kind of command-and-control-server we run outside the platform next to the FMP which is called by the FMP and triggers the FSM. A gRPC streaming solution seems to be a nice design as shown [below](TODO).
 
 ## Prototype Development
 The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
@@ -67,3 +67,15 @@ Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1
 ## Issues identified during testing
 
 - Issue01: -
+
+
+## SM pilot command and control server (SMP-CC)
+
+This small auxiliary component intents to solve the problem that FSMs are not reachable from the outside making it hard to trigger manual reconfigurations, e.g., from the FMP. The idea is to run this small component next to the FMP. The FMP could access it using a REST API provided by the SDMP-CC. The FSM in turn connects to the SMP-CC and opens a gRPC server stream connection. Using the the SMP-CC can trigger actions in the FSM whenever it wants, still the FSM needs not to be reachable from outside. The only assumption here is that the FSM can reach the SMP-CC, which can easily be realised, e.g., by hosting the SMP-CC in the public Internet.
+
+Planned design:
+
+```
+
+
+```
