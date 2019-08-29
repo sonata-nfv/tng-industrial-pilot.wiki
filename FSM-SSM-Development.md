@@ -19,7 +19,7 @@ Responsible: Manuel (UPB)
 
 ## Open Questions and Issues
 
-- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button. BUT: FSM are not reachable from the outside. So we need to use some kind of command-and-control-server we run outside the platform next to the FMP which is called by the FMP and triggers the FSM. A gRPC streaming solution seems to be a nice design as shown [below](TODO).
+- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button. BUT: FSM are **not reachable from the outside**. So we need to use some kind of command-and-control-server we run outside the platform next to the FMP which is called by the FMP and triggers the FSM. A gRPC streaming solution seems to be a nice design as shown [below](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/FSM-SSM-Development#sm-pilot-command-and-control-server-smp-cc).
 
 ## Prototype Development
 The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
