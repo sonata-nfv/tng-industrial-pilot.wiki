@@ -122,7 +122,7 @@ tng-pkg --skip-validation -p tng-smpilot-ns2-k8s-eids
 
 Onboard the package
 
-`$ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo
+`$ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo`
 
 Onboard the package alternative
 
