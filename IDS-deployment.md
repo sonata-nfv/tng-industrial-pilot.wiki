@@ -122,7 +122,7 @@ tng-pkg --skip-validation -p tng-smpilot-ns2-k8s-eids
 
 // onboard the package
 
-`$ curl -X POST http://int-sp-ath.5gtango.eu:32002/api/v3/packages -F "package=@./eu.5gtango.tng-smpilot-ns2-k8s-mdc-eids.0.1.tgo" -vvv -H 'content-type:multipart/form-data'`
+`$ curl -X POST http://int-sp-ath.5gtango.eu:32002/api/v3/packages -F "package=@./eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo" -vvv -H 'content-type:multipart/form-data'`
 
 // confirm that the '.tgo' package is onboarded to the SP
 
