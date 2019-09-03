@@ -109,12 +109,16 @@ cd tng-industrial-pilot/sdk-projects
 tng-pkg -p tng-smpilot-ns2-k8s-eids
 ```
 
-If it fails, it's probably due to errors in the validation. You can check these again separately:
+If it fails, it's probably due to errors in the validation. You can check these again separately: 
 
 ```bash
 tng-validate --project tng-smpilot-ns2-k8s-eids
 ```
+If needed validation can be skipped with:
 
+```bash
+tng-pkg --skip-validation -p tng-smpilot-ns2-k8s-eids
+```
 
 // onboard the package
 
