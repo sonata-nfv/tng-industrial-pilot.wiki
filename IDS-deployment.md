@@ -122,20 +122,41 @@ tng-pkg --skip-validation -p tng-smpilot-ns2-k8s-eids
 
 Onboard the package
 
-`$ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo`
+```bash
+$ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo
+```
 
 Onboard the package alternative
 
-`$ curl -X POST http://int-sp-ath.5gtango.eu:32002/api/v3/packages -F "package=@./eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo" -vvv -H 'content-type:multipart/form-data'`
+```bash
+$ curl -X POST http://int-sp-ath.5gtango.eu:32002/api/v3/packages -F "package=@./eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo" -vvv -H 'content-type:multipart/form-data'
+```
 
-// Confirm that the '.tgo' package is onboarded to the SP
+You can confirm that the '.tgo' package is onboarded to the SP with:
 
-`$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages`
+```bash
+$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages
+```
 
-// Now, go to the SP web application and run the package to instantiate it to the defined VIM
+Now, go to the SP web application and run the package to instantiate it to the defined VIM
+Do so as described above
 
-// You can ask for you Request by asking the API
+You can ask for your Request by asking the API
 
-`$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/requests`
+```bash
+$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/requests
+```
 
-// Finally, you will see the instantiated resources on the SP (and even on the Openstack or Kubernetes dashboard, if you have access to that)
+Finally, you will see the instantiated resources on the SP (and even on the Openstack or Kubernetes dashboard, if you have access to that)
+
+### Accessing the Kibana Dashboard
+
+* Get the external IP address of Kibana with the SP (Open the instance and extend the k-vnf4 riter -> External_IP)
+* Kibana is set to its default port 5601.
+* So you can access Kibana with your browser <external-ip:5601>.
+
+// Currently not creating logs
+### Trigger an alarm
+
+* Currently the external IP of the MDC is not accessable with the SP. It however can be found with accessing the Server running the SP directly.
+* Using 'smbclient -L <external-IP>' should create logs in Kibana but currently does not.
