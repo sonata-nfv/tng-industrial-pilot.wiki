@@ -159,4 +159,4 @@ Finally, you will see the instantiated resources on the SP (and even on the Open
 ### Trigger an alarm
 
 * Currently the external IP of the MDC is not accessable with the SP. It however can be found with accessing the Server running the SP directly.
-* Using 'smbclient -L <external-IP>' should create logs in Kibana but currently does not.
+* Using 'smbclient -L <external-IP> ' should create logs in Kibana but currently does not. Suspecting the lack of correct setup within lh.yml
