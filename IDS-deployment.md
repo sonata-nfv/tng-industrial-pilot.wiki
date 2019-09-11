@@ -102,6 +102,8 @@ Trigger alarm:
 
 ## Deployment and on-boarding on Tango SP
 
+### Packaging
+
 Package NS2 with the IDS (requires [`tng-sdk-package`](https://github.com/sonata-nfv/tng-sdk-package) to be installed):
 
 ```bash
@@ -120,7 +122,7 @@ If needed validation can be skipped with:
 tng-pkg --skip-validation -p tng-smpilot-ns2-k8s-eids
 ```
 
-Onboard the package
+### On-boarding
 
 ```bash
 $ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo
@@ -137,6 +139,8 @@ You can confirm that the '.tgo' package is onboarded to the SP with:
 ```bash
 $ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages
 ```
+
+### Instantiation
 
 Now, go to the SP web application and run the package to instantiate it to the defined VIM
 Do so as described above
@@ -155,7 +159,8 @@ Finally, you will see the instantiated resources on the SP (and even on the Open
 * Kibana is set to its default port 5601.
 * So you can access Kibana with your browser <external-ip:5601>.
 
-// Currently not creating logs
+**FIXME (Kai):** Currently not creating logs
+
 ### Trigger an alarm
 
 * Currently the external IP of the MDC is not accessable with the SP. It however can be found with accessing the Server running the SP directly.
