@@ -54,10 +54,10 @@ Just ignore these warnings. Instead, log into the IDS container and check the Su
 # log into suricata
 $ kubectl exec ns2-mdc-sf-7b4c6965f9-hzjwk -c suricata -it bash
 # display logs
-[root@ns2-mdc-sf /]# cd var/log/suricata/
-[root@ns2-mdc-sf suricata]# ls
+[root@ns2-mdc-sf /] cd var/log/suricata/
+[root@ns2-mdc-sf suricata] ls
 eve.json  fast.log  stats.log  suricata.log
-[root@ns2-mdc-sf suricata]# tail eve.json
+[root@ns2-mdc-sf suricata] tail eve.json
 {"timestamp":"2019-07-25T14:04:12.995573+0000","flow_id":182152630907125,"in_iface":"eth0","event_type":"dns","src_ip":"10.1.1.131","src_port":37641,"dest_ip":"10.152.183.10","dest_port":53,"proto":"UDP","dns":{"type":"query","id":63893,"rrname":"ns1-cc-service.cluster.local","rrtype":"A","tx_id":0}}
 {"timestamp":"2019-07-25T14:04:12.995613+0000","flow_id":182152630907125,"in_iface":"eth0","event_type":"dns","src_ip":"10.1.1.131","src_port":37641,"dest_ip":"10.152.183.10","dest_port":53,"proto":"UDP","dns":{"type":"query","id":2526,"rrname":"ns1-cc-service.cluster.local","rrtype":"AAAA","tx_id":1}}
 ...
