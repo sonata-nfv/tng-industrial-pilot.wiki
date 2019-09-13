@@ -12,15 +12,15 @@
 Terminal 1 (local virtualenv):
 
 * Activate virtualenv with Tango SDK tools and `tng-cli` installed
-* In the terminal with the venv, do `export SP_PATH=http://pre-int-sp-ath.5gtango.eu` or `export SP_PATH=http://int-sp-ath.5gtango.eu` depending on the environment you want to use
+* In the terminal with the venv, activate the environment you want to use. For example:
+  * Pre-int: `export SP_PATH=http://pre-int-sp-ath.5gtango.eu` 
+  * Int:  `export SP_PATH=http://int-sp-ath.5gtango.eu`
 * Clean the available packages: `tng-cli package -c`
-
-Terminal 2 (on k8s machine):
 
 Pull the DT's Docker image:
 
 ```bash
-sudo docker pull sonatanfv/vnf-dt:k8s
+sudo docker pull sonatanfv/vnf-dt:latest
 ```
 
 * Check with `kubectl` that there are no deployments or services running of the manufacturing pilot
@@ -30,7 +30,7 @@ sudo docker pull sonatanfv/vnf-dt:k8s
 
 ## Starting point
 
-Show that no packages and no services in the SP: https://pre-int-sp-ath.5gtango.eu/service-platform/packages (login with `tango` / `admin`, if required).
+Show that no packages and no services in the SP: https://pre-int-sp-ath.5gtango.eu/service-platform/packages (login with `tango` / `admin`).
 
 ## Start NS1
 
@@ -40,20 +40,20 @@ This would be usually done once per machine park.
 
 * Package NS1 in `sdk-projects` with `./pack-ns1-k8s.sh`
 * On-board with `tng-cli package -u eu.5gtango.tng-smpilot-ns1-k8s.0.1.tgo`
-* Show package list: `tng-cli package -l`
+* Show that the service is now available in the portal: https://pre-int-sp-ath.5gtango.eu/service-management/network-services/services
 
 ### Instantiate NS1
 
-* Press "play" in portal: https://pre-int-sp-ath.5gtango.eu/service-management/network-services
+* Press "play" in portal: https://pre-int-sp-ath.5gtango.eu/service-management/network-services/services
   * Keep other fields empty and use "sm-ns1" as instance name
-  * If there's a warning about the license, simply click "accept"
 * Takes a few moments. Continue with explaining workflow.
+  * Show the request: https://pre-int-sp-ath.5gtango.eu/service-management/requests
+  * And then the running instance: https://pre-int-sp-ath.5gtango.eu/service-management/network-services/network-service-instances
 
 ### Access the Prometheus dashboard
 
-* Check the CC's k8s service name: `kubectl get svc`
-  * To sort according to age: `kubectl get svc --sort-by=.metadata.creationTimestamp`
-* Access the GUI at `<external-svc-ip>:9090`
+* Check the CC's floating IP in the portal by clicking the running NS1 instance and then clicking on the CC on the CNF list at the bottom. This should show a list of running containers all with the same floating IP (and internal IP)
+* Access the Prometheus GUI at `<floating-ip>:9090`
 * DT's `em63_actsimpara2` metric not yet available because not yet running
 
 ## Start NS2 and the DT
@@ -62,11 +62,22 @@ Now, what you would do to connect a new machine in the machine park
 
 ### Configure and start NS2
 
-* Get the k8s service name of NS1's CC: `kubectl get svc`, e.g., `eu-5gtango-smpilot-cc-0-1-0af47e7b`
-* Adjust the MDC's `MQTT_BROKER_HOST` in the VNFD according to the k8s service name of NS1's CC. 
 * Package NS2: `./pack-ns2-k8s.sh`
+
 * On-board NS2: `tng-cli package -u eu.5gtango.tng-smpilot-ns2-k8s.0.1.tgo`
-* Instantiate NS2 in the GUI using "sm-ns2" as instance name
+
+* Instantiate NS2 setting the the CC's floating IP as instantiation parameter for NS2 MDC's `MQTT_BROKER_HOST`
+
+  * Locally adjust the file `inst_params_ns2.yml` to point to the correct floating IP of NS1 CC
+
+  * Click the on-boarded (but not yet instantiated) NS2 service in the portal and copy the service UUID (top left corner)
+
+  * Instantiate NS2 using the instantiation parameters from the file with `tng-cli`:
+
+    ```bash
+    # use -w is for watching the request (leads to blocking until service is running)
+    tng-cli service -i <ns2_service_uuid> --params_file inst_params_ns2.yml
+    ```
 
 ### Start the digital twin
 
