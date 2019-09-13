@@ -142,26 +142,34 @@ $ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages
 
 ### Instantiation
 
-Now, go to the SP web application and run the package to instantiate it to the defined VIM
-Do so as described above
+NS2 needs to be instantiated using instantiation parameters that set the connection to NS1 and that configure the IDS rules. This is currently only possible with `tng-cli`, not with the portal.
 
-You can ask for your Request by asking the API
+* Locally open `sdk-projects/inst_params_ns2.yml` and set all parameters to the desired values. In particular, you can specify the allowed `user` and `hostname` of the machine that is allowed to connect to the MDC without raising an alarm.
 
-```bash
-$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/requests
-```
+* Get the service UUID of the on-boarded NS2 from the portal by clicking on the service name. The UUID is displayed in the top left corner.
 
-Finally, you will see the instantiated resources on the SP (and even on the Openstack or Kubernetes dashboard, if you have access to that)
+* Instantiate NS2 with the instantiation parameters:
+
+  ```bash
+  # run from within the sdk-projects directory
+  tng-cli service -i <ns2_service_uuid> --params_file inst_params_ns2.yml
+  ```
+
+The NS2 service should be running after a few moments.
 
 ### Accessing the Kibana Dashboard
 
 * Get the external IP address of Kibana with the SP (Open the instance and extend the k-vnf4 riter -> External_IP)
-* Kibana is set to its default port 5601.
-* So you can access Kibana with your browser <external-ip:5601>.
+* Kibana is set to its default port 5601, so you can access Kibana with your browser <external-ip:5601>.
 
-**FIXME (Kai):** Currently not creating logs
+* Initially the logs should be empty since no alarm was detected yet
 
 ### Trigger an alarm
 
-* Currently the external IP of the MDC is not accessable with the SP. It however can be found with accessing the Server running the SP directly.
-* Using 'smbclient -L <external-IP> ' should create logs in Kibana but currently does not. Suspecting the lack of correct setup within lh.yml
+* Get the floating IP of the NS2 MDC through the portal by clicking the NS2 instance and there on the "msf-vnf1" CDU
+* Use `smbclient -L <external-IP> ` to connect to the MDC. 
+  * If the `user` and `hostname` do not match the allowed one specified during instantiation, this should trigger an alarm that is logged and visible in Kibana.
+  * If both `user` and `hostname` match, no alarm/log should be visible
+  * With the `-U` flag, you can define a different user for smb
+
+**Current issue:** Alarm is always triggered even when user and hostname match the filter!
