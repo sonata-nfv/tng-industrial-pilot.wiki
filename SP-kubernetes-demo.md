@@ -75,7 +75,7 @@ The digital twin runs, similar to a real manufacturing machine, outside the Kube
 It connects to the MDC's Samba file share, which is exposed via a `LoadBalancer` service. The LB's *external* IP has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it (example here: `10.200.16.20`):
 
 ```bash
-sudo docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST='10.200.16.20' sonatanfv/vnf-dt:k8s
+sudo docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST='10.200.16.20' sonatanfv/vnf-dt:latest
 ```
 
 ## Access the service
