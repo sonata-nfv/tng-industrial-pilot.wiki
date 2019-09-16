@@ -1,5 +1,9 @@
 # Use Case 3
 
+**Related artifacts:**
+
+* Issue: https://github.com/sonata-nfv/tng-industrial-pilot/issues/29
+
 ## Scenario
 
 ![2019-09-16_uc3](images/2019-09-16_uc3.jpg)
