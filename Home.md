@@ -33,4 +33,5 @@ Demos:
 Other:
 
 * [How to control a Docker VNF from another Docker container](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/How-to-control-a-docker-VNFs-using-another-docker-container)
+* [Use case 3: Hololens](use-case-3)
 
