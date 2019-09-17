@@ -69,9 +69,11 @@ Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1
 - Issue01: -
 
 
-## SM pilot command and control server (SMP-CC)
+## SM pilot command and control server (SMP-CCS)
 
-This small auxiliary component intents to solve the problem that FSMs are not reachable from the outside making it hard to trigger manual reconfigurations, e.g., from the FMP. The idea is to run this small component next to the FMP. The FMP could access it using a REST API provided by the SDMP-CC. The FSM in turn connects to the SMP-CC and opens a gRPC server stream connection. Using the the SMP-CC can trigger actions in the FSM whenever it wants, still the FSM needs not to be reachable from outside. The only assumption here is that the FSM can reach the SMP-CC, which can easily be realised, e.g., by hosting the SMP-CC in the public Internet.
+This small auxiliary component intents to solve the problem that FSMs are not reachable from the outside making it hard to trigger manual reconfigurations, e.g., from the FMP. The idea is to run this small component next to the FMP. The FMP could access it using a REST API provided by the SDMP-CC. The FSM in turn connects to the SMP-CCS and opens a gRPC server stream connection. Using the the SMP-CCS can trigger actions in the FSM whenever it wants, still the FSM needs not to be reachable from outside. The only assumption here is that the FSM can reach the SMP-CCS, which can easily be realised, e.g., by hosting the SMP-CCS in the public Internet.
+
+Code location: 
 
 Planned design:
 
