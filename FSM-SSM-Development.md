@@ -24,7 +24,9 @@ Responsible: Manuel (UPB)
 ## Prototype Development
 The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
 
-Code locations: [fsms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/fsms)
+Code locations:
+* [fsms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/fsms)
+* [tools/smp-ccs](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31/tools/smp-ccs)
 
 ### Development/local testing
 ```sh
@@ -73,7 +75,7 @@ Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1
 
 This small auxiliary component intents to solve the problem that FSMs are not reachable from the outside making it hard to trigger manual reconfigurations, e.g., from the FMP. The idea is to run this small component next to the FMP. The FMP could access it using a REST API provided by the SDMP-CC. The FSM in turn connects to the SMP-CCS and opens a gRPC server stream connection. Using the the SMP-CCS can trigger actions in the FSM whenever it wants, still the FSM needs not to be reachable from outside. The only assumption here is that the FSM can reach the SMP-CCS, which can easily be realised, e.g., by hosting the SMP-CCS in the public Internet.
 
-Code location: 
+Code location: [tools/smp-ccs](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31/tools/smp-ccs)
 
 Planned design:
 
