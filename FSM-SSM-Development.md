@@ -105,3 +105,8 @@ Planned design:
                     + - - - - - - - - - - - - - - - - - - - +
                                     {private}
 ```
+
+
+Ports:
+ * REST: 9011
+ * gRPC: 9012 
