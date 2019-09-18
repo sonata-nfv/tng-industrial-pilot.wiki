@@ -17,9 +17,13 @@ Responsible: Manuel (UPB)
 
 * **[US4] Reconfigure the MDC CNF:** If US2 or US3 is performed, I as the FSM/SSM want to reconfigure the MDC VNF to let it point to another (predefined and already running) NS1 instance, i.e., another MQTT broker. To this end, the MDC is restarted with a changed ENV variable pointing to the new broker.
 
-## Open Questions and Issues
+## Open Questions
 
-- [ ] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button. BUT: FSM are **not reachable from the outside**. So we need to use some kind of command-and-control-server we run outside the platform next to the FMP which is called by the FMP and triggers the FSM. A gRPC streaming solution seems to be a nice design as shown [below](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/FSM-SSM-Development#sm-pilot-command-and-control-server-smp-cc).
+- [X] **Reachability of FSM/SSM from outside?** The external running FMP needs to reach out to the FSM/SSM to trigger the reconfiguration when a user presses the "quarantine" button. BUT: FSM are **not reachable from the outside**. So we need to use some kind of command-and-control-server we run outside the platform next to the FMP which is called by the FMP and triggers the FSM. A gRPC streaming solution seems to be a nice design as shown [below](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/FSM-SSM-Development#sm-pilot-command-and-control-server-smp-cc).
+
+## Issues:
+
+* [#237 SMP-CCS development](https://github.com/sonata-nfv/tng-industrial-pilot/issues/237)
 
 ## Prototype Development
 The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
