@@ -8,8 +8,15 @@
 
 ![2019-09-16_uc3](images/2019-09-16_uc3.jpg)
 
-* Hololens used for remote maintanance (via sth like Skype) at Weidmüller
-* Connects via access point to Weidmüller Kubernetes server
+* Hololens used for remote maintenance (via sth like Skype) at Weidmüller
+* Connects via an access point to Weidmüller Kubernetes server
 * On the server, a VPN client is running as a CNF/Docker container on k8s
 * The VPN client connects to the VPN server, which is running on a VM at UPB
 * From there, the Hololens can access the Internet
+
+Useful links:
+https://www.digitalocean.com/community/tutorials/how-to-set-up-an-openvpn-server-on-ubuntu-18-04
+* Using VM as server and CA machine
+* Client in Kubernetes can be set up with script copied from here
+* Because there is a need for a firewall to be in place access can only be granted with SSH.
+* OpenVPN default port is 1194. This needs to be opened by the IMT.
