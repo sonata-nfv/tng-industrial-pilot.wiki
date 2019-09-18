@@ -107,6 +107,6 @@ Planned design:
 ```
 
 
-Ports:
+Ports (e.g. fgcn-tango-vpn.cs.upb.de):
  * REST: 9011
  * gRPC: 9012 
