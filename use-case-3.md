@@ -16,7 +16,8 @@
 
 Useful links:
 https://www.digitalocean.com/community/tutorials/how-to-set-up-an-openvpn-server-on-ubuntu-18-04
-* Using VM as server and CA machine
+* Using VM fgcn-tango-vpn as server and CA machine
 * Client in Kubernetes can be set up with script copied from here
 * Because there is a need for a firewall to be in place access can only be granted with SSH.
 * OpenVPN default port is 1194. This needs to be opened by the IMT.
+* The server is already set up
