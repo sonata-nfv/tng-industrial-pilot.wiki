@@ -145,8 +145,9 @@ $ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages
 NS2 needs to be instantiated using instantiation parameters that set the connection to NS1 and that configure the IDS rules. This is currently only possible with `tng-cli`, not with the portal.
 
 * Locally open `sdk-projects/inst_params_ns2.yml` and set all parameters to the desired values. In particular, you can specify the allowed `user` and `hostname` of the machine that is allowed to connect to the MDC without raising an alarm.
-  * **Important**: Specify the user and hostname in CAPITAL LETTERS, otherwise it will currently not work. Background: Samba converts user and hostname to capitals before comparing them against the filter.
-
+  
+* **Important**: Specify the user and hostname in CAPITAL LETTERS, otherwise it will currently not work. Background: Samba converts user and hostname to capitals before comparing them against the filter.
+  
 * Get the service UUID of the on-boarded NS2 from the portal by clicking on the service name. The UUID is displayed in the top left corner.
 
 * Instantiate NS2 with the instantiation parameters:
@@ -172,3 +173,37 @@ The NS2 service should be running after a few moments.
   * If the `user` and `hostname` do not match the allowed one specified during instantiation, this should trigger an alarm that is logged and visible in Kibana.
   * If both `user` and `hostname` match, no alarm/log should be visible
   * With the `-U` flag, you can define a different user for smb
+
+# Development issues
+
+## Connection of CNFs through environmental variables
+
+Use the *lower-case* env vars injected *per instance* by the MANO, rather than the upper-case env vars which are ambiguous if multiple instances are running.
+
+### Kibana
+
+Connection to elastic search:
+
+```bash
+# inside kibana container
+bash-4.2$ env | grep e_vnf3
+e_vnf3_eu_5gtango_0_7_elastic9200_port=9200
+e_vnf3_eu_5gtango_0_7_elastic9200_type=container
+e_vnf3_eu_5gtango_0_7_elastic9200_ip=10.200.16.72
+
+# futher useful env vars
+bash-4.2$ env | grep version
+version=0_7
+bash-4.2$ env | grep vendor
+vendor=eu_5gtango
+```
+
+Thus the `start.sh` should make use of these env vars:
+
+```bash
+export elastic_env_var=e_vnf3_$vendor_$version_elastic9200
+echo $elastic_env_var
+export ELASTICSEARCH_HOSTS=http://$elastic_env_var_ip:$elastic_env_var_port
+echo $ELASTICSEARCH_HOSTS
+```
+
