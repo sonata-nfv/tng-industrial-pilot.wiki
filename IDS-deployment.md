@@ -174,36 +174,7 @@ The NS2 service should be running after a few moments.
   * If both `user` and `hostname` match, no alarm/log should be visible
   * With the `-U` flag, you can define a different user for smb
 
-# Development issues
+### Visualizing the alarm in the monitoring metrics
 
-## Connection of CNFs through environmental variables
 
-Use the *lower-case* env vars injected *per instance* by the MANO, rather than the upper-case env vars which are ambiguous if multiple instances are running.
-
-### Kibana
-
-Connection to elastic search:
-
-```bash
-# inside kibana container
-bash-4.2$ env | grep e_vnf3
-e_vnf3_eu_5gtango_0_7_elastic9200_port=9200
-e_vnf3_eu_5gtango_0_7_elastic9200_type=container
-e_vnf3_eu_5gtango_0_7_elastic9200_ip=10.200.16.72
-
-# futher useful env vars
-bash-4.2$ env | grep version
-version=0_7
-bash-4.2$ env | grep vendor
-vendor=eu_5gtango
-```
-
-Thus the `start.sh` should make use of these env vars:
-
-```bash
-export elastic_env_var=e_vnf3_$vendor_$version_elastic9200
-echo $elastic_env_var
-export ELASTICSEARCH_HOSTS=http://$elastic_env_var_ip:$elastic_env_var_port
-echo $ELASTICSEARCH_HOSTS
-```
 
