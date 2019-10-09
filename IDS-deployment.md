@@ -192,9 +192,9 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
 
 1. **Tested & confirmed:** IDS triggers an alarm iff an intrusion (wrong host or user) is detected. The alarm leads to a corresponding log created in elasticsearch (visible in Kibana).
 
-2. **?**: The HTTP server (H) exposes this alarm via an REST interface to the monitory. This leads to a monitoring metric being set.
+2. **Tested & confimred**: The HTTP server (H) exposes this alarm via an REST interface to the monitory. This leads to a monitoring metric being set.
 
-   *Which metric exactly? Set from which value to which new value after an alarm? Still needs to be tested and confirmed.*
+   When an alarm is triggered, the metric `ip0` changes from 0 to some positive number for around 20s.
 
 3. **WIP**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
 
@@ -207,5 +207,18 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
 5. **WIP**: The FSM requests the MANO to restart the MDC container with a new environmental variable, which reconfigures the connection of the MDC from the old NS1 to the quarantine NS1 instance.
    *Need to test FSM*
 
+## Useful info
 
+* Prometheus with monitoring metric `ip0` : http://pre-int-sp-ath.5gtango.eu:9090/graph?g0.range_input=1h&g0.expr=ip0&g0.tab=0
 
+  ![ids_ip0_prometheus](images/ids_ip0_prometheus.png)
+
+  When an alarm is triggered, the metric `ip0` changes from 0 to some positive number, here 183762988, for around 20s.
+
+* List all container names in kubernetes to identify the correct container to look out for in Prometheus:
+
+  ```
+  kubectl get pods --all-namespaces -o=custom-columns=NameSpace:.metadata.namespace,NAME:.metadata.name,CONTAINERS:.spec.containers[*].name
+  ```
+
+  
