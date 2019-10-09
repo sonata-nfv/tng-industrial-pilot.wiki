@@ -174,7 +174,38 @@ The NS2 service should be running after a few moments.
   * If both `user` and `hostname` match, no alarm/log should be visible
   * With the `-U` flag, you can define a different user for smb
 
-### Visualizing the alarm in the monitoring metrics
+# Reconfiguration based on an intrusion alarm
+
+## Concept
+
+After successful deployment, an alarm triggered by the IDS should lead to a reconfiguration of the MDC container to connect to the quarantine instance of NS1. This requires a series of 5GTANGO components playing together.
+
+![ids_reconfig](images/ids_reconfig.png)
+
+Alternatively, the reconfiguration may also be triggered manually from the FMP/SMPortal:
+
+![reconfig_fmp](https://files.gitter.im/sonata-nfv/industrial-pilot/my8c/image.png)
+
+
+
+## Steps
+
+1. **Tested & confirmed:** IDS triggers an alarm iff an intrusion (wrong host or user) is detected. The alarm leads to a corresponding log created in elasticsearch (visible in Kibana).
+
+2. **?**: The HTTP server (H) exposes this alarm via an REST interface to the monitory. This leads to a monitoring metric being set.
+
+   *Which metric exactly? Set from which value to which new value after an alarm? Still needs to be tested and confirmed.*
+
+3. **WIP**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
+
+   *Need to specify the custom metric in the VNFD and test.*
+
+4. **Not started yet**: The SLM contacts the SSM, which sends back the reconfiguartion payload, which is send via the FLM to the FSM of the MDC container.
+
+   *Need to implement SSM*
+
+5. **WIP**: The FSM requests the MANO to restart the MDC container with a new environmental variable, which reconfigures the connection of the MDC from the old NS1 to the quarantine NS1 instance.
+   *Need to test FSM*
 
 
 
