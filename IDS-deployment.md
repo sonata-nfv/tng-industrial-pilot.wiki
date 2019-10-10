@@ -221,4 +221,22 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
   kubectl get pods --all-namespaces -o=custom-columns=NameSpace:.metadata.namespace,NAME:.metadata.name,CONTAINERS:.spec.containers[*].name
   ```
 
+* Policy steps:
+  
+  1) create the policy
+  2) activate the policy (this means that you will see the prometheus rule activated)
+  3) then we should somehow trigger the ip0 metric to more than 0
+  4) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub
+  5) policy reads the alert and creates the following alert action
+  ```
+    action_object: AlertAction
+    action_type: Log
+    name: intrusion
+    value: '1'
+    target:
+    name: lhc-vnf2
+    vendor: eu.5gtango
+    version: '0.8'
+  ```
+
   
