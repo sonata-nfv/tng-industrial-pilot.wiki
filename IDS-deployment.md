@@ -233,8 +233,9 @@ Alternatively steps i and ii can be executed via the execution of the following 
 This can be done by getting connected at msf-vnf1 external ip : `smbclient -L <external-IP> ` 
   4) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub  
 (pending to add foto from prometheus)
-  5) policy reads the alert and creates the following alert action 
-you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions) 
+  5) policy reads the alert and creates the following alert action   
+you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions)   
+you can also check the payload in the pub/sub logs to confirm the triggering worked
 ```
 Node:         rabbit@ce06daa38b57
 Connection:   172.18.0.36:58150 -> 172.18.0.8:5672
