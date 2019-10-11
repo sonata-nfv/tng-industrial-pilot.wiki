@@ -233,7 +233,28 @@ Alternatively steps i and ii can be executed via the execution of the following 
 This can be done by getting connected at msf-vnf1 external ip : `smbclient -L <external-IP> ` 
   4) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub  
 (pending to add foto from prometheus)
-  5) policy reads the alert and creates the following alert action  
-(pending to add foto from portal)
+  5) policy reads the alert and creates the following alert action 
+you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions) 
+```
+Node:         rabbit@ce06daa38b57
+Connection:   172.18.0.36:58150 -> 172.18.0.8:5672
+Virtual host: /
+User:         guest
+Channel:      6
+Exchange:     son-kernel
+Routing keys: [<<"service.instance.reconfigure">>]
+Properties:   [{<<"app_id">>,longstr,<<"tng-policy-mngr">>},
+               {<<"reply_to">>,longstr,<<"service.instance.reconfigure">>},
+               {<<"correlation_id">>,longstr,<<"5da0826944da4b0001de5146">>},
+               {<<"priority">>,signedint,0},
+               {<<"delivery_mode">>,signedint,2},
+               {<<"headers">>,table,[]},
+               {<<"content_encoding">>,longstr,<<"UTF-8">>},
+               {<<"content_type">>,longstr,<<"text/plain">>}]
+Payload: 
+service_instance_uuid: 890d00ce-2149-4fca-8cea-1f59c0e00ff7
+reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: abbda527-950d-4c90-8a05-1e9ee80b7a29,
+  log_message: intrusion, value: '1'}
+```
 
   
