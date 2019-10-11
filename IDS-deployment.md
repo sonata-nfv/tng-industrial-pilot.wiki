@@ -226,8 +226,9 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
   1) create the policy  
 Policy creation should be done within the portal. But it is not ready from the UI part.
 you can create a new policy by posting the policy available [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/industrial-pilot-Security-Policy.json) at the REST API:[http://pre-int-sp-ath.5gtango.eu:8081/api/v1](http://pre-int-sp-ath.5gtango.eu:8081/api/v1)
-  2) activate the policy (this means that you will see the prometheus rule activated)  
-Policy creation and activation upon deployment can be tested via the use of this [robot test](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/test_industrial_pilot_reconfiguration.robot)
+  2) activate the policy (this means that you will see the prometheus rule activated) 
+Policy is activated automatically upon the NS deployment. 
+Alternatively steps i and ii can be executed via the execution of the following [robot test](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/test_industrial_pilot_reconfiguration.robot)
   3) then we should somehow trigger the ip0 metric to more than 0  
 This can be done by getting connected at msf-vnf1 external ip : `smbclient -L <external-IP> ` 
   4) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub  
