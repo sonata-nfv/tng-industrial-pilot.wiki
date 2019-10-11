@@ -80,8 +80,18 @@ Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1
 
 This small auxiliary component intents to solve the problem that FSMs are not reachable from the outside making it hard to trigger manual reconfigurations, e.g., from the FMP. The idea is to run this small component next to the FMP. The FMP could access it using a REST API provided by the SDMP-CC. The FSM in turn connects to the SMP-CCS and opens a gRPC server stream connection. Using the the SMP-CCS can trigger actions in the FSM whenever it wants, still the FSM needs not to be reachable from outside. The only assumption here is that the FSM can reach the SMP-CCS, which can easily be realised, e.g., by hosting the SMP-CCS in the public Internet.
 
-Code location: [tools/smp-ccs](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31/tools/smp-ccs)
+Code location: [tools/smp-ccs](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/tools/smp-ccs)
+README and documentation: [here](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/tools/smp-ccs)
 
+The SMP-CC is deployed at UPB's premises and reachable from the Internet:
+
+* Host: fgcn-tango-smp-ctrl.cs.upb.de
+* gRPC: 9012/TCP
+* REST: 9011/TCP
+
+```
+curl -X GET fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus
+```
 Planned design:
 
 ```
@@ -110,8 +120,3 @@ Planned design:
                     + - - - - - - - - - - - - - - - - - - - +
                                     {private}
 ```
-
-
-Ports (e.g. fgcn-tango-vpn.cs.upb.de):
- * REST: 9011
- * gRPC: 9012 
