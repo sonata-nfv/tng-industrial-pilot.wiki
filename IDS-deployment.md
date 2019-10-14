@@ -222,7 +222,7 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
   ```
 
 * Policy steps:  
-All policy apis are available at: https://sonata-nfv.github.io/tng-doc/?urls.primaryName=5GTANGO%20POLICY%20MANAGER%20REST%20API  
+All policy apis are available at the [swagger API](https://sonata-nfv.github.io/tng-doc/?urls.primaryName=5GTANGO%20POLICY%20MANAGER%20REST%20API  ): 
 In order to create a new policy and check it for the industrial NS you should follow the next steps:  
   1) create the policy  
 Policy creation should be done within the portal. But it is not ready from the UI part.
