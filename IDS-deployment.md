@@ -237,24 +237,27 @@ This can be done by getting connected at msf-vnf1 external ip : `smbclient -L <e
 you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions)   
 you can also check the payload in the pub/sub logs to confirm the triggering worked
 ```
-Node:         rabbit@ce06daa38b57
-Connection:   172.18.0.36:58150 -> 172.18.0.8:5672
+2019-10-14 11:32:41:519: Message published
+
+Node:         rabbit@1beebaffb872
+Connection:   172.18.0.39:49626 -> 172.18.0.7:5672
 Virtual host: /
 User:         guest
 Channel:      6
 Exchange:     son-kernel
 Routing keys: [<<"service.instance.reconfigure">>]
+Routed queues: [<<"service.instance.reconfigure">>]
 Properties:   [{<<"app_id">>,longstr,<<"tng-policy-mngr">>},
                {<<"reply_to">>,longstr,<<"service.instance.reconfigure">>},
-               {<<"correlation_id">>,longstr,<<"5da0826944da4b0001de5146">>},
+               {<<"correlation_id">>,longstr,<<"5da45cd976e1730001b7e2b9">>},
                {<<"priority">>,signedint,0},
                {<<"delivery_mode">>,signedint,2},
                {<<"headers">>,table,[]},
                {<<"content_encoding">>,longstr,<<"UTF-8">>},
                {<<"content_type">>,longstr,<<"text/plain">>}]
 Payload: 
-service_instance_uuid: 890d00ce-2149-4fca-8cea-1f59c0e00ff7
-reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: abbda527-950d-4c90-8a05-1e9ee80b7a29,
+service_instance_uuid: f3a9af69-e42e-4b13-9b02-b6e900d7beb4
+reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: 602c67d2-4080-436b-95e7-5828a57f0f85,
   log_message: intrusion, value: '1'}
 ```
 
