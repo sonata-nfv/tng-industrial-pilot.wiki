@@ -232,7 +232,7 @@ Alternatively steps i and ii can be executed via the execution of the following 
   3) then we should somehow trigger the ip0 metric to more than 0  
 This can be done by getting connected at msf-vnf1 external ip : `smbclient -L <external-IP> ` 
   4) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub  
-(pending to add foto from prometheus)
+![Screenshot_20191014_170231](https://user-images.githubusercontent.com/1914256/66757297-88485600-eea4-11e9-85ba-6325967c9b6f.png)
   5) policy reads the alert and creates the following alert action   
 you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions)   
 you can also check the payload in the pub/sub logs to confirm the triggering worked
