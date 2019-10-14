@@ -221,9 +221,9 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
   kubectl get pods --all-namespaces -o=custom-columns=NameSpace:.metadata.namespace,NAME:.metadata.name,CONTAINERS:.spec.containers[*].name
   ```
 
-* Policy steps:
-All policy apis are available at: https://sonata-nfv.github.io/tng-doc/?urls.primaryName=5GTANGO%20POLICY%20MANAGER%20REST%20API
-In order to create a new policy and check it for the industrial NS you should follow the next steps:
+* Policy steps:  
+All policy apis are available at: https://sonata-nfv.github.io/tng-doc/?urls.primaryName=5GTANGO%20POLICY%20MANAGER%20REST%20API  
+In order to create a new policy and check it for the industrial NS you should follow the next steps:  
   1) create the policy  
 Policy creation should be done within the portal. But it is not ready from the UI part.
 you can create a new policy by posting the policy available [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/industrial-pilot-Security-Policy.json) at the REST API:[http://pre-int-sp-ath.5gtango.eu:8081/api/v1](http://pre-int-sp-ath.5gtango.eu:8081/api/v1)
