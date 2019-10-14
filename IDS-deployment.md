@@ -264,6 +264,6 @@ service_instance_uuid: f3a9af69-e42e-4b13-9b02-b6e900d7beb4
 reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: 602c67d2-4080-436b-95e7-5828a57f0f85,
   log_message: intrusion, value: '1'}
 ```
-You can check the graylogs of the tng-policy-mngr at  http://logs.sonata-nfv.eu
+You can check the graylogs of the tng-policy-mngr at  http://logs.sonata-nfv.eu putting as search options:  
 ``` source:pre-int-sp-ath AND container_name:tng-policy-mngr``` 
   
