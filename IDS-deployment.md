@@ -222,7 +222,8 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
   ```
 
 * Policy steps:
-  
+All policy apis are available at: https://sonata-nfv.github.io/tng-doc/?urls.primaryName=5GTANGO%20POLICY%20MANAGER%20REST%20API
+In order to create a new policy and check it for the industrial NS you should follow the next steps:
   1) create the policy  
 Policy creation should be done within the portal. But it is not ready from the UI part.
 you can create a new policy by posting the policy available [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/industrial-pilot-Security-Policy.json) at the REST API:[http://pre-int-sp-ath.5gtango.eu:8081/api/v1](http://pre-int-sp-ath.5gtango.eu:8081/api/v1)
@@ -263,5 +264,6 @@ service_instance_uuid: f3a9af69-e42e-4b13-9b02-b6e900d7beb4
 reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: 602c67d2-4080-436b-95e7-5828a57f0f85,
   log_message: intrusion, value: '1'}
 ```
-
+You can check the graylogs of the tng-policy-mngr at  http://logs.sonata-nfv.eu
+``` source:pre-int-sp-ath AND container_name:tng-policy-mngr``` 
   
