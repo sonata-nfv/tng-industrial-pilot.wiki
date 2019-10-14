@@ -236,8 +236,9 @@ This can be done by getting connected at msf-vnf1 external ip : `smbclient -L <e
   5) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub  
 ![Screenshot_20191014_170231](https://user-images.githubusercontent.com/1914256/66757297-88485600-eea4-11e9-85ba-6325967c9b6f.png)
   6) policy reads the alert and creates the following alert action   
-you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions)   
-you can also check the payload in the pub/sub logs to confirm the triggering worked
+you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions) 
+![image_2019_10_14T11_38_23_741Z](https://user-images.githubusercontent.com/1914256/66756866-8a5de500-eea3-11e9-8e2b-24bd81ff2ab5.png)  
+you can also check the payload in the pub/sub logs to confirm that triggering worked
 ```
 2019-10-14 11:32:41:519: Message published
 
