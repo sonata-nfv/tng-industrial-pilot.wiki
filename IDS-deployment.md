@@ -226,14 +226,16 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
   1) create the policy  
 Policy creation should be done within the portal. But it is not ready from the UI part.
 you can create a new policy by posting the policy available [here](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/industrial-pilot-Security-Policy.json) at the REST API:[http://pre-int-sp-ath.5gtango.eu:8081/api/v1](http://pre-int-sp-ath.5gtango.eu:8081/api/v1)
-  2) activate the policy (this means that you will see the prometheus rule activated)   
+  2) define policy as default
+![Screenshot_20191014_171301](https://user-images.githubusercontent.com/1914256/66757989-09ecb380-eea6-11e9-9300-e9ee62c14a1a.png)
+  3) activate the policy (this means that you will see the prometheus rule activated)   
 Policy is activated automatically upon the NS deployment. 
-Alternatively steps i and ii can be executed via the execution of the following [robot test](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/test_industrial_pilot_reconfiguration.robot)
-  3) then we should somehow trigger the ip0 metric to more than 0  
+Alternatively steps 1 to 3 can be executed via the execution of the following [robot test](https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/sdk-projects/tng-smpilot-ns2-k8s-eids/policies/test_industrial_pilot_reconfiguration.robot)
+  4) then we should somehow trigger the ip0 metric to more than 0  
 This can be done by getting connected at msf-vnf1 external ip : `smbclient -L <external-IP> ` 
-  4) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub  
+  5) the prometheus rule will be fired and monitoring manager will send the alert to pub/sub  
 ![Screenshot_20191014_170231](https://user-images.githubusercontent.com/1914256/66757297-88485600-eea4-11e9-85ba-6325967c9b6f.png)
-  5) policy reads the alert and creates the following alert action   
+  6) policy reads the alert and creates the following alert action   
 you should be able to see the policy alert action at the [portal](https://pre-int-sp-ath.5gtango.eu/service-platform/policies/generated-actions)   
 you can also check the payload in the pub/sub logs to confirm the triggering worked
 ```
