@@ -2,7 +2,7 @@
 
 **NS2 + IDS artifacts:**
 
-* [Wiki page on IDS deployment](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/IDS-deployment)
+* [Wiki page on IDS deployment and triggering an alarm](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/IDS-deployment)
 * [K8s descriptors](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/k8s/ns2-e-ids-v2)
 * [5GTANGO descriptors and project](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/sdk-projects/tng-smpilot-ns2-k8s-eids)
 * [CNF Docker image implementations](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/vnfs/ids-selk)
