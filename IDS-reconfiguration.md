@@ -27,11 +27,14 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
 
    When an alarm is triggered, the metric `ip0` changes from 0 to some positive number for around 20s.
 
-3. **Tested & confirmed**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
+3. **Tested & WIP**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
+
+   *Policy manager needs more testing and probably fixes: Reconfig requests are sometimes not sent out after an alert. Sometimes multiple times. Also requests not formatted correctly. Example message: http://logs.sonata-nfv.eu/messages/graylog_65/c849a8c0-eff4-11e9-a4e4-0242ac130004*
 
 4. **WIP**: The SLM contacts the SSM, which sends back the reconfiguration payload, which is send via the FLM to the FSM of the MDC container.
 
    *Need to implement SSM. See details here https://github.com/sonata-nfv/tng-industrial-pilot/wiki/FSM-SSM-Development*
+   *Basically need to overwrite this function: https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/ssms/ns2-ssm/ns2/ns2.py#L143*
 
 5. **WIP**: The FSM requests the MANO to restart the MDC container with a new environmental variable, which reconfigures the connection of the MDC from the old NS1 to the quarantine NS1 instance.
    *Need to test FSM*
@@ -89,6 +92,45 @@ reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: 602c67d2-4080-436b-95e7
 You can check the graylogs of the tng-policy-mngr at  http://logs.sonata-nfv.eu putting as search options: 
 ``` source:pre-int-sp-ath AND container_name:tng-policy-mngr AND message:reconfiguration*``` 
 
+### SSM/FSM
+
+* Policy manager triggers `reconfiguration_event` of SSM and SSM triggers `reconfiguration_event` of FSM
+* Need to overwrite the corresponding functions in the SSM/FSM code to return the correct response
+
+#### FSM
+
+* The incoming `content` argument looks like this: https://github.com/sonata-nfv/tng-sdk-sm/blob/master/src/tngsdksm/examples/payloads/fsm/configure_event.yml
+
+#### SSM
+
+* The incoming `content` argument can be used to extract VNFR IDs is of this format:  https://github.com/sonata-nfv/tng-sdk-sm/blob/master/src/tngsdksm/examples/payloads/ssm/configure_event.yml#L101
+
+* The `response` dict to return should have the following format, but as Python dict
+
+  ```
+  ---
+  vnf:
+  - configure:
+       payload: 
+         message: 'alert 1'
+       trigger: True
+    id: <uuid of the vnf instance that the fsm is associated to>
+  - configure:
+      trigger: False
+    id: <uuid of the vnf instance that doesn't need reconfiguration>
+  - configure:
+      trigger: False
+    id: <uuid of the vnf instance that doesn't need reconfiguration>
+  ```
+
+#### Testing
+
+* First test locally using `tng-sdk-sm`: https://github.com/sonata-nfv/tng-sdk-sm/wiki/Usage#subcommand-execute
+* Afterwards, when SSM/FSM image is built and on Dockerhub & NSD/VNFD is adjusted to deploy SSM/FSM on instantiation, then instantiate service. Trigger reconfiguration either via policy manager or manually via MANO API. Check logs to see if it worked.
+* To trigger reconfiguration via the MANO use the broker GUI: http://pre-int-sp-ath.5gtango.eu:15672/#/exchanges/%2F/son-kernel
+  Set properties routing key and `reply_to` to `service.instance.reconfigure` and `correlation_id` to any valid UUID and payload as in screenshot below
+  ![trigger_reconfig](https://files.gitter.im/tsoenen/IuNv/Screenshot-from-2019-10-16-16-26-12.png)
+
 ### Other
 
 * Prometheus with monitoring metric `ip0` : http://pre-int-sp-ath.5gtango.eu:9090/graph?g0.range_input=1h&g0.expr=ip0&g0.tab=0
@@ -102,3 +144,5 @@ You can check the graylogs of the tng-policy-mngr at  http://logs.sonata-nfv.eu 
   ```
   kubectl get pods --all-namespaces -o=custom-columns=NameSpace:.metadata.namespace,NAME:.metadata.name,CONTAINERS:.spec.containers[*].name
   ```
+
+* 
