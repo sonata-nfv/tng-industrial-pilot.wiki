@@ -27,9 +27,7 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
 
    When an alarm is triggered, the metric `ip0` changes from 0 to some positive number for around 20s.
 
-3. **Tested**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
-
-   *Seems to work, but a couple more tests to confirm the whole policy workflow would help (see steps below).*
+3. **Tested & confirmed**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
 
 4. **WIP**: The SLM contacts the SSM, which sends back the reconfiguration payload, which is send via the FLM to the FSM of the MDC container.
 
@@ -89,7 +87,7 @@ reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: 602c67d2-4080-436b-95e7
 ```
 
 You can check the graylogs of the tng-policy-mngr at  http://logs.sonata-nfv.eu putting as search options: 
-``` source:pre-int-sp-ath AND container_name:tng-policy-mngr``` 
+``` source:pre-int-sp-ath AND container_name:tng-policy-mngr AND message:reconfiguration*``` 
 
 ### Other
 
