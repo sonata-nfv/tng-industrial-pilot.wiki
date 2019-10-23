@@ -27,17 +27,21 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
 
    When an alarm is triggered, the metric `ip0` changes from 0 to some positive number for around 20s.
 
-3. **Tested & WIP**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
+3. **Tested & Not working consistently**: The policy manager picks up the change in the specified custom metric and triggers a reconfiguration request for the SLM. This request also contains the service ID since the policy is bound to the corresponding service instance.
 
-   *Policy manager needs more testing and probably fixes: Reconfig requests are sometimes not sent out after an alert. Sometimes multiple times. Also requests not formatted correctly. Example message: http://logs.sonata-nfv.eu/messages/graylog_65/c849a8c0-eff4-11e9-a4e4-0242ac130004*
+   *Open issues:*
 
-4. **WIP**: The SLM contacts the SSM, which sends back the reconfiguration payload, which is send via the FLM to the FSM of the MDC container.
+   * Policy manager needs more testing and probably fixes for higher robustness: Reconfig requests are sometimes not sent out after an alert. Sometimes multiple times. Also requests not formatted correctly. Example message: http://logs.sonata-nfv.eu/messages/graylog_65/c849a8c0-eff4-11e9-a4e4-0242ac130004
 
-   *Need to implement SSM. See details here https://github.com/sonata-nfv/tng-industrial-pilot/wiki/FSM-SSM-Development*
-   *Basically need to overwrite this function: https://github.com/sonata-nfv/tng-industrial-pilot/blob/master/ssms/ns2-ssm/ns2/ns2.py#L143*
+4. **Tested & confirmed**: The SLM contacts the SSM, which sends back the reconfiguration payload, which is send via the FLM to the FSM of the MDC container.
 
-5. **WIP**: The FSM requests the MANO to restart the MDC container with a new environmental variable, which reconfigures the connection of the MDC from the old NS1 to the quarantine NS1 instance.
-   *Need to test FSM*
+5. **Tested & confirmed:** The FSM requests the MANO to restart the MDC container with a new environmental variable, which should reconfigure the connection of the MDC from the old NS1 to the quarantine NS1 instance.
+
+6. **WIP:** After the FSM's response the MDC pod is restarted with a new env var and the IMMS traffic should stop arriving in the old NS1 and start arriving in the quarantine NS1.
+   *Open issues*:
+
+   * Reconfiguration and restart of pod works. Env var is set correctly. Traffic stops arriving in old NS1
+   * But: Traffic doesn't arrive correctly in quarantine NS1 either.
 
 ## Useful info
 
@@ -91,6 +95,9 @@ reconfiguration_payload: {vnf_name: lhc-vnf2, vnfd_uuid: 602c67d2-4080-436b-95e7
 
 You can check the graylogs of the tng-policy-mngr at  http://logs.sonata-nfv.eu putting as search options: 
 ``` source:pre-int-sp-ath AND container_name:tng-policy-mngr AND message:reconfiguration*``` 
+
+8. Alternatively/Additionally, start creating a trace log of the broker messages on http://int-sp-ath.5gtango.eu:15672/#/traces
+   ![trace_steps](https://files.gitter.im/sonata-nfv/industrial-pilot/hKPY/Screenshot_20191017_152151.png)
 
 ### SSM/FSM
 
