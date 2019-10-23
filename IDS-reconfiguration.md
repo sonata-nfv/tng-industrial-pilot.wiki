@@ -41,7 +41,7 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
    *Open issues*:
 
    * Reconfiguration and restart of pod works. Env var is set correctly. Traffic stops arriving in old NS1
-   * But: Traffic doesn't arrive correctly in quarantine NS1 either.
+   * But: Traffic doesn't arrive correctly in quarantine NS1 either. See https://github.com/sonata-nfv/tng-industrial-pilot/issues/257
 
 ## Useful info
 
