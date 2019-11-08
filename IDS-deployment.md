@@ -155,7 +155,8 @@ NS2 needs to be instantiated using instantiation parameters that set the connect
 
   ```bash
   # run from within the sdk-projects directory
-  tng-cli service -i <ns2_service_uuid> --params_file inst_params_ns2.yml
+  # -n specifies the instance name and can be set to whatever (or omitted)
+  tng-cli service -n sm-ns2 --params_file inst_params_ns2.yml -i <ns2_service_uuid>
   ```
 
 The NS2 service should be running after a few moments.
