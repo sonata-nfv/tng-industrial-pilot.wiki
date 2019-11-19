@@ -89,6 +89,7 @@ Those are the initial notes made during testing:
 
 * Environment 1: http://pre-int-sp-ath.5gtango.eu
 * Environment 2: http://int-sp-ath.5gtango.eu
+* Environment 3: http://sta-sp-ave-2.5gtango.eu
 * SP dashboard: https://pre-int-sp-ath.5gtango.eu/
 * Logs:  [http://logs.sonata-nfv.eu](http://logs.sonata-nfv.eu/) 
 	* Search platform: `source:pre-int-sp-ath`
