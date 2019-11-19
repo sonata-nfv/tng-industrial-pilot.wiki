@@ -113,13 +113,46 @@ Instantiate using dashboard and names `sm-test-ns1-1` and `sm-test-ns2-1`.
 
 #### Check logs:
 
+Helpful query patterns:
+```
+source:pre-int-sp-ath
+
+source:pre-int-sp-ath && ssm
+
+source:pre-int-sp-ath && container_name:tng-ssm-industry-pilot-ns2cd87b665-2aef-4dce-be2b-80b08f643bc0
+```
 
 #### Check the SMP-CC server:
 
+The SMP-CC server provides a REST API to check the registration status of the SSMs:
+
+```sh
+# get status of all registered SSMs
+curl -X GET fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus
+
+# response:
+{}  # = no SSM registered
+
+# response:
+{
+    "ecab541d-89de-42a5-b880-46e9ed47a9fd": {
+        "uuid": "ecab541d-89de-42a5-b880-46e9ed47a9fd",
+        "name": "eu.5gtango.test-nsid1v.0.1",
+        "status": "running",
+        "time_created": 1574171248,
+        "time_updated": 1574171248,
+        "changed": false,
+        "quarantaine": false
+    }
+}
+```
 
 #### Manually trigger quarantaine using SMP-CC:
 
-
+```sh
+# set the quarantaine state:
+curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=1
+```
 
 
 
