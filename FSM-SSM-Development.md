@@ -25,57 +25,6 @@ Responsible: Manuel (UPB)
 
 * [#237 SMP-CCS development](https://github.com/sonata-nfv/tng-industrial-pilot/issues/237)
 
-## Prototype Development
-The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
-
-Code locations:
-* [fsms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/fsms)
-* [ssms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/ssms)
-* [tools/smp-ccs](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31/tools/smp-ccs)
-
-### Development/local testing
-```sh
-cd fsms
-# build the container locally
-./build.sh
-# run the container locally
-docker run -it --rm sonatanfv/sonfsmindustry-pilotmdc-vnf1:latest      
-```
-
-
-### Deploying/testing the FSM
-
-Those are the initial notes made during testing:
-
-* Environment 1: http://pre-int-sp-ath.5gtango.eu
-* Environment 2: http://int-sp-ath.5gtango.eu
-* SP dashboard: https://pre-int-sp-ath.5gtango.eu/
-* Logs:  [http://logs.sonata-nfv.eu](http://logs.sonata-nfv.eu/) 
-	* Search platform: `source:pre-int-sp-ath`
-	* Search FSM container: `source:pre-int-sp-ath && container_name:sonfsm*`
-
-Workflow:
-```sh
-# set target platform
-export SP_PATH=http://pre-int-sp-ath.5gtango.eu
-
-# package
-cd sdk-projects
-./pack.sh
-
-# on-board
-tng-cli package -u eu.5gtango.tng-smpilot-ns1-k8s.0.1.tgo
-tng-cli package -u eu.5gtango.tng-smpilot-ns2-k8s.0.1.tgo
-tng-cli package -l
-```
-
-Instantiate using dashboard and names `sm-fsm-test-ns1-1` and `sm-fsm-test-ns2-1`.
-
-## Issues identified during testing
-
-- Issue01: -
-
-
 ## SM pilot command and control server (SMP-CCS)
 
 This small auxiliary component intents to solve the problem that FSMs are not reachable from the outside making it hard to trigger manual reconfigurations, e.g., from the FMP. The idea is to run this small component next to the FMP. The FMP could access it using a REST API provided by the SDMP-CC. The FSM in turn connects to the SMP-CCS and opens a gRPC server stream connection. Using the the SMP-CCS can trigger actions in the FSM whenever it wants, still the FSM needs not to be reachable from outside. The only assumption here is that the FSM can reach the SMP-CCS, which can easily be realised, e.g., by hosting the SMP-CCS in the public Internet.
@@ -120,3 +69,58 @@ Planned design:
                     + - - - - - - - - - - - - - - - - - - - +
                                     {private}
 ```
+
+
+## Prototype Development
+The development takes mainly place in branch [`feature-31`](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31) of Manuel's fork of the industry pilot wiki.
+
+Code locations:
+* [fsms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/fsms)
+* [ssms](https://github.com/sonata-nfv/tng-industrial-pilot/tree/master/ssms)
+* [tools/smp-ccs](https://github.com/mpeuster/tng-industrial-pilot/tree/feature-31/tools/smp-ccs)
+
+### Development/local testing
+
+See the README files in the ssms/ folder and the tools/smpcc folder to get instructions for local testing.
+
+### Deploying/testing 
+
+Those are the initial notes made during testing:
+
+* Environment 1: http://pre-int-sp-ath.5gtango.eu
+* Environment 2: http://int-sp-ath.5gtango.eu
+* SP dashboard: https://pre-int-sp-ath.5gtango.eu/
+* Logs:  [http://logs.sonata-nfv.eu](http://logs.sonata-nfv.eu/) 
+	* Search platform: `source:pre-int-sp-ath`
+	* Search FSM container: `source:pre-int-sp-ath && container_name:sonfsm*`
+
+#### Workflow:
+
+```sh
+# set target platform
+export SP_PATH=http://pre-int-sp-ath.5gtango.eu
+
+# package
+cd sdk-projects
+./pack.sh
+
+# on-board (attention check that correct files are used)
+tng-cli package -u eu.5gtango.tng-smpilot-ns1-k8s.0.8.tgo
+tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.8.tgo
+tng-cli package -l
+```
+Instantiate using dashboard and names `sm-test-ns1-1` and `sm-test-ns2-1`.
+
+#### Check logs:
+
+
+#### Check the SMP-CC server:
+
+
+#### Manually trigger quarantaine using SMP-CC:
+
+
+
+
+
+
