@@ -76,7 +76,7 @@ Now, what you would do to connect a new machine in the machine park
 
     ```bash
     # use -w is for watching the request (leads to blocking until service is running)
-    tng-cli service -i <ns2_service_uuid> --params_file inst_params_ns2.yml
+    tng-cli service -n sm-ns2 --params_file inst_params_ns2.yml -i <ns2_service_uuid>
     ```
 
 ### Start the digital twin
@@ -86,7 +86,7 @@ The digital twin runs, similar to a real manufacturing machine, outside the Kube
 It connects to the MDC's Samba file share, which is exposed via a `LoadBalancer` service. The LB's *external* IP has to be passed to the DT via its variable `DT_EM63_SHARE_HOST` when starting it (example here: `10.200.16.20`):
 
 ```bash
-sudo docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST=10.200.16.20 sonatanfv/vnf-dt:latest
+docker run -d --rm --privileged -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST=10.200.16.20 sonatanfv/vnf-dt:latest
 ```
 
 ## Access the service
