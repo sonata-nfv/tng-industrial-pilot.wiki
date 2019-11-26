@@ -109,8 +109,12 @@ cd sdk-projects
 tng-cli package -u eu.5gtango.tng-smpilot-ns1-k8s.0.8.tgo
 tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.8.tgo
 tng-cli package -l
+
+
+# instantiate (with parameters for NS2)
+tng-cli service -n test1-sm-ns1 -i <ns1_service_uuid_from_portal>
+tng-cli service -n test1-sm-ns2 --params_file inst_params_ns2.yml -i <ns2_service_uuid_from_portal>
 ```
-Instantiate using dashboard and names `sm-test-ns1-1` and `sm-test-ns2-1`.
 
 #### Check logs:
 
