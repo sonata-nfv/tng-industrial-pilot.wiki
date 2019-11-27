@@ -62,12 +62,9 @@ $ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages
 NS2 needs to be instantiated using instantiation parameters that set the connection to NS1 and that configure the IDS rules. This is currently only possible with `tng-cli`, not with the portal.
 
 * Locally open `sdk-projects/inst_params_ns2.yml` and set all parameters to the desired values. 
-
-  * In particular, you can specify the allowed `user` and `hostname` of the machine that is allowed to connect to the MDC without raising an alarm.
-  * Also set the `MQTT_BROKER_HOST` to the floating IP of NS1
+  * Set the `MQTT_BROKER_HOST` to the floating IP of NS1
   * In case of an intrusion, the MDC is reconfigured and sends traffic to an quarantine instance of NS1 with the IP address specified in `QUARANTINE_MQTT_BROKER_HOST`.
-
-* **Important**: Specify the user and hostname in CAPITAL LETTERS, otherwise it will currently not work. Background: Samba converts user and hostname to capitals before comparing them against the filter.
+  * The default username and hostname of the IMMS are `Alice` and `IMMS`, which are configured by default. So you do not need to change them. (If you do, always specify the hostname in CAPITAL LETTERS. Background: Samba converts user and hostname to capitals before comparing them against the filter.)
 
 * Get the service UUID of the on-boarded NS2 from the portal by clicking on the service name. The UUID is displayed in the top left corner.
 
@@ -95,6 +92,11 @@ The NS2 service should be running after a few moments.
   * If the `user` and `hostname` do not match the allowed one specified during instantiation, this should trigger an alarm that is logged and visible in Kibana.
   * If both `user` and `hostname` match, no alarm/log should be visible
   * With the `-U` flag, you can define a different user for smb
+* You can also trigger an alarm by connecting an IMMS that doesn't match the username and hostname. Eg:
+
+```bash
+docker run -d --rm -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST=<NS2-MDC-floating-IP> -e DT_EM63_USERNAME=Eve sonatanfv/vnf-dt:latest
+```
 
 Alternatively, you can manually trigger a reconfiguration without any intrusion: https://github.com/sonata-nfv/tng-industrial-pilot/wiki/FSM-SSM-Development
 
