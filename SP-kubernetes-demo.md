@@ -89,6 +89,12 @@ It connects to the MDC's Samba file share, which is exposed via a `LoadBalancer`
 docker run -d --rm -p 15001:15001 --name vnf-dt -e DT_EM63_SHARE_HOST=10.200.16.20 sonatanfv/vnf-dt:latest
 ```
 
+Optionally, the DT Python script can be executed directly, without Docker. This requires a) having all requirements in `requirements.txt` installed and b) set the env var `DT_EM63_SHARE_HOST` before. Then you can run the script with:
+
+```bash
+python IMMS_APP.py --autostart
+```
+
 ## Access the service
 
 ### Check Prometheus dashboard again
