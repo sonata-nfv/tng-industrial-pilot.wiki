@@ -13,8 +13,90 @@ The goal now is to add a security barrier to NS2 in order to be able to identify
 
 The extended NS2 offers two ways of deployment:
 
-* a K8s deployment directory for manual deployment to a k8s cluster
 * a TNG package for SP onboarding and deployment
+* a K8s deployment directory for manual deployment to a k8s cluster
+
+## Deployment and on-boarding on Tango SP
+
+### Packaging
+
+Package NS2 with the IDS (requires [`tng-sdk-package`](https://github.com/sonata-nfv/tng-sdk-package) to be installed):
+
+```bash
+cd tng-industrial-pilot/sdk-projects
+tng-pkg -p tng-smpilot-ns2-k8s-eids
+```
+
+If it fails, it's probably due to errors in the validation. You can check these again separately: 
+
+```bash
+tng-validate --project tng-smpilot-ns2-k8s-eids
+```
+
+If needed validation can be skipped with:
+
+```bash
+tng-pkg --skip-validation -p tng-smpilot-ns2-k8s-eids
+```
+
+### On-boarding
+
+```bash
+$ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo
+```
+
+Onboard the package alternative
+
+```bash
+$ curl -X POST http://int-sp-ath.5gtango.eu:32002/api/v3/packages -F "package=@./eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo" -vvv -H 'content-type:multipart/form-data'
+```
+
+You can confirm that the '.tgo' package is onboarded to the SP with:
+
+```bash
+$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages
+```
+
+### Instantiation
+
+NS2 needs to be instantiated using instantiation parameters that set the connection to NS1 and that configure the IDS rules. This is currently only possible with `tng-cli`, not with the portal.
+
+* Locally open `sdk-projects/inst_params_ns2.yml` and set all parameters to the desired values. 
+
+  * In particular, you can specify the allowed `user` and `hostname` of the machine that is allowed to connect to the MDC without raising an alarm.
+  * Also set the `MQTT_BROKER_HOST` to the floating IP of NS1
+  * In case of an intrusion, the MDC is reconfigured and sends traffic to an quarantine instance of NS1 with the IP address specified in `QUARANTINE_MQTT_BROKER_HOST`.
+
+* **Important**: Specify the user and hostname in CAPITAL LETTERS, otherwise it will currently not work. Background: Samba converts user and hostname to capitals before comparing them against the filter.
+
+* Get the service UUID of the on-boarded NS2 from the portal by clicking on the service name. The UUID is displayed in the top left corner.
+
+* Instantiate NS2 with the instantiation parameters:
+
+  ```bash
+  # run from within the sdk-projects directory
+  # -n specifies the instance name and can be set to whatever (or omitted)
+  tng-cli service -n sm-ns2 --params_file inst_params_ns2.yml -i <ns2_service_uuid>
+  ```
+
+The NS2 service should be running after a few moments.
+
+### Accessing the Kibana Dashboard
+
+* Get the external IP address of Kibana with the SP (Open the instance and extend the k-vnf4 riter -> External_IP)
+* Kibana is set to its default port 5601, so you can access Kibana with your browser <external-ip:5601>.
+
+* Initially the logs should be empty since no alarm was detected yet
+
+### Trigger an alarm
+
+* Get the floating IP of the NS2 MDC through the portal by clicking the NS2 instance and there on the "msf-vnf1" CDU
+* Use `smbclient -L <external-IP> ` to connect to the MDC. 
+  * If the `user` and `hostname` do not match the allowed one specified during instantiation, this should trigger an alarm that is logged and visible in Kibana.
+  * If both `user` and `hostname` match, no alarm/log should be visible
+  * With the `-U` flag, you can define a different user for smb
+
+Alternatively, you can manually trigger a reconfiguration without any intrusion: https://github.com/sonata-nfv/tng-industrial-pilot/wiki/FSM-SSM-Development
 
 ## Manual deployment to a k8s cluster
 
@@ -101,77 +183,3 @@ Trigger alarm:
 * On machine with allowed `user` and `hostname` do `smbclient -L <external-IP-of-mdc>`. This should be fine and not trigger an alarm. `smbclient` will ask for a password, which you can leave blank.
 * Try the same thing on a machine with a different `user` or `hostname`. Now an alarm should be triggered and an entry should be visible in the Kibana logs
 
-## Deployment and on-boarding on Tango SP
-
-### Packaging
-
-Package NS2 with the IDS (requires [`tng-sdk-package`](https://github.com/sonata-nfv/tng-sdk-package) to be installed):
-
-```bash
-cd tng-industrial-pilot/sdk-projects
-tng-pkg -p tng-smpilot-ns2-k8s-eids
-```
-
-If it fails, it's probably due to errors in the validation. You can check these again separately: 
-
-```bash
-tng-validate --project tng-smpilot-ns2-k8s-eids
-```
-If needed validation can be skipped with:
-
-```bash
-tng-pkg --skip-validation -p tng-smpilot-ns2-k8s-eids
-```
-
-### On-boarding
-
-```bash
-$ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo
-```
-
-Onboard the package alternative
-
-```bash
-$ curl -X POST http://int-sp-ath.5gtango.eu:32002/api/v3/packages -F "package=@./eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.4.tgo" -vvv -H 'content-type:multipart/form-data'
-```
-
-You can confirm that the '.tgo' package is onboarded to the SP with:
-
-```bash
-$ curl  http://int-sp-ath.5gtango.eu:32002/api/v3/packages
-```
-
-### Instantiation
-
-NS2 needs to be instantiated using instantiation parameters that set the connection to NS1 and that configure the IDS rules. This is currently only possible with `tng-cli`, not with the portal.
-
-* Locally open `sdk-projects/inst_params_ns2.yml` and set all parameters to the desired values. In particular, you can specify the allowed `user` and `hostname` of the machine that is allowed to connect to the MDC without raising an alarm.
-  
-* **Important**: Specify the user and hostname in CAPITAL LETTERS, otherwise it will currently not work. Background: Samba converts user and hostname to capitals before comparing them against the filter.
-  
-* Get the service UUID of the on-boarded NS2 from the portal by clicking on the service name. The UUID is displayed in the top left corner.
-
-* Instantiate NS2 with the instantiation parameters:
-
-  ```bash
-  # run from within the sdk-projects directory
-  # -n specifies the instance name and can be set to whatever (or omitted)
-  tng-cli service -n sm-ns2 --params_file inst_params_ns2.yml -i <ns2_service_uuid>
-  ```
-
-The NS2 service should be running after a few moments.
-
-### Accessing the Kibana Dashboard
-
-* Get the external IP address of Kibana with the SP (Open the instance and extend the k-vnf4 riter -> External_IP)
-* Kibana is set to its default port 5601, so you can access Kibana with your browser <external-ip:5601>.
-
-* Initially the logs should be empty since no alarm was detected yet
-
-### Trigger an alarm
-
-* Get the floating IP of the NS2 MDC through the portal by clicking the NS2 instance and there on the "msf-vnf1" CDU
-* Use `smbclient -L <external-IP> ` to connect to the MDC. 
-  * If the `user` and `hostname` do not match the allowed one specified during instantiation, this should trigger an alarm that is logged and visible in Kibana.
-  * If both `user` and `hostname` match, no alarm/log should be visible
-  * With the `-U` flag, you can define a different user for smb

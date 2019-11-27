@@ -37,11 +37,7 @@ Alternatively, the reconfiguration may also be triggered manually from the FMP/S
 
 5. **Tested & confirmed:** The FSM requests the MANO to restart the MDC container with a new environmental variable, which should reconfigure the connection of the MDC from the old NS1 to the quarantine NS1 instance.
 
-6. **WIP:** After the FSM's response the MDC pod is restarted with a new env var and the IMMS traffic should stop arriving in the old NS1 and start arriving in the quarantine NS1.
-   *Open issues*:
-
-   * Reconfiguration and restart of pod works. Env var is set correctly. Traffic stops arriving in old NS1
-   * But: Traffic doesn't arrive correctly in quarantine NS1 either. See https://github.com/sonata-nfv/tng-industrial-pilot/issues/257
+6. **Tested & confirmed:** After the FSM's response the MDC pod is restarted with a new env var and the IMMS traffic should stop arriving in the old NS1 and start arriving in the quarantine NS1.
 
 ## Useful info
 
