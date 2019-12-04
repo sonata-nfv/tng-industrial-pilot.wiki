@@ -1,5 +1,6 @@
 # Weekly pilot testing
 
+This page describes the steps of the **weekly manual testing performed by UPB every Wednesday at 9:30am** (just before the weekly call). If you are interested to join us, please talk to Stefan or Manuel.
 
 ## Pointers
 * [Repository](https://github.com/sonata-nfv/tng-industrial-pilot)
