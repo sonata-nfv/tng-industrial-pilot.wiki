@@ -2,7 +2,7 @@ Welcome to the tng-industrial-pilot wiki!
 
 ## Testing
 
-* [Official testing walkthrough for the weekly pilot tests](Testing)
+* [Official testing walkthrough for the weekly pilot demo tests](Testing)
 
 ## Documentation
 Research:
