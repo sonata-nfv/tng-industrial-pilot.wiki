@@ -1,5 +1,5 @@
 # Weekly pilot testing
-#5gtango/pilot
+
 
 ## Pointers
 * [Repository](https://github.com/sonata-nfv/tng-industrial-pilot)
