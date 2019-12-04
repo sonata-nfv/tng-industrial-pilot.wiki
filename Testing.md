@@ -13,7 +13,7 @@
 ---
 
 ## Walkthrough
-### Setup
+### 1. Setup
 #### Terminal to monitor SMP-CC
 ```sh
 watch curl -X GET fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus
@@ -31,7 +31,7 @@ source:int-sp-ath AND container_name:tng-fsm-*
 #### SONATA SP Dashboard
 * Open [Dashboard](https://int-sp-ath.5gtango.eu)
 
-### Package and On-board
+### 2. Package and On-board
 ```sh
 # package latest
 cd tng-industry-pilot/sdk-projects
@@ -49,7 +49,7 @@ tng-cli package -u eu.5gtango.tng-smp-ns2-k8s-mdc-eids.0.9.tgo
 tng-cli service --descriptor  
 ```
 
-### Prepare and upload the policy (if not already there)
+### 3. Prepare and upload the policy (if not already there)
 * Policy file:  `tng-industry-pilot/policies/industrial-pilot-Security-Policy.json`
 * Update policy file to match latest NS2 which was just on-boarded (`vendor.name.version`)
 * Upload with:
@@ -63,7 +63,7 @@ tng-cli policy -g <uuid_retruned_after_uplaod>
 * Check: Portal -> SP -> Policies -> Runtime Policies
 * Set policy as `Default` by hitting the `red circle` next to the policy in the portal
 
-### Instantiate
+### 4. Instantiate
 1. Instantiate NS1
 ```sh
 # production NS1
@@ -88,7 +88,7 @@ SMB_CLIENT_NAME: IMMS  # don't change
 tng-cli service -n sm-test-ns2 --params_file inst_params_ns2.yml -i <ns2_service_uuid>
 ```
 
-### Enable IMMS an check that traffic arrives in EAE
+### 5. Enable IMMS an check that traffic arrives in EAE
 Do the following on a machine connected to the VPN. You need to get the IP of the MDC CNF from the portal (`sm-test-ns2` -> `msf-vnf1` -> `FloatingIP`).
 ```sh
 # pull IMMS image
@@ -111,7 +111,7 @@ Check if traffic arrives in quarantine service:
 * Top left -> Home Dropdown -> `Manufacturing Edge Analytics`
 * Dashboard should show up with NO traffic arriving
 
-### Manually trigger intrusion
+### 6. Manually trigger intrusion
 From any machine connected to the VPN:
 ```sh
 curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=1
@@ -124,13 +124,13 @@ INFO:fsm-mdc:Response to request generated:{'envs': [{'cdu_id': 'cdu01-76b084df-
 ```
 * Check the two Grafana dashboard. Traffic should now arrive in quarantine dashboard.
 
-### Reset intrusion
+### 7. Reset intrusion
 ```sh
 curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=0
 ```
 * Check again the logs and Grafana.
 
-### Automatic trigger of intrusion
+### 8. Automatic trigger of intrusion
 1. Open Prometheus to see if policy becomes active (http://int-sp-ath.5gtango.eu:9090/graph)
 	* Click `Alerts` there should be an list entry like `lhc_vnf2_cdu02_ip0_greater0_7bfa2e2c` which was dynamically created by the policy. (green = not triggered yet)
 2. Trigger the intrusion (from any machine connected to the VPN):
