@@ -1,5 +1,10 @@
 Welcome to the tng-industrial-pilot wiki!
 
+## Testing
+
+* [Official testing walkthrough for the weekly pilot tests](Testing)
+
+## Documentation
 Research:
 
 * [Benchmarking and Profiling of the Industrial Pilot](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Benchmarking-and-Profiling)
