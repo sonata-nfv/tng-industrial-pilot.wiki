@@ -36,7 +36,7 @@ One container for connecting VPN and one for receiving glasses data. Can then be
 # pull image
 docker pull sonatanfv/vnf-proxyvpn:latest
 # run in privileged mode to enable tunneling
-docker run --rm -p 3128:3128 -p 1194:1194 --privileged --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
+docker run -d --rm -p 3128:3128 -p 1194:1194 --privileged --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
 ```
 
 2. Check the connection using `curl` with the Proxy:
