@@ -30,7 +30,7 @@ One container for connecting VPN and one for receiving glasses data. Can then be
 
 ## Steps
 
-Build and run the Docker images:
+1. Build and run the Docker images:
 
 ```
 # pull image
@@ -38,3 +38,15 @@ docker pull sonatanfv/vnf-proxyvpn:latest
 # run in privileged mode to enable tunneling
 docker run --rm -p 3128:3128 -p 1194:1194 --privileged --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
 ```
+
+2. Check the connection using `curl` with the Proxy:
+
+```
+curl --proxy ??? ifconfig.me
+```
+
+This should show the IP address of the VPN server, which is ???, not your local IP address.
+
+3. Test with Skype
+
+TODO
