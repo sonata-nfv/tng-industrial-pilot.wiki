@@ -17,7 +17,7 @@ This page describes the steps of the **weekly manual testing performed by UPB ev
 ### 1. Setup
 #### Terminal to monitor SMP-CC
 ```sh
-watch curl -X GET fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus
+watch curl -X GET fgcn-tango-smp-ctrl.cs.upb.de/api/v1/ssmstatus
 ```
 
 #### Logging
@@ -115,7 +115,7 @@ Check if traffic arrives in quarantine service:
 ### 6. Manually trigger intrusion
 From any machine connected to the VPN:
 ```sh
-curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=1
+curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=1
 ```
 
 * Check Graylog using `source:int-sp-ath AND source:int-sp-ath AND container_name:tng-fsm-*`
@@ -127,7 +127,7 @@ INFO:fsm-mdc:Response to request generated:{'envs': [{'cdu_id': 'cdu01-76b084df-
 
 ### 7. Reset intrusion
 ```sh
-curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=0
+curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=0
 ```
 * Check again the logs and Grafana.
 
