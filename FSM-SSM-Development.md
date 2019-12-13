@@ -36,10 +36,10 @@ The SMP-CC is deployed at UPB's premises and reachable from the Internet:
 
 * Host: fgcn-tango-smp-ctrl.cs.upb.de
 * gRPC: 9012/TCP
-* REST: 9011/TCP
+* REST: 80/TCP
 
 ```
-curl -X GET fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus
+curl -X GET fgcn-tango-smp-ctrl.cs.upb.de/api/v1/ssmstatus
 ```
 Planned design:
 
@@ -133,7 +133,7 @@ The SMP-CC server provides a REST API to check the registration status of the SS
 
 ```sh
 # get status of all registered SSMs
-curl -X GET fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus
+curl -X GET fgcn-tango-smp-ctrl.cs.upb.de/api/v1/ssmstatus
 
 # response:
 {}  # = no SSM registered
@@ -156,7 +156,7 @@ curl -X GET fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus
 
 ```sh
 # set the quarantaine state:
-curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de:9011/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=1
+curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de/api/v1/ssmstatus -d uuid=<put_the_service_instance_uuid_here> -d quarantaine=1
 ```
 
 
