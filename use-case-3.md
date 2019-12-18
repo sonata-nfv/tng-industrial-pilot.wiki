@@ -73,7 +73,7 @@ Then do a `curl` using the container as proxy:
 curl --proxy 172.17.0.1:3128 ifconfig.me
 ```
 
-This should show the IP address of the VPN server, which is 131.234.28.141, not your local IP address.
+This should show the IP address of the VPN server, which is `131.234.28.141`, not your local IP address.
 
 ### 4. Test with Skype
 
