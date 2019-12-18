@@ -6,33 +6,68 @@
 
 ## Scenario
 
-![2019-09-16_uc3](images/2019-09-16_uc3.jpg)
+![industry-pilot-ns3](images/industry-pilot-ns3.png)
 
-* Hololens used for remote maintenance (via sth like Skype) at Weidmüller
+* Hololens/Skype used for remote maintenance at Weidmüller
 * Connects via an access point to Weidmüller Kubernetes server
-* On the server, a VPN client is running as a CNF/Docker container on k8s
+* On the server, a proxy and VPN client is running as a CNF/Docker container on k8s
 * The VPN client connects to the VPN server, which is running on a VM at UPB
-* From there, the Hololens can access the Internet
+* The Hololense/Skype connects via the proxy and the VPN connection to the internet such that the traffic is isolated and secure
 
-Steps:
-* Using VM fgcn-tango-vpn as server and CA machine
-* Client in Kubernetes can be set up with script copied from here
-* Because there is a need for a firewall to be in place access can only be granted with SSH.
-* OpenVPN default port is 1194. This needs to be opened by the IMT.
-* The server is already set up
+## VPN Server
 
-## Steps
+* Using `fgcn-tango-vpn.cs.upb.de` as VPN server and CA machine
+* OpenVPN default port is 1194, which is open from the outside (not just within University network)
 
-1. Build and run the Docker images:
+### Server setup
+
+>  The server is already set up
+
+*Stefan: How did you set it up? We need to document everything to reproduce this use case later.*
+
+> * Client in Kubernetes can be set up with script copied from here
+> * Because there is a need for a firewall to be in place access can only be granted with SSH.
+
+*Stefan: What do you mean by that?*
+
+## Use Case Steps
+
+### 1. Build or pull the Docker image
+
+Option 1 (recommended): Pull the image from Docker hub
 
 ```
-# pull image
 docker pull sonatanfv/vnf-proxyvpn:latest
-# run in privileged mode to enable tunneling
+```
+
+Option 2: Build the image manually using the Dockerfile
+
+```
+cd vnfs
+./build_usecase3.sh
+```
+
+### 2. Start the Docker container
+
+Start the proxy and VPN client in a container. Needs privileged mode to enable tunneling.
+
+```
 docker run -d --rm -p 3128:3128 -p 1194:1194/udp --privileged --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
 ```
 
-2. Check the connection using `curl` with the Proxy (the IP 172.17.0.1 is the default network address of the docker network. Check the interface docker0 with ifconfig):
+### 3. Check the connection with curl
+
+First check the local IP address without the proxy and VPN connection:
+
+```
+curl ifconfig.me
+```
+
+This should return your local IP address.
+
+Then check the connection using `curl` with the Proxy. The proxy has port 3128. The IP of the Docker container is 172.17.0.1 by default network address of the docker network. To get the IP address, check the interface docker0 with ifconfig or do `docker-machine ip` when using Docker machine.
+
+Then do a `curl` using the container as proxy:
 
 ```
 curl --proxy 172.17.0.1:3128 ifconfig.me
@@ -40,6 +75,6 @@ curl --proxy 172.17.0.1:3128 ifconfig.me
 
 This should show the IP address of the VPN server, which is 131.234.28.141, not your local IP address.
 
-3. Test with Skype
+### 4. Test with Skype
 
 TODO
