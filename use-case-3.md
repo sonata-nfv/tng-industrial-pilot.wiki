@@ -21,6 +21,8 @@ TODO
 * http://www.dest-unreach.org/socat/doc/socat-tun.html
 * Simple, but probably slow
 
+### Preparation
+
 Build Docker image
 
 ```
@@ -28,16 +30,20 @@ cd vnfs
 ./build_usecase3.sh
 ```
 
+### Run container and connect
+
 Run container with Socat TUN server:
 
 ```
 docker run -d --rm -p 11443:11443 --privileged --name vnf-socat sonatanfv/vnf-socat:latest
 ```
 
-Connect to running container with Socat TUN client (on same machine):
+Connect to running container with Socat TUN client (on same machine). This will block. can be terminated with ctrl+c, which will also stop the docker container.
 
 ```
- sudo socat TCP:127.0.0.1:11443 TUN:192.168.255.2/24,up
+sudo socat TCP:127.0.0.1:11443 TUN:192.168.255.2/24,up
+# alternatively from another machine, replace 127.0.0.1 with the IP/DNS of the first machine, eg:
+sudo socat TCP:schneider-dev.cs.upb.de:11443 TUN:192.168.255.2/24,up
 ```
 
 Test the connection (on same machine, new terminal):
@@ -47,7 +53,60 @@ Test the connection (on same machine, new terminal):
 ping 192.168.255.1
 ```
 
-TODO: Configure routes to send all relevant traffic through the tunnel interface
+### Configure routes to send all relevant traffic through the tunnel
+
+https://how-to.fandom.com/wiki/How_to_set_up_a_NAT_router_on_a_Linux-based_computer
+
+https://www.revsys.com/writings/quicktips/nat.html
+
+#### At the client (the computer/access point of the Hololens)
+
+Use the server's tunnel interface (IP `192.168.255.1`) as default gateway for all Internet traffic:
+
+``` 
+# check existing routes
+route -n
+
+# add new default gw
+sudo route add default gw 192.168.255.1
+
+# check again that the new route is there
+route -n
+```
+
+####At the server (inside the Docker container)
+
+Ensure that [IP forwarding](https://linuxconfig.org/how-to-turn-on-off-ip-forwarding-in-linux) is enabled:
+
+```
+sysctl net.ipv4.ip_forward	# should be 1, not 0
+
+# else
+echo 1 > /proc/sys/net/ipv4/ip_forward
+```
+
+Share the Internet access from `eth0` through the tunnel interface `tun0` (NAT):
+
+```
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables -A FORWARD -i eth0 -o tun0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -i tun0 -o eth0 -j ACCEPT
+```
+
+#### FIXME!
+
+In theory this should now allow pinging any public IP address (eg `216.58.207.46` of Google) from the client via the tunnel through the server's internet access. Unfortunately, it doesn't work (for me).
+
+* I don't have Internet access anymore on the client. Pinging doesn't work.
+* During `ping`, the TX packet counter at the client increases, so the client configuration seems to work and send all traffic to the tunnel interface
+* But the RX packet count at the server does not increase. So the packets apparently don't even arrive at the server. Neither for public IPs nor for the IP of the server's tunnel interface.
+* Is it possible that the `sudo route add default gw 192.168.255.1` destroys the Internet connection over which the tunnel works such that the tunnel doesn't work anymore?
+
+#### Debugging
+
+* Try pinging each other and outside IP addresses. 
+* Use `watch ifconfig` to see if the packet counter is increasing and for which interface. 
+* The `tun0` interface only shows up in `ifconfig` after `socat` is started on both client and server.
 
 # Old VPN approach
 
