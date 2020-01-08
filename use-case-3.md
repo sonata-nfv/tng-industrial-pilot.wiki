@@ -4,7 +4,85 @@
 
 * Issue: https://github.com/sonata-nfv/tng-industrial-pilot/issues/29
 
-# New approach: Tunneling of all traffic
+# Proxy + VPN approach
+
+## Scenario
+
+![industry-pilot-ns3](images/industry-pilot-ns3.png)
+
+* Hololens used for remote maintenance at Weidmüller
+* Connects via an access point to Weidmüller Kubernetes server
+* On the server, a proxy and VPN client is running as a CNF/Docker container on k8s
+* The VPN client connects to the VPN server, which is running on a VM at UPB
+* The Hololense connects via the proxy and the VPN connection to the internet such that the traffic is isolated and secure
+
+**Problem:** Skype traffic uses many TCP and UPD ports and not just HTTP and sends traffic not through the proxy... But sufficient for Skype control traffic and any other video streams, eg, YT, or websites.
+
+## VPN Server
+
+* Using `fgcn-tango-vpn.cs.upb.de` as VPN server and CA machine
+* OpenVPN default port is 1194, which is open from the outside (not just within University network)
+
+### Server setup
+
+***TODO Kai***
+
+## Docker Deployment Steps
+
+### 1. Build or pull the Docker image
+
+Option 1 (recommended): Pull the image from Docker hub
+
+```
+docker pull sonatanfv/vnf-proxyvpn:latest
+```
+
+Option 2: Build the image manually using the Dockerfile
+
+```
+cd vnfs
+./build_usecase3.sh
+```
+
+### 2. Start the Docker container
+
+Start the proxy and VPN client in a container. Needs privileged mode to enable tunneling ([does not work on Windows!](https://github.com/moby/moby/issues/31059#issuecomment-285535864)).
+
+```
+docker run -d --rm -p 3128:3128 -p 1194:1194/udp --privileged --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
+```
+
+### 3. Check the connection with curl
+
+First check the local IP address without the proxy and VPN connection:
+
+```
+curl ifconfig.me
+```
+
+This should return your local IP address. Then do a `curl` using the container as proxy (port 3128):
+
+```
+curl --proxy 127.0.0.1:3128 ifconfig.me
+```
+
+This should show the IP address of the VPN server, which is `131.234.28.141`, not your local IP address.
+
+### 4. Test with YouTube
+
+With Firefox, configure the proxy settings via the browser's preferences (network settings). Chrome uses the system-wide configured proxy (Ubuntu GUI: Settings, Netework Proxy).
+
+Proxy settings: Manual. Proxy `127.0.0.1` for HTTP, HTTPS, etc. with port `3128`.
+
+If no GUI is available via the command line:
+
+```
+export HTTPS_PROXY=172.17.0.1:3128	 # or HTTP_PROXY
+```
+
+Then Internet access should only be possible if the container is running. Try to access any website or streaming a video.
+
+# Alternative: Tunneling of all traffic (discarded)
 
 * Create tunnel interfaces at computer/access point of Hololens and at container
 * Tunnel *all* traffic, including Skype traffic
@@ -74,7 +152,7 @@ sudo route add default gw 192.168.255.1
 route -n
 ```
 
-####At the server (inside the Docker container)
+#### At the server (inside the Docker container)
 
 Ensure that [IP forwarding](https://linuxconfig.org/how-to-turn-on-off-ip-forwarding-in-linux) is enabled:
 
@@ -107,78 +185,4 @@ In theory this should now allow pinging any public IP address (eg `216.58.207.46
 * Try pinging each other and outside IP addresses. 
 * Use `watch ifconfig` to see if the packet counter is increasing and for which interface. 
 * The `tun0` interface only shows up in `ifconfig` after `socat` is started on both client and server.
-
-# Old VPN approach
-
-## Scenario
-
-![industry-pilot-ns3](images/industry-pilot-ns3.png)
-
-* Hololens/Skype used for remote maintenance at Weidmüller
-* Connects via an access point to Weidmüller Kubernetes server
-* On the server, a proxy and VPN client is running as a CNF/Docker container on k8s
-* The VPN client connects to the VPN server, which is running on a VM at UPB
-* The Hololense/Skype connects via the proxy and the VPN connection to the internet such that the traffic is isolated and secure
-
-**Problem:** Skype traffic uses many TCP and UPD ports and sends traffic not through the proxy...
-
-## VPN Server
-
-* Using `fgcn-tango-vpn.cs.upb.de` as VPN server and CA machine
-* OpenVPN default port is 1194, which is open from the outside (not just within University network)
-
-### Server setup
-
-TODO
-
-## Use Case Steps
-
-### 1. Build or pull the Docker image
-
-Option 1 (recommended): Pull the image from Docker hub
-
-```
-docker pull sonatanfv/vnf-proxyvpn:latest
-```
-
-Option 2: Build the image manually using the Dockerfile
-
-```
-cd vnfs
-./build_usecase3.sh
-```
-
-### 2. Start the Docker container
-
-Start the proxy and VPN client in a container. Needs privileged mode to enable tunneling ([does not work on Windows!](https://github.com/moby/moby/issues/31059#issuecomment-285535864)).
-
-```
-docker run -d --rm -p 3128:3128 -p 1194:1194/udp --privileged --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
-```
-
-### 3. Check the connection with curl
-
-First check the local IP address without the proxy and VPN connection:
-
-```
-curl ifconfig.me
-```
-
-This should return your local IP address. Then do a `curl` using the container as proxy (port 3128):
-
-```
-curl --proxy 127.0.0.1:3128 ifconfig.me
-```
-
-This should show the IP address of the VPN server, which is `131.234.28.141`, not your local IP address.
-
-### 4. Test with Skype
-
-https://support.skype.com/en/faq/FA1017/can-i-connect-to-skype-through-a-proxy-server
-
-Before starting Skype, set the env var `HTTPS_PROXY` as follows:
-
-```
-export HTTPS_PROXY=172.17.0.1:3128
-```
 
