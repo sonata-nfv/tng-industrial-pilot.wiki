@@ -50,6 +50,9 @@ Start the proxy and VPN client in a container. Needs privileged mode to enable t
 
 ```
 docker run -d --rm -p 3128:3128 -p 1194:1194/udp --privileged --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
+
+# alternative to --privileged for docker 1.2+
+docker run -d --rm -p 3128:3128 -p 1194:1194/udp --cap-add=NET_ADMIN --device /dev/net/tun --name vnf-proxyvpn sonatanfv/vnf-proxyvpn:latest
 ```
 
 ### 3. Check the connection with curl
@@ -81,6 +84,32 @@ export HTTPS_PROXY=172.17.0.1:3128	 # or HTTP_PROXY
 ```
 
 Then Internet access should only be possible if the container is running. Try to access any website or streaming a video.
+
+## Kubernetes deployment
+
+### Starting point
+
+Check that `microk8s` is running and DNS is enabled. You may need to use `sudo` or add your user to the group.
+
+```
+microk8s.status
+```
+
+### Start service
+
+```
+cd k8s
+kubectl apply -f ns3
+# check if successful
+kubectl get deploy
+kubectl get pods
+```
+
+If the deployment is there but the pod is not created, check the service: `kubectl get svc`. Likely, the external IP of the service is pending which is an indication that the Metallb is not configured correctly.
+
+### Test service
+
+
 
 # Alternative: Tunneling of all traffic (discarded)
 
