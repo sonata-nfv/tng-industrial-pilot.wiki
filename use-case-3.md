@@ -332,8 +332,7 @@ If the deployment is there but the pod is not created, check the service: `kubec
 ## Option 1: SSH Tunneling
 
 *  [SSH tunneling](https://wiki.archlinux.org/index.php/VPN_over_SSH#OpenSSH's_built_in_tunneling) 
-
-TODO
+*  [Fou over UDP](https://lwn.net/Articles/614348/)
 
 ## Option 2: Tunneling with Socat
 
