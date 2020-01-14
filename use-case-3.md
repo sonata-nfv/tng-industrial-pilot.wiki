@@ -25,7 +25,7 @@
 
 ### Server setup
 
-Server setup was done based on (this guide) (https://www.digitalocean.com/community/tutorials/how-to-set-up-an-openvpn-server-on-ubuntu-18-04).
+Server setup was done based on [this guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-openvpn-server-on-ubuntu-18-04).
 Using VPN server as CA machine.
 The following steps summarize the guide:
 
