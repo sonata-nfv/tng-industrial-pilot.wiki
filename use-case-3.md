@@ -25,7 +25,7 @@
 
 ### Server setup
 
-The server setup is explained [here](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Use-Case-3:-VPN-Server-Setup)
+The server setup is explained [here](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Use-Case-3:-VPN-Server-Setup).
 
 
 ## Docker Deployment Steps
