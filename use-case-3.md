@@ -25,7 +25,7 @@
 
 ### Server setup
 
-The server setup is explained [here](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Use-Case-3:-VPN-Server-Setup).
+The server setup is explained [here](https://github.com/sonata-nfv/tng-industrial-pilot/wiki/Use-Case-3-VPN-Server-Setup).
 
 
 ## Docker Deployment Steps
@@ -42,7 +42,7 @@ Option 2: Build the image manually using the Dockerfile
 
 ```
 cd vnfs
-./build_usecase3.sh
+./build_usecase3_proxyvpn.sh
 ```
 
 ### 2. Start the Docker container
@@ -72,6 +72,8 @@ curl --proxy 127.0.0.1:3128 ifconfig.me
 
 This should show the IP address of the VPN server, which is `131.234.28.141`, not your local IP address.
 
+*Strangely, [this doesn't work](https://github.com/sonata-nfv/tng-industrial-pilot/issues/29#issuecomment-575545672) when running the container on another machine and trying to access it remotely.*
+
 ### 4. Test with YouTube
 
 With Firefox, configure the proxy settings via the browser's preferences (network settings). Chrome uses the system-wide configured proxy (Ubuntu GUI: Settings, Netework Proxy).
@@ -86,31 +88,109 @@ export HTTPS_PROXY=172.17.0.1:3128	 # or HTTP_PROXY
 
 Then Internet access should only be possible if the container is running. Try to access any website or streaming a video.
 
-## Kubernetes deployment
+# Plain Proxy Approach: For live demo
 
-### Starting point
+Since there may be [issues](https://github.com/sonata-nfv/tng-industrial-pilot/issues/29#issuecomment-575545672) accessing the VPN+proxy container remotely, a simple alternative for a live demo is just using a proxy without VPN. It still allows providing connectivity on demand and filtering/limiting traffic to certain destinations.
 
-Check that `microk8s` is running and DNS is enabled. You may need to use `sudo` or add your user to the group.
+## Docker deployment
 
-```
-microk8s.status
-```
-
-### Start service
+### 1. Pull or build Docker image
 
 ```
-cd k8s
-kubectl apply -f ns3
-# check if successful
-kubectl get deploy
-kubectl get pods
+docker pull sonatanfv/vnf-proxy:latest
+
+# or build manually
+cd vnfs
+./build_usecase3_proxy.sh
 ```
 
-If the deployment is there but the pod is not created, check the service: `kubectl get svc`. Likely, the external IP of the service is pending which is an indication that the Metallb is not configured correctly.
+### 2. Run Docker container
 
-### Test service
+```
+docker run -d --rm -p 3128:3128 --name vnf-proxy sonatanfv/vnf-proxy:latest
+```
 
+### 3. Check the connection with curl
 
+Do a simple `curl` using the container as proxy (port 3128) and see if the connection works:
+
+```
+curl --proxy 127.0.0.1:3128 google.com
+```
+
+This should return some HTML ("...The document has moved..."). If there's a timeout or connection refused, the proxy isn't working.
+
+Similarly, this should work from another machine in the same network:
+
+```
+curl --proxy <ip-of-proxy-machine> google.com
+```
+
+After stopping the proxy container, the command should time out.
+
+### 4. Test with YouTube
+
+With Firefox, configure the proxy settings via the browser's preferences (network settings). Chrome uses the system-wide configured proxy (Ubuntu GUI: Settings, Netework Proxy).
+
+Proxy settings: Manual. Proxy `127.0.0.1` for HTTP, HTTPS, etc. with port `3128`.
+
+If no GUI is available via the command line:
+
+```
+export HTTPS_PROXY=172.17.0.1:3128	 # or HTTP_PROXY
+```
+
+Then Internet access should only be possible if the container is running. Try to access any website or streaming a video.
+
+## Deployment on 5GTANGO SP
+
+### 0. Preparation
+
+Activate the venv in which `tng-cli` is installed (or install it).
+
+Set the URL or the Tango SP:
+
+```
+export SP_PATH=http://int-sp-ath.5gtango.eu
+```
+
+### 1. Package and on-board NS3
+
+Package:
+
+```
+cd sdk-projects
+./pack-ns3-k8s.sh
+```
+
+On-board:
+
+```
+tng-cli package -u eu.5gtango.tng-smpilot-ns3-k8s.0.1.tgo
+```
+
+### 2. Instantiate
+
+* Go to https://int-sp-ath.5gtango.eu/service-management/network-services/services
+* Click the instantiate (play) button next to NS3. Keep default values and choose some name, eg, `sm-ns3`
+* After confirming instantiation, the request should be visible under "Requests" and after about 30s the running instance should be listed under "Network Services > Instances"
+
+### 3. Connect
+
+* Go to https://int-sp-ath.5gtango.eu/service-management/network-services/network-service-instances
+* Select the running NS3 instance
+* On the page with details about the instance, scroll down to "CNF instances" and select the "smpilot-connector" CNF
+* Copy the "Floating IP"
+
+Test if you can connect using the floating IP, eg, using curl:
+
+```
+curl --proxy <floating-ip>:3128 google.com
+```
+
+### 4. Terminate
+
+In the end, terminate the service instance by clicking the terminate (stop) button in the Tango SP portal.
 
 # Alternative: Tunneling of all traffic (discarded)
 
@@ -130,7 +210,7 @@ If the deployment is there but the pod is not created, check the service: `kubec
 
 ### Preparation
 
-Build Docker image
+Or build it manually:
 
 ```
 cd vnfs
