@@ -88,6 +88,8 @@ export HTTPS_PROXY=172.17.0.1:3128	 # or HTTP_PROXY
 
 Then Internet access should only be possible if the container is running. Try to access any website or streaming a video.
 
+A nice video for a demo is this Weidmüller training video: https://www.youtube.com/watch?v=lCZodLZuwvs
+
 # Plain Proxy Approach: For live demo
 
 Since there may be [issues](https://github.com/sonata-nfv/tng-industrial-pilot/issues/29#issuecomment-575545672) accessing the VPN+proxy container remotely, a simple alternative for a live demo is just using a proxy without VPN. It still allows providing connectivity on demand and filtering/limiting traffic to certain destinations.
