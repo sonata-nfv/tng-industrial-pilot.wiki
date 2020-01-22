@@ -138,6 +138,10 @@ curl -X PUT fgcn-tango-smp-ctrl.cs.upb.de/api/v1/ssmstatus -d uuid=<put_the_serv
 ```
 smbclient -L <floating_ip_of_mfs_vnf1> -U eve
 ```
+Optional: To make it more dramatic (for video), run `nmap` first:
+```
+nmap -v -A -Pn <floating_ip_of_mfs_vnf1>
+```
 3. There should be a metric `ip0` in Prometheus which represents the intrusion trigger.
 4. Verify: Traffic should again arrive in the quarantine Grafana (see section about manually triggered intrusion).
 
