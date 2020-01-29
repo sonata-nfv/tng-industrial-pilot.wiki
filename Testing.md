@@ -149,7 +149,8 @@ nmap -v -A -Pn <floating_ip_of_mfs_vnf1>
 4. Verify: Traffic should again arrive in the quarantine Grafana (see section about manually triggered intrusion).
 
 # Issues found
-BUG: Intrusion not detected!
+
+https://github.com/sonata-nfv/tng-industrial-pilot/issues/330
 
 
 
