@@ -52,8 +52,12 @@ tng-cli service --descriptor
 
 ### 3. Prepare and upload the policy (if not already there)
 
-*Important: After deleting, packaging, and onboarding NS2 again, also a new policy has to be uploaded. Even if there is already a policy that points to the exact same NS2 (same vendor, name, version). To be able to upload a new policy, increment the policy's version number.´*
+*Important: After deleting, packaging, and onboarding NS2 again, also a new policy has to be uploaded. Even if there is already a policy that points to the exact same NS2 (same vendor, name, version).´*
 
+* Delete any existing policy under https://int-sp-ath.5gtango.eu/service-platform/policies/runtime-policies
+  * If it can't be deleted, check any NS2 service instance (may be terminated) and switch the "Runtime policy associated"-toggle to off
+  * Then proceed to upload the policy again
+  * If deletion doesn't work, simply increment the policies version number to avoid having 2x the same policy (not allowed)
 * Policy file:  `tng-industry-pilot/policies/industrial-pilot-Security-Policy.json`
 * Update policy file to match latest NS2 which was just on-boarded (`vendor.name.version`)
 * Upload with:
