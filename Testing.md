@@ -51,6 +51,9 @@ tng-cli service --descriptor
 ```
 
 ### 3. Prepare and upload the policy (if not already there)
+
+*Important: After deleting, packaging, and onboarding NS2 again, also a new policy has to be uploaded. Even if there is already a policy that points to the exact same NS2 (same vendor, name, version). To be able to upload a new policy, increment the policy's version number.´*
+
 * Policy file:  `tng-industry-pilot/policies/industrial-pilot-Security-Policy.json`
 * Update policy file to match latest NS2 which was just on-boarded (`vendor.name.version`)
 * Upload with:
