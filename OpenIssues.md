@@ -1,2 +1,21 @@
 # Open issues and plan until review meeting
 
+## Demonstrations (Content)
+
+- [X] Recording of UPB videos
+- [ ] Recoding of WEID videos
+- [ ] Create/polish slides
+- [ ] Cut the final videos with and without slides between the scenes
+
+## Demonstrations (Technical)
+
+- [X] Implement demonstrations (in general)
+- [ ] Integrate physical machine into demonstration (WEID)
+- [ ] Continuous demo testing (weekly, 05.02.2020 worked well)
+
+## V&V Tests
+
+- Not sure what is missing here
+
+## Others
+- [ ] Discuss who brings what to Brussels
