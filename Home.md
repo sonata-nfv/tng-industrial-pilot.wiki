@@ -1,5 +1,9 @@
 Welcome to the tng-industrial-pilot wiki!
 
+## Planning
+
+* [Open issues and plan until review meeting](OpenIssues)
+
 ## Testing
 
 * [Official testing walkthrough for the weekly pilot demo tests](Testing)
