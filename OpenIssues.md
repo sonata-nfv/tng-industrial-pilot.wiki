@@ -19,3 +19,9 @@
 
 ## Others
 - [ ] Discuss who brings what to Brussels
+
+
+# Time plan
+
+- 29.02.2020 get raw videos recorded
+- ...
