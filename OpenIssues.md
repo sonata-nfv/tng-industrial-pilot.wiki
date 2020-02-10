@@ -10,6 +10,8 @@
 ## Demonstrations (Technical)
 
 - [X] Implement demonstrations (in general)
+- [ ] Finalizing the software of the 3d printed IMM model (raspberry pi, touch screen, RGB LED)
+- [ ] Setup network connection of IMM via VPN and LTE-Router
 - [ ] Integrate physical machine into demonstration (WEID)
 - [ ] Continuous demo testing (weekly, 05.02.2020 worked well)
 
