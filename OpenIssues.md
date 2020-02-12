@@ -29,6 +29,6 @@
 - 06.03.2020 slides are polished
 - 06.03.2020 network connection of IMM via VPN and LTE-Router is implemented
 - 13.03.2020 get videos cutted
-- 16.03.2020 ready for video presentation
+- 16.03.2020 ready for internal video presentation (for receiving internal review feedback)
 - 20.03.2020 pilot poster is created (one poster per pilot)
 - 27.03.2020 video is optimized and finalized (if needed)
