@@ -10,9 +10,8 @@
 ## Demonstrations (Technical)
 
 - [X] Implement demonstrations (in general)
-- [ ] Finalizing the software of the 3d printed IMM model (raspberry pi, touch screen, RGB LED)
+- [ ] Finalizing the 3d printed IMM model (raspberry pi, touch screen, RGB LED)
 - [ ] Setup network connection of IMM via VPN and LTE-Router
-- [ ] Integrate physical machine into demonstration (WEID)
 - [ ] Continuous demo testing (weekly, 05.02.2020 worked well)
 
 ## V&V Tests
@@ -25,5 +24,9 @@
 
 # Time plan
 
-- 29.02.2020 get raw videos recorded
-- ...
+- 28.02.2020 get raw videos recorded
+- 28.02.2020 Software of the 3d printed IMM model is finalized
+- 06.03.2020 Slides are polished
+- 06.03.2020 Network connection of IMM via VPN and LTE-Router is implemented
+- 13.03.2020 get videos cutted
+- 16.03.2020 ready for video presentation
