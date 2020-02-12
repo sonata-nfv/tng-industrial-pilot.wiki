@@ -25,8 +25,10 @@
 # Time plan
 
 - 28.02.2020 get raw videos recorded
-- 28.02.2020 Software of the 3d printed IMM model is finalized
-- 06.03.2020 Slides are polished
-- 06.03.2020 Network connection of IMM via VPN and LTE-Router is implemented
+- 28.02.2020 software of the 3d printed IMM model is finalized
+- 06.03.2020 slides are polished
+- 06.03.2020 network connection of IMM via VPN and LTE-Router is implemented
 - 13.03.2020 get videos cutted
 - 16.03.2020 ready for video presentation
+- 20.03.2020 pilot poster is created (one poster per pilot)
+- 27.03.2020 video is optimized and finalized (if needed)
