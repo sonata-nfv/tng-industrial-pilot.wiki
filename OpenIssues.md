@@ -3,7 +3,7 @@
 ## Demonstrations (Content)
 
 - [X] Recording of UPB videos
-- [ ] Recoding of WEID videos
+- [x] Recoding of WEID videos
 - [ ] Create/polish slides
 - [ ] Cut the final videos with and without slides between the scenes
 - [ ] pilot poster
@@ -11,7 +11,7 @@
 ## Demonstrations (Technical)
 
 - [X] Implement demonstrations (in general)
-- [ ] Finalizing the 3d printed IMM model (raspberry pi, touch screen, RGB LED)
+- [x] Finalizing the 3d printed IMM model (raspberry pi, touch screen, RGB LED)
 - [ ] Setup network connection of IMM via VPN and LTE-Router
 - [ ] Continuous demo testing (weekly, 05.02.2020 worked well)
 
