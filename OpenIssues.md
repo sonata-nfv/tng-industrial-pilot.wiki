@@ -33,6 +33,6 @@
 - 13.03.2020 get videos cutted
 - 13.03.2020 pilot poster is created (one poster per pilot)
 - 13.03.2020 ready for internal video/poster presentation (for receiving internal review feedback)
-- 16-17.03.2020 Internal plenary test of full review (presentation, live demo, videos, poster) with feedback 
-- 25.03.2020 video and poster are optimized and finalized (if needed)
-- 27.03.2020 poster is printed
+- 13.03.2020 Internal plenary test of full review (presentation, live demo, videos, poster) with feedback 
+- 20.03.2020 video and poster are optimized and finalized (if needed)
+- 25.03.2020 poster is printed
